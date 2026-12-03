@@ -431,7 +431,7 @@ class _StatsScreenState extends State<StatsScreen> {
   }
 
   Widget _buildTypeBreakdown(Map<String, int> types) {
-    final total = types.values.fold<int>(0, (sum, v) => sum + v);
+    final total = types.values.fold<int>(0, (total, v) => total + v);
     if (total == 0) return const SizedBox.shrink();
 
     // Sort by count descending

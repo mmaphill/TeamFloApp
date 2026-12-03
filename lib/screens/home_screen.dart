@@ -9,7 +9,6 @@ import '../models/user_model.dart';
 import '../services/auth_service.dart';
 import '../services/gym_service.dart';
 import '../widgets/home_updates_section.dart';
-import '../widgets/stats_highlights.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -113,9 +112,6 @@ class _HomeScreenState extends State<HomeScreen> {
             // attendance feed
             // PHASE 1 STEP 5: attendance needs the class schedule module
             if (gym.hasModule(GymModules.schedule)) const HomeAttendanceCard(),
-
-            // Stats widget
-            const StatsHighlightsWidget(),
           ],
         ),
       ),

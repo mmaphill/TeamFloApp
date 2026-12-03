@@ -432,7 +432,7 @@ class AnalyticsService {
     final techniquesByType = <String, Map<String, int>>{};
     final allTechniques = <String>[];
 
-    for (final entry in entries) {
+     for (final entry in entries) {
       final techniques = entry['techniques'];
       if (techniques is! Map) continue;
 
@@ -442,8 +442,8 @@ class AnalyticsService {
 
         final typeCounts = _countFrequency(list);
         final existing = techniquesByType.putIfAbsent(type.toString(), () => {});
-        typeCounts.forEach((name, count) {
-          existing[name] = (existing[name] ?? 0) + count;
+        typeCounts.forEach((name, counting) {
+          existing[name] = (existing[name] ?? 0) + counting;
         });
       });
     }
@@ -452,7 +452,7 @@ class AnalyticsService {
     final top = topN(techniqueFrequency, limit: 1);
 
     // Diversity = unique techniques / total techniques logged
-    final totalLogged = techniqueFrequency.values.fold<int>(0, (sum, v) => sum + v);
+    final totalLogged = techniqueFrequency.values.fold<int>(0, (total, v) => total + v);
     final diversity = totalLogged > 0 ? techniqueFrequency.length / totalLogged : 0.0;
 
     return (

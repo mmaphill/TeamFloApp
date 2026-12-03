@@ -372,7 +372,7 @@ class AttendanceStatsSection extends StatelessWidget {
   // ---------- Recent classes ----------
 
   Widget _buildRecentClasses(BuildContext context) {
-    final recent = stats.recent.take(10).toList();
+    final recent = stats.recent.take(5).toList();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
