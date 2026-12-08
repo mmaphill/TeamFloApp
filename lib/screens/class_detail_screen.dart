@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../models/class_schedule_model.dart';
+import '../services/gym_scope.dart';
 import '../services/schedule_service.dart';
 import '../config/colors.dart';
 import '../utils/log.dart';
@@ -32,8 +33,7 @@ class _ClassDetailScreenState extends State<ClassDetailScreen> {
   Future<void> _loadClassDetails() async {
     try {
       // Read fresh data from Firestore instead of using widget.classSchedule
-      final classDoc = await FirebaseFirestore.instance
-          .collection('classes')
+      final classDoc = await GymScope.col('classes')
           .doc(widget.classSchedule.classId)
           .get();
 
