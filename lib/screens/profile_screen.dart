@@ -308,6 +308,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
         builder: (context, setDialogState) => AlertDialog(
           title: const Text('Edit Email'),
           content: TextField(
+            keyboardType: TextInputType.emailAddress,
+            autocorrect: false,
             controller: controller,
             decoration: InputDecoration(
               hintText: 'Enter your email',
