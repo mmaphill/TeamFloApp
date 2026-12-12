@@ -15,6 +15,7 @@ export { setUserRole } from "./setUserRole";
 // Invite-only access
 export { claimInviteOnSignup, applyInviteToExistingAccount, claimMyInvite } from "./invites";
 export { removeFromGym } from "./removeFromGym";
+export { createGym } from "./createGym";
 
 // Instagram: hourly sync of the gym's latest Instagram post
 export { syncInstagramPost } from "./syncInstagramPost";

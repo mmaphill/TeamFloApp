@@ -168,8 +168,6 @@ class JournalEntry {
   }
 
   /// Reads madeSubmissions as a flat list.
-  /// Also accepts the old Map<String, List<String>> format so older
-  /// entries still load (their values get flattened into one list).
   static List<String> _parseSubmissions(dynamic data) {
     if (data == null) return [];
 

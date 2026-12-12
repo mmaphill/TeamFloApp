@@ -1,5 +1,7 @@
+import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter/material.dart';
 import '../models/new_gym_request.dart';
+import '../utils/log.dart';
 
 class PlatformAdminScreen extends StatefulWidget {
   const PlatformAdminScreen({super.key});
@@ -49,17 +51,35 @@ class _PlatformAdminScreenState extends State<PlatformAdminScreen> {
       instagramHandle: _instagramController.text,
     );
 
-    await Future.delayed(const Duration(seconds: 2));
+    try {
+      await FirebaseFunctions.instance
+          .httpsCallable('createGym')
+          .call(request.toMap());
 
-    if (!mounted) return;
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+            content: Text(
+                'Created ${request.name}. Invite sent to ${request
+                    .ownerEmail}.')),
+      );
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('Ready to create: ${request.name} (${request.gymId})'),
-      ),
-    );
-
-    setState(() => _isSubmitting = false);
+      _formKey.currentState?.reset();
+      setState(() => _gymPlan = null);
+    } on FirebaseFunctionsException catch(e) {
+      if(!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(e.message ?? 'Could not create the gym')),
+      );
+    } catch (e) {
+      log('createGym failed: $e');
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Something went wrong. Please try again.')),
+      );
+    } finally {
+      if (mounted) setState(() => _isSubmitting = false);
+    }
   }
 
   @override
@@ -100,7 +120,6 @@ class _PlatformAdminScreenState extends State<PlatformAdminScreen> {
               ),
               const SizedBox(height: 12),
               DropdownButtonFormField<String>(
-                initialValue: _gymPlan,
                 decoration: const InputDecoration(labelText: 'Plan'),
                 validator: (value) => value == null ? 'Choose a plan' : null,
                 onChanged: (value) {

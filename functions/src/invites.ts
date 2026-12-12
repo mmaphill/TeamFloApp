@@ -31,7 +31,7 @@ export function normalizeEmail(email: string): string {
 }
 
 /**
- * Gives the user the invite's gym and marks the invite used.
+ * Gives the user the invite's gym/role and marks the invite used.
  * Returns true if the user joined a gym.
  *
  * Does nothing if: there's no pending invite for this email, the user
@@ -51,10 +51,14 @@ export async function claimInvite(uid: string, email: string): Promise<boolean> 
         if (typeof user.get("gymId") === "string") return false; // already in a gym
 
         const gymId: string = invite.get("gymId");
+        // The invite's role. Staff invites are always "member" (the Firestore
+        // rules enforce that); only createGym makes "owner" invites.
+        const role: string = invite.get("role") || "member";
         const remove = admin.firestore.FieldValue.delete();
 
         tx.update(userRef, {
             gymId,
+            role,
             // Clear any earlier "removed from gym" record (re-invited member)
             removedFromGymId: remove,
             removedBy: remove,
@@ -65,6 +69,10 @@ export async function claimInvite(uid: string, email: string): Promise<boolean> 
             usedBy: uid,
             usedAt: admin.firestore.FieldValue.serverTimestamp(),
         });
+
+        if (role === "owner") {
+            tx.update(db.doc(`gyms/${gymId}`), { ownerUid: uid });
+        }
 
         logger.info(`User ${uid} joined gym ${gymId} with invite ${inviteRef.id}`);
         return true;
@@ -180,17 +188,20 @@ function escapeHtml(text: string): string {
  * extension sends it and records the result on the same document
  * (delivery.state: SUCCESS or ERROR).
  *
- * Download links come from optional fields on the gym document:
- * appStoreUrl and playStoreUrl.
+ * Download links: the gym's own appStoreUrl and playStoreUrl if it has them
+ * (a branded app), otherwise the shared ones in config/app.
  */
 async function queueInviteEmail(email: string, gymId: string, invitedByName?: string) {
     const db = admin.firestore();
-    const gym = await db.doc(`gyms/${gymId}`).get();
+    const from = invitedByName ? ` by ${invitedByName}` : "";
+    const [gym, config] = await Promise.all([
+        db.doc(`gyms/${gymId}`).get(),
+        db.doc(`config/app`).get(),
+    ]);
 
     const gymName: string = gym.get("name") || "your gym";
-    const appStoreUrl: string | undefined = gym.get("appStoreUrl");
-    const playStoreUrl: string | undefined = gym.get("playStoreUrl");
-    const from = invitedByName ? ` by ${invitedByName}` : "";
+    const appStoreUrl: string | undefined = gym.get("appStoreUrl") || config.get("appStoreUrl");
+    const playStoreUrl: string | undefined = gym.get("playStoreUrl") || config.get("playStoreUrl");
 
     // ----- Plain text version -----
     const textLines: string[] = [
