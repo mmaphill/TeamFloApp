@@ -6,8 +6,8 @@ import { normalizeEmail } from "./invites";
 /**
  * PLATFORM ADMIN: creates a new gym and invites its owner.
  *
- * Only platform admins (platformAdmin/{uid}) can call it. Ever field is
- * checked again here, because anyone can call a funciton with made-up data.
+ * Only platform admins (platformAdmins/{uid}) can call it. Every field is
+ * checked again here, because anyone can call a function with made-up data.
  * An owner email that already belongs to a gym is refused.
  *
  * Creates gyms/{gymId} and invites/{email} (role: owner) in one transaction.

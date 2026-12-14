@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'colors.dart';
 
-/// PHASE 1 STEP 6: themes are built from a brand color: the gym's own.
+/// PHASE 1 STEP 6: themes are built from a brand color: the gym's own
 /// color if it has one, otherwise the app's default (AppBrand.current).
 class AppThemes {
   // Dark Theme (default)

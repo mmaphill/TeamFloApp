@@ -171,7 +171,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
     // If the selected tab isn't in this gym's plan, fall back to Home
     final _AppTab currentTab =
         tabs.contains(_selectedTab) ? _selectedTab : _AppTab.home;
-    final String? logoUrl = gym.gym?.logoUrl;
+    final String? logoUrl = gym.gym?.brandLogoUrl;
     final Color? brandColor = gym.gym?.primaryColorValue;
 
     // PHASE 1 STEP 6: the gym's logo, or the app's default logo

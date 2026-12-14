@@ -71,12 +71,20 @@ class GymModel {
   bool hasModule(String module) => modules[module] ?? false;
 
   // ---------- Branding (PHASE 1 STEP 6) ----------
+  /// MATSIDE M2: only gyms on the branded plan show their own logo and
+  /// colors. Everyone else uses the app's defaults (AppBrand.current).
+  bool get isBranded => plan == GymPlans.branded;
 
-  /// The gym's main color, or null if not set (the app then uses AppBrand.current.primary).
-  Color? get primaryColorValue => parseHexColor(primaryColor);
+  /// The gym's main color, or null if the gym isn't branded or hasn't set
+  /// one (the app then uses AppBrand.current.primary).
+  Color? get primaryColorValue => isBranded ? parseHexColor(primaryColor) : null;
 
-  /// The gym's accent color, or null if not set.
-  Color? get accentColorValue => parseHexColor(accentColor);
+  /// The gym's accent color, or null if the gym isn't branded or hasn't set
+  /// one (the app then uses AppBrand.current.primary).
+  Color? get accentColorValue => isBranded ? parseHexColor(accentColor) : null;
+
+  /// The gym's logo URL, or null if the gym isn't branded or has no logo.
+  String? get brandLogoUrl => isBranded ? logoUrl : null;
 
   /// '#1E88E5' or '1E88E5' -> Color. Returns null for anything unreadable,
   /// so a typo in the gym document falls back to the default instead of crashing.

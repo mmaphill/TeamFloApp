@@ -11,13 +11,13 @@ class AppBrand {
   final String appName;
   final String logoAsset;
   final Color primary;
+  /// A softer shade of [primary] for small accents on dark backgrounds.
   final Color primaryLight;
 
   const AppBrand({
     required this.appName,
     required this.logoAsset,
     required this.primary,
-    /// A softer shade of [primary] for small accents on dark backgrounds.
     required this.primaryLight,
   });
 

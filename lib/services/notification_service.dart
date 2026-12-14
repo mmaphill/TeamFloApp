@@ -122,7 +122,7 @@ class NotificationService {
         android: AndroidNotificationDetails(
           'team_flo_channel',
           AppBrand.current.appName,
-          channelDescription: 'Notifications for Team Flo BJJ app',
+          channelDescription: 'Notifications for ${AppBrand.current.appName}',
           importance: Importance.max,
           priority: Priority.high,
         ),
