@@ -3,6 +3,17 @@ import { onCall, HttpsError } from "firebase-functions/v2/https";
 import { logger } from "firebase-functions";
 import { normalizeEmail } from "./invites";
 
+/**
+ * PLATFORM ADMIN: creates a new gym and invites its owner.
+ *
+ * Only platform admins (platformAdmin/{uid}) can call it. Ever field is
+ * checked again here, because anyone can call a funciton with made-up data.
+ * An owner email that already belongs to a gym is refused.
+ *
+ * Creates gyms/{gymId} and invites/{email} (role: owner) in one transaction.
+ * The invite sends its own email (applyInviteToExistingAccount).
+ */
+
 /** Must match GymPlans in lib/models/gym_model.dart */
 const PLANS = ["community", "academy", "branded"];
 
@@ -28,6 +39,7 @@ function optionalString(data: Record<string, unknown>, field: string): string | 
     return trimmed === "" ? null : trimmed;
 }
 
+/// Create Gym document only accessible by administrator
 export const createGym = onCall(async (request) => {
     const db = admin.firestore();
 

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:team_flo_app/widgets/home_attendance_card.dart';
 import 'package:team_flo_app/widgets/instagram_feed_widget.dart';
+import '../config/app_brand.dart';
 import '../models/belt_rank_model.dart';
 import '../models/gym_model.dart';
 import '../models/user_model.dart';
@@ -95,7 +96,7 @@ class _HomeScreenState extends State<HomeScreen> {
             Padding(
               padding: const EdgeInsets.all(16.0),
               child: Text(
-                gym.gym?.name ?? 'Team Flo BJJ',
+                gym.gym?.name ?? AppBrand.current.appName,
                 style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
               ),
             ),

@@ -4,6 +4,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import '../config/app_brand.dart';
 import '../screens/gym_update_detail_screen.dart';
 import '../utils/log.dart';
 import '../main.dart';
@@ -120,7 +121,7 @@ class NotificationService {
       notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(
           'team_flo_channel',
-          'Team Flo Notifications',
+          AppBrand.current.appName,
           channelDescription: 'Notifications for Team Flo BJJ app',
           importance: Importance.max,
           priority: Priority.high,

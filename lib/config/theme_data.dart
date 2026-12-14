@@ -1,17 +1,11 @@
 import 'package:flutter/material.dart';
 import 'colors.dart';
 
-/// PHASE 1 STEP 6: themes are built from the gym's main color.
-/// Gyms with no primaryColor set get Team Flo red (AppColors.primary),
-/// so Team Flo looks exactly the same as before.
+/// PHASE 1 STEP 6: themes are built from a brand color: the gym's own.
+/// color if it has one, otherwise the app's default (AppBrand.current).
 class AppThemes {
-  // Kept so any older code that uses AppThemes.darkTheme / lightTheme
-  // still works. Both use the default (Team Flo) color.
-  static ThemeData get darkTheme => dark();
-  static ThemeData get lightTheme => light();
-
   // Dark Theme (default)
-  static ThemeData dark([Color primary = AppColors.primary]) => ThemeData(
+  static ThemeData dark(Color primary) => ThemeData(
     useMaterial3: false,
     brightness: Brightness.dark,
     primaryColor: primary,
@@ -79,7 +73,7 @@ class AppThemes {
   );
 
   // Light Theme
-  static ThemeData light([Color primary = AppColors.primary]) => ThemeData(
+  static ThemeData light(Color primary) => ThemeData(
     useMaterial3: false,
     brightness: Brightness.light,
     primaryColor: primary,

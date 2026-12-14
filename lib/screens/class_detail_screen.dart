@@ -267,7 +267,7 @@ class _ClassDetailScreenState extends State<ClassDetailScreen> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: _isAttending
                       ? Colors.red
-                      : AppColors.primary,
+                      : context.colors.primary,
                   foregroundColor: AppColors.onPrimary,
                   padding: const EdgeInsets.symmetric(vertical: 12),
                 ),

@@ -4,7 +4,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:team_flo_app/services/notification_service.dart';
-import 'config/colors.dart';
+import 'config/app_brand.dart';
 import 'config/theme_provider.dart';
 import 'firebase_options.dart';
 import 'screens/login_screen.dart';
@@ -75,15 +75,15 @@ class _TeamFloAppState extends State<TeamFloApp> {
         ChangeNotifierProvider.value(value: GymService.instance),
       ],
       // PHASE 1 STEP 6: also rebuilds when the gym loads, so the theme
-      // uses the gym's main color (Team Flo red when none is set).
+      // uses the gym's color (or the app's default when none is set).
       child: Consumer2<ThemeProvider, GymService>(
         builder: (context, themeProvider, gymService, child) {
           final Color brandColor =
-              gymService.gym?.primaryColorValue ?? AppColors.primary;
+              gymService.gym?.primaryColorValue ?? AppBrand.current.primary;
 
           return MaterialApp(
             navigatorKey: navigatorKey,
-            title: 'Team Flo BJJ',
+            title: AppBrand.current.appName,
             theme: AppThemes.light(brandColor),
             darkTheme: AppThemes.dark(brandColor),
             themeMode: themeProvider.themeMode,

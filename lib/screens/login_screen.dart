@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:team_flo_app/services/validation_service.dart';
+import '../config/app_brand.dart';
 import '../config/colors.dart';
 import '../services/auth_service.dart';
 import '../utils/log.dart';
@@ -126,15 +127,15 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Team Flo BJJ')),
+      appBar: AppBar(title: Text(AppBrand.current.appName)),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // TeamFlo Logo
+            // App Logo
             Image.asset(
-              'lib/assets/images/TeamFlo.png',
+              AppBrand.current.logoAsset,
               width: 120,
               height: 120,
             ),

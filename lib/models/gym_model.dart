@@ -72,7 +72,7 @@ class GymModel {
 
   // ---------- Branding (PHASE 1 STEP 6) ----------
 
-  /// The gym's main color, or null if not set (the app then uses Team Flo red).
+  /// The gym's main color, or null if not set (the app then uses AppBrand.current.primary).
   Color? get primaryColorValue => parseHexColor(primaryColor);
 
   /// The gym's accent color, or null if not set.

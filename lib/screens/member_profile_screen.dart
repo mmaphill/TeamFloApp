@@ -192,7 +192,7 @@ class MemberProfileScreen extends StatelessWidget {
         MemberAvatar(user: user, radius: 56),
         const SizedBox(height: 12),
         Text(
-          user.name.isNotEmpty ? user.name : 'Team Flo Member',
+          user.name.isNotEmpty ? user.name : 'Member',
           style: textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
           textAlign: TextAlign.center,
         ),

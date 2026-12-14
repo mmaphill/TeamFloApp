@@ -7,6 +7,7 @@ import 'package:team_flo_app/screens/privacy_policy_screen.dart';
 import 'package:team_flo_app/screens/stats_screen.dart';
 import 'package:team_flo_app/services/platform_admin_service.dart';
 import 'package:team_flo_app/widgets/belt_rank_badge.dart';
+import '../config/app_brand.dart';
 import '../config/colors.dart';
 import '../models/app_roles.dart';
 import '../models/gym_model.dart';
@@ -173,13 +174,12 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
     final String? logoUrl = gym.gym?.logoUrl;
     final Color? brandColor = gym.gym?.primaryColorValue;
 
-    // PHASE 1 STEP 6: the gym's logo, or Team Flo's if none is set.
-    // Typed as ImageProvider so Dart knows both choices are images.
+    // PHASE 1 STEP 6: the gym's logo, or the app's default logo
     final ImageProvider logoImage;
     if (logoUrl != null) {
       logoImage = NetworkImage(logoUrl);
     } else {
-      logoImage = const AssetImage('lib/assets/images/TeamFlo.png');
+      logoImage = AssetImage(AppBrand.current.logoAsset);
     }
 
     return StreamBuilder<Map<String, dynamic>?>(
@@ -200,7 +200,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
                   padding: const EdgeInsets.all(8.0),
                   child: GestureDetector(
                     onTap: () => _selectTab(_AppTab.home),
-                    // PHASE 1 STEP 6: the gym's logo, or Team Flo's if none is set
+                    // PHASE 1 STEP 6: the gym's logo, or the app's default logo
                     child: CircleAvatar(
                       backgroundImage: logoImage,
                       radius: 20,
@@ -309,7 +309,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
               // fixed: keeps labels and colors steady for 2 to 5 tabs
               type: BottomNavigationBarType.fixed,
               backgroundColor: context.colors.surfaceHigh,
-              // PHASE 1 STEP 6: the gym's color, or Team Flo's pink if none is set
+              // PHASE 1 STEP 6: the gym's color, or the app's default
               selectedItemColor: brandColor ?? context.colors.navSelected,
               unselectedItemColor: context.colors.textMuted,
               elevation: 16.0,

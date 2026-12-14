@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
+import 'app_brand.dart';
+
 class AppColors {
   AppColors._(); // no instances
 
-  // Logo Colors (used in both modes)
-  static const Color primary = Color(0xFFEA2327);  // Default brand color
-  static const Color primaryLight = Color(0xFFFFB2B3); // soft pink for selected nav items
+  // Text and icons on brand colors
   static const Color onPrimary = Color(0xFFFFFFFF); // text/icons that sit on top of the primary color
 
   // Status colors (same in both modes)
@@ -152,7 +152,7 @@ class AppPalette {
   Color get primaryTint => primary.withValues(alpha: isDark ? 0.25 : 0.15);
 
   // Selected item in the bottom nav bar when there is no brand color
-  Color get navSelected => isDark ? AppColors.primaryLight : primary;
+  Color get navSelected => isDark ? AppBrand.current.primaryLight : primary;
 
   // Text/icons on top of primary
   Color get onPrimary => AppColors.onPrimary;

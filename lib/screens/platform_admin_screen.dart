@@ -10,6 +10,7 @@ class PlatformAdminScreen extends StatefulWidget {
   State<PlatformAdminScreen> createState() => _PlatformAdminScreenState();
 }
 
+/// PLATFORM ADMIN: the form for setting up a new gym (calls createGym).
 class _PlatformAdminScreenState extends State<PlatformAdminScreen> {
   final _formKey = GlobalKey<FormState>();
 
@@ -33,6 +34,7 @@ class _PlatformAdminScreenState extends State<PlatformAdminScreen> {
     super.dispose();
   }
 
+  /// submit function to set up a new gym
   Future<void> _submit() async {
     final bool isValid = _formKey.currentState?.validate() ?? false;
     if (!isValid) return;
@@ -60,14 +62,13 @@ class _PlatformAdminScreenState extends State<PlatformAdminScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
             content: Text(
-                'Created ${request.name}. Invite sent to ${request
-                    .ownerEmail}.')),
+                'Created ${request.name}. Invite sent to ${request.ownerEmail}.')),
       );
 
       _formKey.currentState?.reset();
       setState(() => _gymPlan = null);
-    } on FirebaseFunctionsException catch(e) {
-      if(!mounted) return;
+    } on FirebaseFunctionsException catch (e) {
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(e.message ?? 'Could not create the gym')),
       );
@@ -75,7 +76,8 @@ class _PlatformAdminScreenState extends State<PlatformAdminScreen> {
       log('createGym failed: $e');
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Something went wrong. Please try again.')),
+        const SnackBar(
+            content: Text('Something went wrong. Please try again.')),
       );
     } finally {
       if (mounted) setState(() => _isSubmitting = false);
