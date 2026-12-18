@@ -20,7 +20,7 @@ class NotificationService {
 
   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
   final FlutterLocalNotificationsPlugin _localNotifications =
-  FlutterLocalNotificationsPlugin();
+      FlutterLocalNotificationsPlugin();
 
   Future<void> initialize() async {
     // Request permission (iOS will show a dialog; Android auto-grants)
@@ -78,10 +78,10 @@ class NotificationService {
 
   Future<void> _initializeLocalNotifications() async {
     const AndroidInitializationSettings androidSettings =
-    AndroidInitializationSettings('@mipmap/ic_launcher');
+        AndroidInitializationSettings('@mipmap/ic_launcher');
 
     const DarwinInitializationSettings iOSSettings =
-    DarwinInitializationSettings(
+        DarwinInitializationSettings(
       requestAlertPermission: false,
       requestBadgePermission: true,
       requestSoundPermission: false,
@@ -160,7 +160,8 @@ class NotificationService {
       navigator.popUntil((route) => route.isFirst);
       if (updateId != null) {
         navigator.push(
-          MaterialPageRoute(builder: (_) => GymUpdateDetailScreen(updateId: updateId)),
+          MaterialPageRoute(
+              builder: (_) => GymUpdateDetailScreen(updateId: updateId)),
         );
       }
     } else {
@@ -193,7 +194,6 @@ class NotificationService {
     });
   }
 }
-
 
 // Runs in a separate isolate when a message arrives in the background
 // Must be top-level, public, and marked so release builds keep it

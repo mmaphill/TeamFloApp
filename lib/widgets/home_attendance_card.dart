@@ -41,11 +41,14 @@ class _HomeAttendanceCardState extends State<HomeAttendanceCard> {
     });
 
     // Next class at the gym (shown when the member isn't signed up for anything)
-    _classesSubscription = _scheduleService.getUpcomingClassesStream().listen((classes) {
+    _classesSubscription =
+        _scheduleService.getUpcomingClassesStream().listen((classes) {
       if (!mounted) return;
-      final adultClasses =
-      classes.where((c) => !c.classType.toLowerCase().contains('kids')).toList();
-      setState(() => _nextGymClass = adultClasses.isEmpty ? null : adultClasses.first);
+      final adultClasses = classes
+          .where((c) => !c.classType.toLowerCase().contains('kids'))
+          .toList();
+      setState(() =>
+          _nextGymClass = adultClasses.isEmpty ? null : adultClasses.first);
     }, onError: (e) {
       log('Home: error loading upcoming classes: $e');
     });
@@ -73,7 +76,8 @@ class _HomeAttendanceCardState extends State<HomeAttendanceCard> {
           ),
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('Leave', style: TextStyle(color: AppColors.error)),
+            child:
+                const Text('Leave', style: TextStyle(color: AppColors.error)),
           ),
         ],
       ),
@@ -81,18 +85,21 @@ class _HomeAttendanceCardState extends State<HomeAttendanceCard> {
     if (confirm != true) return;
 
     setState(() => _isBusy = true);
-    final error = await _scheduleService.unmarkAttendance(record.classId, _currentUser.uid);
+    final error = await _scheduleService.unmarkAttendance(
+        record.classId, _currentUser.uid);
     if (!mounted) return;
     setState(() => _isBusy = false);
 
     if (error != null) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(error)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(error)));
     }
   }
 
   Future<void> _join(ClassSchedule classSchedule) async {
     setState(() => _isBusy = true);
-    final error = await _scheduleService.joinClass(classSchedule.classId, _currentUser.uid);
+    final error = await _scheduleService.joinClass(
+        classSchedule.classId, _currentUser.uid);
     if (!mounted) return;
     setState(() => _isBusy = false);
 
@@ -134,7 +141,9 @@ class _HomeAttendanceCardState extends State<HomeAttendanceCard> {
           child: _pill(
             icon: Icons.local_fire_department,
             iconColor: AppColors.warning,
-            title: hasStreak ? '${stats.streakWeeks}-week streak' : 'Start a streak',
+            title: hasStreak
+                ? '${stats.streakWeeks}-week streak'
+                : 'Start a streak',
             subtitle: hasStreak ? 'keep it going' : 'train this week',
           ),
         ),
@@ -174,13 +183,15 @@ class _HomeAttendanceCardState extends State<HomeAttendanceCard> {
               children: [
                 Text(
                   title,
-                  style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold),
+                  style: theme.textTheme.bodyMedium
+                      ?.copyWith(fontWeight: FontWeight.bold),
                   overflow: TextOverflow.ellipsis,
                 ),
                 Text(
                   subtitle,
                   style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.6),
+                    color: theme.textTheme.bodySmall?.color
+                        ?.withValues(alpha: 0.6),
                   ),
                 ),
               ],
@@ -193,7 +204,8 @@ class _HomeAttendanceCardState extends State<HomeAttendanceCard> {
 
   Widget _buildMyNextClass(ClassHistoryRecord record) {
     final DateTime? day = record.sessionDay;
-    final String dateText = day == null ? record.day : AttendanceStats.shortDate(day);
+    final String dateText =
+        day == null ? record.day : AttendanceStats.shortDate(day);
 
     return _classCard(
       label: 'Your next class',
@@ -212,7 +224,7 @@ class _HomeAttendanceCardState extends State<HomeAttendanceCard> {
       label: 'Next at the gym',
       title: classSchedule.className,
       details:
-      '${classSchedule.day}, ${classSchedule.sessionDateLabel} · ${classSchedule.startTime} – ${classSchedule.endTime}',
+          '${classSchedule.day}, ${classSchedule.sessionDateLabel} · ${classSchedule.startTime} – ${classSchedule.endTime}',
       action: ElevatedButton(
         onPressed: _isBusy ? null : () => _join(classSchedule),
         style: ElevatedButton.styleFrom(
@@ -248,13 +260,15 @@ class _HomeAttendanceCardState extends State<HomeAttendanceCard> {
                   label.toUpperCase(),
                   style: theme.textTheme.labelSmall?.copyWith(
                     letterSpacing: 1,
-                    color: theme.textTheme.labelSmall?.color?.withValues(alpha: 0.6),
+                    color: theme.textTheme.labelSmall?.color
+                        ?.withValues(alpha: 0.6),
                   ),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   title,
-                  style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                  style: theme.textTheme.titleMedium
+                      ?.copyWith(fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 4),
                 Text(details, style: theme.textTheme.bodySmall),

@@ -39,7 +39,9 @@ class _EditGymUpdateScreenState extends State<EditGymUpdateScreen> {
   bool get _isEditing => widget.existing != null;
 
   bool get _hasExistingMedia =>
-      (widget.existing?.hasMedia ?? false) && !_removeExistingMedia && _newMediaFile == null;
+      (widget.existing?.hasMedia ?? false) &&
+      !_removeExistingMedia &&
+      _newMediaFile == null;
 
   @override
   void initState() {
@@ -105,7 +107,9 @@ class _EditGymUpdateScreenState extends State<EditGymUpdateScreen> {
     final today = DateTime(now.year, now.month, now.day);
     final picked = await showDatePicker(
       context: context,
-      initialDate: (_eventDate != null && !_eventDate!.isBefore(today)) ? _eventDate! : today,
+      initialDate: (_eventDate != null && !_eventDate!.isBefore(today))
+          ? _eventDate!
+          : today,
       firstDate: today,
       lastDate: DateTime(now.year + 2, now.month, now.day),
     );
@@ -212,7 +216,8 @@ class _EditGymUpdateScreenState extends State<EditGymUpdateScreen> {
                 if (_newMediaFile != null || _hasExistingMedia)
                   TextButton(
                     onPressed: _removeMedia,
-                    child: const Text('Remove', style: TextStyle(color: AppColors.error)),
+                    child: const Text('Remove',
+                        style: TextStyle(color: AppColors.error)),
                   ),
               ],
             ),
@@ -222,15 +227,17 @@ class _EditGymUpdateScreenState extends State<EditGymUpdateScreen> {
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.event),
-              title: Text(_eventDate == null ? 'No date' : AttendanceStats.shortDate(_eventDate!)),
+              title: Text(_eventDate == null
+                  ? 'No date'
+                  : AttendanceStats.shortDate(_eventDate!)),
               subtitle: const Text('Dated updates hide after the event day'),
               trailing: _eventDate == null
                   ? null
                   : IconButton(
-                icon: const Icon(Icons.clear),
-                tooltip: 'Remove date',
-                onPressed: () => setState(() => _eventDate = null),
-              ),
+                      icon: const Icon(Icons.clear),
+                      tooltip: 'Remove date',
+                      onPressed: () => setState(() => _eventDate = null),
+                    ),
               onTap: _pickDate,
             ),
 
@@ -239,7 +246,8 @@ class _EditGymUpdateScreenState extends State<EditGymUpdateScreen> {
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
                 title: const Text('Notify members'),
-                subtitle: const Text('Sends a push notification to everyone in the gym'),
+                subtitle: const Text(
+                    'Sends a push notification to everyone in the gym'),
                 value: _notify,
                 onChanged: (v) => setState(() => _notify = v),
               ),
@@ -255,21 +263,22 @@ class _EditGymUpdateScreenState extends State<EditGymUpdateScreen> {
                 onPressed: _saving ? null : _save,
                 child: _saving
                     ? const SizedBox(
-                  height: 20,
-                  width: 20,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                    valueColor: AlwaysStoppedAnimation<Color>(AppColors.onPrimary),
-                  ),
-                )
+                        height: 20,
+                        width: 20,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          valueColor: AlwaysStoppedAnimation<Color>(
+                              AppColors.onPrimary),
+                        ),
+                      )
                     : Text(
-                  _isEditing ? 'Save' : 'Post',
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.onPrimary,
-                  ),
-                ),
+                        _isEditing ? 'Save' : 'Post',
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.onPrimary,
+                        ),
+                      ),
               ),
             ),
             if (_saving && _newMediaType == GymUpdate.typeVideo)
@@ -293,7 +302,8 @@ class _EditGymUpdateScreenState extends State<EditGymUpdateScreen> {
     if (_newMediaFile != null && _newMediaType == GymUpdate.typeImage) {
       return ClipRRect(
         borderRadius: BorderRadius.circular(12),
-        child: Image.file(_newMediaFile!, height: height, width: double.infinity, fit: BoxFit.cover),
+        child: Image.file(_newMediaFile!,
+            height: height, width: double.infinity, fit: BoxFit.cover),
       );
     }
     // A newly picked video (not played here, just confirmed)
@@ -306,7 +316,8 @@ class _EditGymUpdateScreenState extends State<EditGymUpdateScreen> {
       if (e.isVideo) return _placeholder(Icons.videocam, 'Current video', height);
       return ClipRRect(
         borderRadius: BorderRadius.circular(12),
-        child: Image.network(e.mediaUrl!, height: height, width: double.infinity, fit: BoxFit.cover),
+        child: Image.network(e.mediaUrl!,
+            height: height, width: double.infinity, fit: BoxFit.cover),
       );
     }
     return const SizedBox.shrink();
@@ -336,7 +347,10 @@ class _EditGymUpdateScreenState extends State<EditGymUpdateScreen> {
       padding: const EdgeInsets.only(bottom: 8),
       child: Text(
         text,
-        style: Theme.of(context).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600),
+        style: Theme.of(context)
+            .textTheme
+            .labelLarge
+            ?.copyWith(fontWeight: FontWeight.w600),
       ),
     );
   }

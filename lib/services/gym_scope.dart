@@ -6,7 +6,8 @@ class GymScope {
 
   static FirebaseFirestore get _db => FirebaseFirestore.instance;
 
-  static String get gymId => GymService.instance.gymId ?? GymService.legacyGymId;
+  static String get gymId =>
+      GymService.instance.gymId ?? GymService.legacyGymId;
 
   static bool get isScoped => GymService.instance.dataScoped;
 

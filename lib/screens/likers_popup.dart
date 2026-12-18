@@ -82,9 +82,9 @@ class _LikersPopupState extends State<LikersPopup> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               ...names.map((name) => Padding(
-                padding: const EdgeInsets.symmetric(vertical: 4),
-                child: Text(name),
-              )),
+                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    child: Text(name),
+                  )),
               if (hasMore)
                 Padding(
                   padding: const EdgeInsets.only(top: 12),

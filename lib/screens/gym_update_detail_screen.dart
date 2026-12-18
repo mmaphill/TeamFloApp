@@ -40,30 +40,31 @@ class _GymUpdateDetailScreenState extends State<GymUpdateDetailScreen> {
       body: _future == null
           ? const Center(child: CircularProgressIndicator())
           : FutureBuilder<GymUpdate?>(
-        future: _future,
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          if (snapshot.hasError) {
-            return _message('Could not load this update.\n${snapshot.error}');
-          }
-          final update = snapshot.data;
-          if (update == null) {
-            return _message('This update was removed.');
-          }
-          return ListView(
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            children: [
-              GymUpdateCard(
-                update: update,
-                startExpanded: true,
-                canManage: AppRoles.canSendAnnouncements(gym.role),
-              ),
-            ],
-          );
-        },
-      ),
+              future: _future,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                if (snapshot.hasError) {
+                  return _message(
+                      'Could not load this update.\n${snapshot.error}');
+                }
+                final update = snapshot.data;
+                if (update == null) {
+                  return _message('This update was removed.');
+                }
+                return ListView(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  children: [
+                    GymUpdateCard(
+                      update: update,
+                      startExpanded: true,
+                      canManage: AppRoles.canSendAnnouncements(gym.role),
+                    ),
+                  ],
+                );
+              },
+            ),
     );
   }
 

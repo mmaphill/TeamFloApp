@@ -82,7 +82,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
 
       // Avoid duplicates
       final exists = _mentions.any(
-            (m) => m.userId == userId && m.startIndex == startIndex,
+        (m) => m.userId == userId && m.startIndex == startIndex,
       );
 
       if (!exists) {
@@ -129,7 +129,8 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
       _media.addAll(kept.map((x) => _PickedMedia(File(x.path), 'image')));
     });
     if (picked.length > kept.length) {
-      _showMessage('Only the first $spotsLeft were added (max $_maxMedia per post)');
+      _showMessage(
+          'Only the first $spotsLeft were added (max $_maxMedia per post)');
     }
   }
 
@@ -139,7 +140,10 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
       return;
     }
 
-    final picked = await _picker.pickVideo(source: ImageSource.gallery, maxDuration: const Duration(minutes: 3),);
+    final picked = await _picker.pickVideo(
+      source: ImageSource.gallery,
+      maxDuration: const Duration(minutes: 3),
+    );
     if (picked == null) return;
 
     final file = File(picked.path);
@@ -176,7 +180,8 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
       final List<String> mediaTypes = [];
       for (int i = 0; i < _media.length; i++) {
         if (_media.length > 1) {
-          setState(() => _uploadStatus = 'Uploading ${i + 1} of ${_media.length}...');
+          setState(() =>
+              _uploadStatus = 'Uploading ${i + 1} of ${_media.length}...');
         } else {
           setState(() => _uploadStatus = 'Uploading...');
         }
@@ -187,7 +192,8 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
             : await _storageService.uploadImage(item.file, currentUser.uid);
 
         if (url == null) {
-          throw Exception('Upload failed for ${item.type == 'video' ? 'a video' : 'a photo'}. Check your connection and try again.');
+          throw Exception(
+              'Upload failed for ${item.type == 'video' ? 'a video' : 'a photo'}. Check your connection and try again.');
         }
         mediaUrls.add(url);
         mediaTypes.add(item.type);
@@ -324,23 +330,23 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                   onPressed: _isLoading ? null : _submitPost,
                   child: _isLoading
                       ? const SizedBox(
-                    height: 20,
-                    width: 20,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      valueColor: AlwaysStoppedAnimation<Color>(
-                        AppColors.onPrimary,
-                      ),
-                    ),
-                  )
+                          height: 20,
+                          width: 20,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            valueColor: AlwaysStoppedAnimation<Color>(
+                              AppColors.onPrimary,
+                            ),
+                          ),
+                        )
                       : const Text(
-                    'Post',
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.onPrimary,
-                    ),
-                  ),
+                          'Post',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.onPrimary,
+                          ),
+                        ),
                 ),
               ),
 
@@ -374,13 +380,14 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
               ClipRRect(
                 borderRadius: BorderRadius.circular(8),
                 child: item.type == 'image'
-                    ? Image.file(item.file, width: size, height: size, fit: BoxFit.cover)
+                    ? Image.file(item.file,
+                        width: size, height: size, fit: BoxFit.cover)
                     : Container(
-                  width: size,
-                  height: size,
-                  color: context.colors.surfaceHigh,
-                  child: const Icon(Icons.play_circle_outline, size: 36),
-                ),
+                        width: size,
+                        height: size,
+                        color: context.colors.surfaceHigh,
+                        child: const Icon(Icons.play_circle_outline, size: 36),
+                      ),
               ),
               Positioned(
                 top: 2,
@@ -393,7 +400,8 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                       color: Colors.black54,
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(Icons.close, size: 16, color: Colors.white),
+                    child:
+                        const Icon(Icons.close, size: 16, color: Colors.white),
                   ),
                 ),
               ),

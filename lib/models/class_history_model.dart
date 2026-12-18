@@ -5,7 +5,7 @@ import 'class_schedule_model.dart';
 class AttendanceStatus {
   static const String signedUp = 'signedUp'; // Member tapped Join
   static const String attended = 'attended'; // Instructor confirmed they came
-  static const String noShow = 'noShow';     // Instructor marked them absent
+  static const String noShow = 'noShow'; // Instructor marked them absent
 }
 
 /// One member's record for one class session.
@@ -52,7 +52,8 @@ class ClassHistoryRecord {
 
   /// Data for a brand new sign-up. Copies class details so history still
   /// reads correctly if the class is renamed or deleted later.
-  static Map<String, dynamic> newSignUpData(ClassSchedule classSchedule, String userId) {
+  static Map<String, dynamic> newSignUpData(
+      ClassSchedule classSchedule, String userId) {
     return {
       'userId': userId,
       'classId': classSchedule.classId,
@@ -62,7 +63,8 @@ class ClassHistoryRecord {
       'day': classSchedule.day,
       'startTime': classSchedule.startTime,
       'endTime': classSchedule.endTime,
-      'durationMinutes': calculateDuration(classSchedule.startTime, classSchedule.endTime),
+      'durationMinutes':
+          calculateDuration(classSchedule.startTime, classSchedule.endTime),
       'status': AttendanceStatus.signedUp,
       'walkIn': false,
       'joinedAt': FieldValue.serverTimestamp(),
@@ -99,7 +101,10 @@ class ClassHistoryRecord {
     final int? month = int.tryParse(parts[1]);
     final int? dayOfMonth = int.tryParse(parts[2]);
     final int? endMinutes = ClassSchedule.parseTimeToMinutes(endTime);
-    if (year == null || month == null || dayOfMonth == null || endMinutes == null) {
+    if (year == null ||
+        month == null ||
+        dayOfMonth == null ||
+        endMinutes == null) {
       return null;
     }
     return DateTime(year, month, dayOfMonth, endMinutes ~/ 60, endMinutes % 60);
@@ -126,7 +131,7 @@ class ClassHistoryRecord {
   /// that no instructor marked as a no-show.
   bool get countsAsAttended =>
       status == AttendanceStatus.attended ||
-          (status == AttendanceStatus.signedUp && isPast);
+      (status == AttendanceStatus.signedUp && isPast);
 
   /// A sign-up for a class that hasn't ended yet.
   bool get isUpcoming => status == AttendanceStatus.signedUp && !isPast;

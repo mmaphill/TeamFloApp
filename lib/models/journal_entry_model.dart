@@ -19,7 +19,8 @@ class JournalEntry {
   final Map<String, List<String>> techniques; // User entered field
   final int rounds; // Number of rounds training
   final int submissions; // Number of submissions
-  final List<String> madeSubmissions; // One optional entry per submission (e.g. "Armbar", "RNC")
+  final List<String>
+      madeSubmissions; // One optional entry per submission (e.g. "Armbar", "RNC")
   final int submissionAttempts; // Total number of submissions attempted
   final int timesSubmitted; // Number of times submitted
   final List<String> caughtSubmitted; // Submissions you got caught in
@@ -192,7 +193,7 @@ class JournalEntry {
 
     return Map<String, List<String>>.from(
       (data as Map<String, dynamic>).map(
-            (key, value) => MapEntry(
+        (key, value) => MapEntry(
           key,
           List<String>.from(value as List? ?? []),
         ),

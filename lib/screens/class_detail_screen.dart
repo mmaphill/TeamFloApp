@@ -33,9 +33,8 @@ class _ClassDetailScreenState extends State<ClassDetailScreen> {
   Future<void> _loadClassDetails() async {
     try {
       // Read fresh data from Firestore instead of using widget.classSchedule
-      final classDoc = await GymScope.col('classes')
-          .doc(widget.classSchedule.classId)
-          .get();
+      final classDoc =
+          await GymScope.col('classes').doc(widget.classSchedule.classId).get();
 
       final data = classDoc.data();
       if (data == null) {
@@ -62,7 +61,8 @@ class _ClassDetailScreenState extends State<ClassDetailScreen> {
 
           if (userDoc.exists && userDoc.data() != null) {
             final userData = userDoc.data() as Map<String, dynamic>;
-            String name = userData['name'] ?? userData['email'] ?? 'Unknown User';
+            String name =
+                userData['name'] ?? userData['email'] ?? 'Unknown User';
             attendees.add({'name': name, 'userId': userId});
           }
         } catch (e) {
@@ -118,52 +118,22 @@ class _ClassDetailScreenState extends State<ClassDetailScreen> {
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Class Name
-            Text(
-              widget.classSchedule.className,
-              style: const TextStyle(
-                fontSize: 28,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            const SizedBox(height: 24),
-
-            // Instructor
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                border: Border.all(color: context.colors.border),
-                borderRadius: BorderRadius.circular(8),
-              ),
+              padding: const EdgeInsets.all(16.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  // Class Name
                   Text(
-                    'Instructor',
-                    style: TextStyle(fontSize: 12, color: context.colors.textMuted),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    widget.classSchedule.instructor,
+                    widget.classSchedule.className,
                     style: const TextStyle(
-                      fontSize: 16,
+                      fontSize: 28,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 16),
+                  const SizedBox(height: 24),
 
-            // Time & Day
-            Row(
-              children: [
-                Expanded(
-                  child: Container(
+                  // Instructor
+                  Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
                       border: Border.all(color: context.colors.border),
@@ -173,113 +143,149 @@ class _ClassDetailScreenState extends State<ClassDetailScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Day',
-                          style: TextStyle(fontSize: 12, color: context.colors.textMuted),
+                          'Instructor',
+                          style: TextStyle(
+                              fontSize: 12, color: context.colors.textMuted),
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          dayText,
+                          widget.classSchedule.instructor,
                           style: const TextStyle(
-                            fontSize: 14,
+                            fontSize: 16,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
                       ],
                     ),
                   ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      border: Border.all(color: context.colors.border),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Time',
-                          style: TextStyle(fontSize: 12, color: context.colors.textMuted),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          '${widget.classSchedule.startTime} - ${widget.classSchedule.endTime}',
-                          style: const TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold,
+                  const SizedBox(height: 16),
+
+                  // Time & Day
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Container(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            border: Border.all(color: context.colors.border),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Day',
+                                style: TextStyle(
+                                    fontSize: 12,
+                                    color: context.colors.textMuted),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                dayText,
+                                style: const TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                      ],
-                    ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Container(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            border: Border.all(color: context.colors.border),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Time',
+                                style: TextStyle(
+                                    fontSize: 12,
+                                    color: context.colors.textMuted),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                '${widget.classSchedule.startTime} - ${widget.classSchedule.endTime}',
+                                style: const TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 24),
+                  const SizedBox(height: 24),
 
-            // Attendees
-            const Text(
-              'Attendees',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 12),
-
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                border: Border.all(color: context.colors.border),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '${_attendees.length}/${widget.classSchedule.capacity} Attending',
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
+                  // Attendees
+                  const Text(
+                    'Attendees',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 12),
-                  if (_attendees.isEmpty)
-                    const Text('No one has joined yet')
-                  else
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: _attendees
-                          .map((attendee) => Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 4),
-                        child: Text('• ${attendee['name']}'),
-                      )).toList(),
+
+                  Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      border: Border.all(color: context.colors.border),
+                      borderRadius: BorderRadius.circular(8),
                     ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '${_attendees.length}/${widget.classSchedule.capacity} Attending',
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        if (_attendees.isEmpty)
+                          const Text('No one has joined yet')
+                        else
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: _attendees
+                                .map((attendee) => Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 4),
+                                      child: Text('• ${attendee['name']}'),
+                                    ))
+                                .toList(),
+                          ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+
+                  // Join/Leave Button
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      onPressed: _isLoading ? null : _toggleAttendance,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor:
+                            _isAttending ? Colors.red : context.colors.primary,
+                        foregroundColor: AppColors.onPrimary,
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                      ),
+                      child: Text(
+                        _isAttending ? 'Leave Class' : 'Join Class',
+                        style: const TextStyle(fontSize: 16),
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
-            const SizedBox(height: 24),
-
-            // Join/Leave Button
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: _isLoading ? null : _toggleAttendance,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: _isAttending
-                      ? Colors.red
-                      : context.colors.primary,
-                  foregroundColor: AppColors.onPrimary,
-                  padding: const EdgeInsets.symmetric(vertical: 12),
-                ),
-                child: Text(
-                  _isAttending ? 'Leave Class' : 'Join Class',
-                  style: const TextStyle(fontSize: 16),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

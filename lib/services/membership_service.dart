@@ -43,7 +43,8 @@ class MembershipService {
           photoUrl: data['photoUrl'] as String?,
         );
       }).toList();
-      members.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+      members
+          .sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
       return members;
     });
   }
@@ -52,7 +53,9 @@ class MembershipService {
   /// to show. The server checks the caller's rank.
   Future<String?> removeFromGym(String targetUid) async {
     try {
-      await _functions.httpsCallable('removeFromGym').call({'targetUid': targetUid});
+      await _functions
+          .httpsCallable('removeFromGym')
+          .call({'targetUid': targetUid});
       return null;
     } on FirebaseFunctionsException catch (e) {
       log('removeFromGym failed: ${e.code} ${e.message}');

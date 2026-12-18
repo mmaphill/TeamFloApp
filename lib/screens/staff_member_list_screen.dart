@@ -36,7 +36,8 @@ class _StaffMemberListScreenState extends State<StaffMemberListScreen> {
   @override
   void initState() {
     super.initState();
-    _membersFuture = _service.loadMembers(widget.records.map((r) => r.userId).toSet());
+    _membersFuture =
+        _service.loadMembers(widget.records.map((r) => r.userId).toSet());
   }
 
   @override
@@ -49,18 +50,22 @@ class _StaffMemberListScreenState extends State<StaffMemberListScreen> {
       body: widget.records.isEmpty
           ? const Center(child: Text('No check-ins in this period yet.'))
           : FutureBuilder<Map<String, MemberSummary>>(
-        future: _membersFuture,
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          if (snapshot.hasError) {
-            return Center(child: Text('Could not load members.\n${snapshot.error}'));
-          }
-          final members = snapshot.data ?? {};
-          return widget.byMember ? _memberList(members) : _checkInList(members);
-        },
-      ),
+              future: _membersFuture,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                if (snapshot.hasError) {
+                  return Center(
+                      child:
+                          Text('Could not load members.\n${snapshot.error}'));
+                }
+                final members = snapshot.data ?? {};
+                return widget.byMember
+                    ? _memberList(members)
+                    : _checkInList(members);
+              },
+            ),
     );
   }
 
@@ -78,14 +83,19 @@ class _StaffMemberListScreenState extends State<StaffMemberListScreen> {
       ..sort((a, b) {
         final byCount = byUser[b]!.length.compareTo(byUser[a]!.length);
         if (byCount != 0) return byCount;
-        return _nameOf(members, a).toLowerCase().compareTo(_nameOf(members, b).toLowerCase());
+        return _nameOf(members, a)
+            .toLowerCase()
+            .compareTo(_nameOf(members, b).toLowerCase());
       });
 
     return ListView.separated(
       itemCount: userIds.length + 1,
       separatorBuilder: (_, __) => const Divider(height: 1),
       itemBuilder: (context, index) {
-        if (index == 0) return _countHeader('${userIds.length} ${userIds.length == 1 ? 'member' : 'members'}');
+        if (index == 0) {
+          return _countHeader(
+              '${userIds.length} ${userIds.length == 1 ? 'member' : 'members'}');
+        }
 
         final userId = userIds[index - 1];
         final records = byUser[userId]!; // already newest first
@@ -114,7 +124,10 @@ class _StaffMemberListScreenState extends State<StaffMemberListScreen> {
       itemCount: records.length + 1,
       separatorBuilder: (_, __) => const Divider(height: 1),
       itemBuilder: (context, index) {
-        if (index == 0) return _countHeader('${records.length} ${records.length == 1 ? 'check-in' : 'check-ins'}');
+        if (index == 0) {
+          return _countHeader(
+              '${records.length} ${records.length == 1 ? 'check-in' : 'check-ins'}');
+        }
 
         final r = records[index - 1];
         return ListTile(
@@ -143,7 +156,10 @@ class _StaffMemberListScreenState extends State<StaffMemberListScreen> {
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
       child: Text(
         text,
-        style: Theme.of(context).textTheme.labelLarge?.copyWith(color: context.colors.textMuted),
+        style: Theme.of(context)
+            .textTheme
+            .labelLarge
+            ?.copyWith(color: context.colors.textMuted),
       ),
     );
   }
@@ -159,9 +175,10 @@ class _StaffMemberListScreenState extends State<StaffMemberListScreen> {
       child: hasPhoto
           ? null
           : Text(
-        name.isNotEmpty ? name[0].toUpperCase() : '?',
-        style: const TextStyle(color: AppColors.onPrimary, fontWeight: FontWeight.bold),
-      ),
+              name.isNotEmpty ? name[0].toUpperCase() : '?',
+              style: const TextStyle(
+                  color: AppColors.onPrimary, fontWeight: FontWeight.bold),
+            ),
     );
   }
 

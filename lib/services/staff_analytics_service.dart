@@ -18,8 +18,10 @@ class StaffAnalyticsService {
   /// How many weeks to look back, including the current week.
   static const int weeksShown = 8;
 
-  CollectionReference<Map<String, dynamic>> get _history => GymScope.col('classHistory');
-  CollectionReference<Map<String, dynamic>> get _classes => GymScope.col('classes');
+  CollectionReference<Map<String, dynamic>> get _history =>
+      GymScope.col('classHistory');
+  CollectionReference<Map<String, dynamic>> get _classes =>
+      GymScope.col('classes');
 
   Future<StaffAnalytics> load() async {
     final DateTime now = DateTime.now();
@@ -28,8 +30,9 @@ class StaffAnalyticsService {
     // All three loads start at once, then we wait for each.
     // sessionDate is stored as 'yyyy-MM-dd', so comparing the text works
     // like comparing dates. One range filter on one field: no extra index.
-    final historyFuture =
-    _history.where('sessionDate', isGreaterThanOrEqualTo: dateKey(from)).get();
+    final historyFuture = _history
+        .where('sessionDate', isGreaterThanOrEqualTo: dateKey(from))
+        .get();
     final classesFuture = _classes.get();
     final membersFuture = _loadGymMembers(); // STEP 2
 
@@ -78,7 +81,8 @@ class StaffAnalyticsService {
         // missing, the model may fill in "now", which would make old
         // accounts look like brand new members.
         final rawCreated = data['createdAt'];
-        final DateTime? joined = rawCreated is Timestamp ? rawCreated.toDate() : null;
+        final DateTime? joined =
+            rawCreated is Timestamp ? rawCreated.toDate() : null;
 
         list.add(MemberInfo(
           id: doc.id,
@@ -140,9 +144,9 @@ class MemberInfo {
   final String id;
   final String name;
   final String? photoUrl;
-  final String role;     // normalized: owner, manager, ..., member
+  final String role; // normalized: owner, manager, ..., member
   final DateTime? joined; // null if the account has no createdAt
-  final String? belt;     // most recent belt, null if none recorded
+  final String? belt; // most recent belt, null if none recorded
 
   const MemberInfo({
     required this.id,
@@ -198,14 +202,14 @@ class ClassPerformance {
 /// Every number the staff analytics screen shows.
 class StaffAnalytics {
   final List<DateTime> weekStarts; // oldest first
-  final List<int> weeklyTotals;    // same order as weekStarts
+  final List<int> weeklyTotals; // same order as weekStarts
   final int thisWeek;
   final int lastWeek;
   final int thisMonth;
-  final int membersThisWeek;       // different people who trained
+  final int membersThisWeek; // different people who trained
   final int membersThisMonth;
-  final double noShowRate;         // 0.0 to 1.0
-  final int unreviewed;            // past sign-ups no instructor has checked
+  final double noShowRate; // 0.0 to 1.0
+  final int unreviewed; // past sign-ups no instructor has checked
   final List<double> avgByWeekday; // Mon..Sun, average check-ins per week
   final List<ClassPerformance> classes; // busiest first
   final List<ClassSchedule> emptyClasses; // on the schedule, nobody came
@@ -218,21 +222,23 @@ class StaffAnalytics {
   // ---------- STEP 2: member activity and growth ----------
   /// A member counts as active if they trained within this many days.
   static const int activeDays = 14;
+
   /// How many months the "new members" chart shows, including this one.
   static const int monthsShown = 6;
 
-  final int memberCount;  // role 'member' only
-  final int staffCount;   // owner, manager, instructor, front desk
+  final int memberCount; // role 'member' only
+  final int staffCount; // owner, manager, instructor, front desk
   /// Check-ins in the last 14 days by members (the "Active" tile's list)
   final List<ClassHistoryRecord> activeRecords;
   final int activeCount;
+
   /// Members who haven't trained in 14+ days. Most recently lapsed first
   /// (easiest to win back), then members with no classes in 8 weeks.
   final List<MemberActivity> watchList;
-  final List<DateTime> monthStarts;   // oldest first
-  final List<int> newMembersByMonth;  // same order as monthStarts
+  final List<DateTime> monthStarts; // oldest first
+  final List<int> newMembersByMonth; // same order as monthStarts
   final int newThisMonth;
-  final int unknownJoinDate;          // members with no createdAt
+  final int unknownJoinDate; // members with no createdAt
   /// Belt -> number of members, most common first. 'No belt' if none.
   final List<MapEntry<String, int>> beltCounts;
 
@@ -271,24 +277,29 @@ class StaffAnalytics {
   }
 
   factory StaffAnalytics.compute(
-      List<ClassHistoryRecord> records,
-      List<ClassSchedule> schedule, {
-        List<MemberInfo> members = const [],
-        DateTime? now,
-      }) {
+    List<ClassHistoryRecord> records,
+    List<ClassSchedule> schedule, {
+    List<MemberInfo> members = const [],
+    DateTime? now,
+  }) {
     final DateTime today = now ?? DateTime.now();
     final DateTime thisWeekStart = AttendanceStats.weekStartOf(today);
-    final DateTime lastWeekStart =
-    DateTime(thisWeekStart.year, thisWeekStart.month, thisWeekStart.day - 7);
+    final DateTime lastWeekStart = DateTime(
+        thisWeekStart.year, thisWeekStart.month, thisWeekStart.day - 7);
     final DateTime firstWeek = firstWeekStart(today);
 
     // Only classes that have already ended, inside the 8 weeks
     final past = records
-        .where((r) => r.sessionDay != null && r.isPast && !r.sessionDay!.isBefore(firstWeek))
+        .where((r) =>
+            r.sessionDay != null &&
+            r.isPast &&
+            !r.sessionDay!.isBefore(firstWeek))
         .toList();
     final attended = past.where((r) => r.countsAsAttended).toList();
-    final int noShowCount = past.where((r) => r.status == AttendanceStatus.noShow).length;
-    final int unreviewed = past.where((r) => r.status == AttendanceStatus.signedUp).length;
+    final int noShowCount =
+        past.where((r) => r.status == AttendanceStatus.noShow).length;
+    final int unreviewed =
+        past.where((r) => r.status == AttendanceStatus.signedUp).length;
 
     // ----- Weekly totals -----
     final Map<DateTime, int> byWeek = {};
@@ -299,16 +310,19 @@ class StaffAnalytics {
     final List<DateTime> weekStarts = [];
     final List<int> weeklyTotals = [];
     for (int i = StaffAnalyticsService.weeksShown - 1; i >= 0; i--) {
-      final start = DateTime(thisWeekStart.year, thisWeekStart.month, thisWeekStart.day - 7 * i);
+      final start = DateTime(
+          thisWeekStart.year, thisWeekStart.month, thisWeekStart.day - 7 * i);
       weekStarts.add(start);
       weeklyTotals.add(byWeek[start] ?? 0);
     }
 
     // ----- This week / this month -----
     final thisWeekRecords =
-    attended.where((r) => !r.sessionDay!.isBefore(thisWeekStart)).toList();
+        attended.where((r) => !r.sessionDay!.isBefore(thisWeekStart)).toList();
     final thisMonthRecords = attended
-        .where((r) => r.sessionDay!.year == today.year && r.sessionDay!.month == today.month)
+        .where((r) =>
+            r.sessionDay!.year == today.year &&
+            r.sessionDay!.month == today.month)
         .toList();
 
     // ----- Busiest days (full weeks only, so this week doesn't drag it down) -----
@@ -348,10 +362,11 @@ class StaffAnalytics {
     classes.sort((a, b) => b.avgPerSession.compareTo(a.avgPerSession));
 
     final emptyClasses =
-    schedule.where((c) => !byClass.containsKey(c.classId)).toList();
+        schedule.where((c) => !byClass.containsKey(c.classId)).toList();
 
-    final int reviewed = attended.where((r) => r.status == AttendanceStatus.attended).length +
-        noShowCount;
+    final int reviewed =
+        attended.where((r) => r.status == AttendanceStatus.attended).length +
+            noShowCount;
 
     // Newest first for the member lists
     int newestFirst(ClassHistoryRecord a, ClassHistoryRecord b) =>
@@ -372,19 +387,22 @@ class StaffAnalytics {
       if (prev == null || day.isAfter(prev)) lastClass[r.userId] = day;
     }
 
-    final DateTime activeCutoff = DateTime(today.year, today.month, today.day - activeDays);
+    final DateTime activeCutoff =
+        DateTime(today.year, today.month, today.day - activeDays);
 
     final activeRecords = attended
-        .where((r) => memberIds.contains(r.userId) && !r.sessionDay!.isBefore(activeCutoff))
+        .where((r) =>
+            memberIds.contains(r.userId) &&
+            !r.sessionDay!.isBefore(activeCutoff))
         .toList()
       ..sort(newestFirst);
     final int activeCount = activeRecords.map((r) => r.userId).toSet().length;
 
     final watchList = gymMembers
         .where((m) {
-      final last = lastClass[m.id];
-      return last == null || last.isBefore(activeCutoff);
-    })
+          final last = lastClass[m.id];
+          return last == null || last.isBefore(activeCutoff);
+        })
         .map((m) => MemberActivity(m, lastClass[m.id]))
         .toList()
       ..sort((a, b) {
@@ -394,7 +412,9 @@ class StaffAnalytics {
         }
         if (a.lastClass != null) return -1;
         if (b.lastClass != null) return 1;
-        return a.member.name.toLowerCase().compareTo(b.member.name.toLowerCase());
+        return a.member.name
+            .toLowerCase()
+            .compareTo(b.member.name.toLowerCase());
       });
 
     // ---------- STEP 2: growth ----------
@@ -405,9 +425,9 @@ class StaffAnalytics {
       monthStarts.add(start);
       newByMonth.add(gymMembers
           .where((m) =>
-      m.joined != null &&
-          m.joined!.year == start.year &&
-          m.joined!.month == start.month)
+              m.joined != null &&
+              m.joined!.year == start.year &&
+              m.joined!.month == start.month)
           .length);
     }
 

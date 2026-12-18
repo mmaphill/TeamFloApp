@@ -32,8 +32,8 @@ class AuthService {
   }) async {
     try {
       // Create user in Firebase Auth
-      UserCredential userCredential = await _auth
-          .createUserWithEmailAndPassword(
+      UserCredential userCredential =
+          await _auth.createUserWithEmailAndPassword(
         email: email,
         password: password,
       );
@@ -102,7 +102,8 @@ class AuthService {
   // Get user role from Firestore
   Future<String?> getUserRole(String uid) async {
     try {
-      DocumentSnapshot doc = await _firestore.collection('users').doc(uid).get();
+      DocumentSnapshot doc =
+          await _firestore.collection('users').doc(uid).get();
       return doc['role'] as String?;
     } catch (e) {
       return null;
@@ -112,7 +113,8 @@ class AuthService {
   // Get user data from Firestore
   Future<Map<String, dynamic>?> getUserData(String uid) async {
     try {
-      DocumentSnapshot doc = await _firestore.collection('users').doc(uid).get();
+      DocumentSnapshot doc =
+          await _firestore.collection('users').doc(uid).get();
       return doc.data() as Map<String, dynamic>?;
     } catch (e) {
       return null;
@@ -222,10 +224,10 @@ class AuthService {
     try {
       await FirebaseFunctions.instance
           .httpsCallable(
-        'deleteMyAccount',
-        // Deleting a lot of posts and comments can take a while
-        options: HttpsCallableOptions(timeout: const Duration(minutes: 5)),
-      )
+            'deleteMyAccount',
+            // Deleting a lot of posts and comments can take a while
+            options: HttpsCallableOptions(timeout: const Duration(minutes: 5)),
+          )
           .call();
     } on FirebaseFunctionsException catch (e) {
       return e.message ?? 'Could not delete your account. Please try again.';
@@ -244,12 +246,12 @@ class AuthService {
   }
 
   Future<String?> updateBeltRank(
-      String uid,
-      int beltIndex,
-      String newRank,
-      DateTime newPromotionDate,
-      String notes,
-      ) async {
+    String uid,
+    int beltIndex,
+    String newRank,
+    DateTime newPromotionDate,
+    String notes,
+  ) async {
     try {
       // Fetch current belt history
       final userDoc = await _firestore.collection('users').doc(uid).get();
@@ -278,9 +280,9 @@ class AuthService {
   }
 
   Future<String?> updateProfileFields(
-      String uid,
-      Map<String, dynamic> fields,
-      ) async {
+    String uid,
+    Map<String, dynamic> fields,
+  ) async {
     try {
       await _firestore.collection('users').doc(uid).update(fields);
       return null; // successful update

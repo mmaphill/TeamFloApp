@@ -13,7 +13,8 @@ class VideoPlayerModal extends StatefulWidget {
   State<VideoPlayerModal> createState() => _VideoPlayerModalState();
 }
 
-class _VideoPlayerModalState extends State<VideoPlayerModal> with SingleTickerProviderStateMixin {
+class _VideoPlayerModalState extends State<VideoPlayerModal>
+    with SingleTickerProviderStateMixin {
   late VideoPlayerController _controller;
   late AnimationController _fadeController;
   late Animation<double> _fadeAnimation;
@@ -60,7 +61,7 @@ class _VideoPlayerModalState extends State<VideoPlayerModal> with SingleTickerPr
   }
 
   void _handleTap() {
-    setState((){
+    setState(() {
       if (_controller.value.isPlaying) {
         _controller.pause();
       } else {

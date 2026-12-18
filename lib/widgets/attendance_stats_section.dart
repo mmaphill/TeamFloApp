@@ -24,7 +24,8 @@ class AttendanceStatsSection extends StatelessWidget {
         Center(
           child: Text(
             'Attendance',
-            style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+            style: theme.textTheme.titleLarge
+                ?.copyWith(fontWeight: FontWeight.bold),
           ),
         ),
         const SizedBox(height: 16),
@@ -85,7 +86,8 @@ class AttendanceStatsSection extends StatelessWidget {
 
   // ---------- Tiles ----------
 
-  Widget _statTile(BuildContext context, String label, String value, String subtitle) {
+  Widget _statTile(
+      BuildContext context, String label, String value, String subtitle) {
     final theme = Theme.of(context);
     return Container(
       padding: const EdgeInsets.all(12),
@@ -100,7 +102,8 @@ class AttendanceStatsSection extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             value,
-            style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
+            style: theme.textTheme.headlineSmall
+                ?.copyWith(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 4),
           Text(
@@ -117,7 +120,10 @@ class AttendanceStatsSection extends StatelessWidget {
   Widget _sectionLabel(BuildContext context, String text) {
     return Text(
       text,
-      style: Theme.of(context).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600),
+      style: Theme.of(context)
+          .textTheme
+          .labelMedium
+          ?.copyWith(fontWeight: FontWeight.w600),
     );
   }
 
@@ -140,7 +146,8 @@ class AttendanceStatsSection extends StatelessWidget {
             children: [
               Text(
                 '${stats.totalClasses} classes',
-                style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold),
+                style: theme.textTheme.bodyMedium
+                    ?.copyWith(fontWeight: FontWeight.bold),
               ),
               Text('Next: $next', style: theme.textTheme.bodySmall),
             ],
@@ -149,7 +156,8 @@ class AttendanceStatsSection extends StatelessWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(6),
             child: LinearProgressIndicator(
-              value: ((stats.totalClasses - previous) / (next - previous)).clamp(0.0, 1.0),
+              value: ((stats.totalClasses - previous) / (next - previous))
+                  .clamp(0.0, 1.0),
               minHeight: 10,
               backgroundColor: theme.dividerColor,
               valueColor: AlwaysStoppedAnimation<Color>(theme.primaryColor),
@@ -163,7 +171,8 @@ class AttendanceStatsSection extends StatelessWidget {
             ),
           ),
         ] else
-          Text('Every milestone reached. Legend.', style: theme.textTheme.bodyMedium),
+          Text('Every milestone reached. Legend.',
+              style: theme.textTheme.bodyMedium),
         if (reached.isNotEmpty) ...[
           const SizedBox(height: 12),
           Wrap(
@@ -171,7 +180,8 @@ class AttendanceStatsSection extends StatelessWidget {
             runSpacing: 8,
             children: reached.map((m) {
               return Chip(
-                avatar: const Icon(Icons.emoji_events, size: 18, color: AppColors.gold),
+                avatar: const Icon(Icons.emoji_events,
+                    size: 18, color: AppColors.gold),
                 label: Text('$m classes'),
               );
             }).toList(),
@@ -186,7 +196,8 @@ class AttendanceStatsSection extends StatelessWidget {
   Widget _buildWeeklyChart(BuildContext context) {
     final theme = Theme.of(context);
     final weeks = stats.lastEightWeeks;
-    final int maxCount = weeks.fold<int>(0, (m, w) => w.total > m ? w.total : m);
+    final int maxCount =
+        weeks.fold<int>(0, (m, w) => w.total > m ? w.total : m);
     const double maxBarHeight = 80;
     final double scale = maxCount == 0 ? 0 : maxBarHeight / maxCount;
     final Color solid = theme.primaryColor;
@@ -227,7 +238,8 @@ class AttendanceStatsSection extends StatelessWidget {
                             color: light,
                             borderRadius: week.confirmed == 0
                                 ? BorderRadius.circular(4)
-                                : const BorderRadius.vertical(top: Radius.circular(4)),
+                                : const BorderRadius.vertical(
+                                    top: Radius.circular(4)),
                           ),
                         ),
                       // Confirmed on the bottom (solid)
@@ -239,15 +251,18 @@ class AttendanceStatsSection extends StatelessWidget {
                             color: solid,
                             borderRadius: week.unconfirmed == 0
                                 ? BorderRadius.circular(4)
-                                : const BorderRadius.vertical(bottom: Radius.circular(4)),
+                                : const BorderRadius.vertical(
+                                    bottom: Radius.circular(4)),
                           ),
                         ),
                       if (week.total == 0)
-                        Container(width: 22, height: 2, color: theme.dividerColor),
+                        Container(
+                            width: 22, height: 2, color: theme.dividerColor),
                       const SizedBox(height: 8),
                       Text(
                         AttendanceStats.monthDay(week.weekStart),
-                        style: theme.textTheme.labelSmall?.copyWith(fontSize: 9),
+                        style:
+                            theme.textTheme.labelSmall?.copyWith(fontSize: 9),
                       ),
                     ],
                   ),
@@ -282,8 +297,8 @@ class AttendanceStatsSection extends StatelessWidget {
                 Text(
                   'Week of ${AttendanceStats.monthDay(week.weekStart)}',
                   style: Theme.of(sheetContext).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+                        fontWeight: FontWeight.bold,
+                      ),
                 ),
                 const SizedBox(height: 8),
                 if (week.records.isEmpty)
@@ -322,7 +337,8 @@ class AttendanceStatsSection extends StatelessWidget {
             height: 18,
             child: Row(
               children: segments
-                  .map((s) => Expanded(flex: s.$2, child: Container(color: s.$3)))
+                  .map((s) =>
+                      Expanded(flex: s.$2, child: Container(color: s.$3)))
                   .toList(),
             ),
           ),
@@ -333,10 +349,10 @@ class AttendanceStatsSection extends StatelessWidget {
           runSpacing: 4,
           children: segments
               .map((s) => _legendDot(
-            context,
-            s.$3,
-            '${s.$1} ${(s.$2 * 100 / total).round()}%',
-          ))
+                    context,
+                    s.$3,
+                    '${s.$1} ${(s.$2 * 100 / total).round()}%',
+                  ))
               .toList(),
         ),
       ],
@@ -415,7 +431,8 @@ class AttendanceStatsSection extends StatelessWidget {
     }
 
     final DateTime? day = record.sessionDay;
-    final String dateText = day == null ? record.day : AttendanceStats.shortDate(day);
+    final String dateText =
+        day == null ? record.day : AttendanceStats.shortDate(day);
 
     return ListTile(
       contentPadding: EdgeInsets.zero,
@@ -425,17 +442,18 @@ class AttendanceStatsSection extends StatelessWidget {
       isThreeLine: true,
       trailing: (record.countsAsAttended && day != null)
           ? IconButton(
-        icon: const Icon(Icons.edit_note),
-        tooltip: 'Log this class',
-        onPressed: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (_) => JournalEntryScreen(userId: userId, date: day),
-            ),
-          );
-        },
-      )
+              icon: const Icon(Icons.edit_note),
+              tooltip: 'Log this class',
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) =>
+                        JournalEntryScreen(userId: userId, date: day),
+                  ),
+                );
+              },
+            )
           : null,
     );
   }

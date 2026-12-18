@@ -47,9 +47,9 @@ class _MembersScreenState extends State<MembersScreen> {
         title: Text('Remove ${member.name}?'),
         content: const Text(
           'They will lose access to the app right away. Their posts and '
-              'journal entries stay.\n\n'
-              'To let them back in later, use "Invite again" under Invites > Revoked, '
-              'or invite their email again.',
+          'journal entries stay.\n\n'
+          'To let them back in later, use "Invite again" under Invites > Revoked, '
+          'or invite their email again.',
         ),
         actions: [
           TextButton(
@@ -58,7 +58,8 @@ class _MembersScreenState extends State<MembersScreen> {
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Remove', style: TextStyle(color: AppColors.error)),
+            child:
+                const Text('Remove', style: TextStyle(color: AppColors.error)),
           ),
         ],
       ),
@@ -101,9 +102,11 @@ class _MembersScreenState extends State<MembersScreen> {
           final query = _search.trim().toLowerCase();
           final members = query.isEmpty
               ? all
-              : all.where((m) =>
-          m.name.toLowerCase().contains(query) ||
-              m.email.toLowerCase().contains(query)).toList();
+              : all
+                  .where((m) =>
+                      m.name.toLowerCase().contains(query) ||
+                      m.email.toLowerCase().contains(query))
+                  .toList();
 
           return Column(
             children: [
@@ -123,13 +126,14 @@ class _MembersScreenState extends State<MembersScreen> {
               Expanded(
                 child: members.isEmpty
                     ? Center(
-                  child: Text('No members found',
-                      style: TextStyle(color: context.colors.textMuted)),
-                )
+                        child: Text('No members found',
+                            style: TextStyle(color: context.colors.textMuted)),
+                      )
                     : ListView.builder(
-                  itemCount: members.length,
-                  itemBuilder: (context, i) => _memberTile(members[i], myRole),
-                ),
+                        itemCount: members.length,
+                        itemBuilder: (context, i) =>
+                            _memberTile(members[i], myRole),
+                      ),
               ),
             ],
           );
@@ -146,7 +150,8 @@ class _MembersScreenState extends State<MembersScreen> {
     return ListTile(
       onTap: () => MemberProfileScreen.open(context, member.uid),
       leading: CircleAvatar(
-        backgroundImage: member.photoUrl != null ? NetworkImage(member.photoUrl!) : null,
+        backgroundImage:
+            member.photoUrl != null ? NetworkImage(member.photoUrl!) : null,
         child: member.photoUrl == null ? const Icon(Icons.person) : null,
       ),
       title: Text(isMe ? '${member.name} (you)' : member.name),
@@ -158,29 +163,31 @@ class _MembersScreenState extends State<MembersScreen> {
       ),
       trailing: isRemoving
           ? const SizedBox(
-        width: 20,
-        height: 20,
-        child: CircularProgressIndicator(strokeWidth: 2),
-      )
+              width: 20,
+              height: 20,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            )
           : canRemove
-          ? PopupMenuButton<String>(
-        onSelected: (value) {
-          if (value == 'remove') _confirmRemove(member);
-        },
-        itemBuilder: (context) => const [
-          PopupMenuItem(
-            value: 'remove',
-            child: Row(
-              children: [
-                Icon(Icons.person_remove, size: 20, color: AppColors.error),
-                SizedBox(width: 8),
-                Text('Remove from gym', style: TextStyle(color: AppColors.error)),
-              ],
-            ),
-          ),
-        ],
-      )
-          : null,
+              ? PopupMenuButton<String>(
+                  onSelected: (value) {
+                    if (value == 'remove') _confirmRemove(member);
+                  },
+                  itemBuilder: (context) => const [
+                    PopupMenuItem(
+                      value: 'remove',
+                      child: Row(
+                        children: [
+                          Icon(Icons.person_remove,
+                              size: 20, color: AppColors.error),
+                          SizedBox(width: 8),
+                          Text('Remove from gym',
+                              style: TextStyle(color: AppColors.error)),
+                        ],
+                      ),
+                    ),
+                  ],
+                )
+              : null,
     );
   }
 }

@@ -120,7 +120,9 @@ class _LoginScreenState extends State<LoginScreen> {
     if (_isLogin) {
       return _emailError == null && _passwordError == null;
     } else {
-      return _nameError == null && _emailError == null && _passwordError == null;
+      return _nameError == null &&
+          _emailError == null &&
+          _passwordError == null;
     }
   }
 
@@ -139,7 +141,7 @@ class _LoginScreenState extends State<LoginScreen> {
               width: 120,
               height: 120,
             ),
-            const SizedBox(height:24),
+            const SizedBox(height: 24),
 
             // Title
             Text(
@@ -151,8 +153,7 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
             const SizedBox(height: 8),
             Text(
-              _isLogin
-                  ? 'Login to your account' : 'Sign up to get started',
+              _isLogin ? 'Login to your account' : 'Sign up to get started',
               style: TextStyle(
                 fontSize: 14,
                 color: context.colors.textMuted,
@@ -161,7 +162,18 @@ class _LoginScreenState extends State<LoginScreen> {
             const SizedBox(height: 32),
 
             // Error Message
-            if (_errorMessage != null) Container(padding: const EdgeInsets.all(12), decoration: BoxDecoration( color: Colors.red.shade100, borderRadius: BorderRadius.circular(8),), child: Text(_errorMessage!, style: TextStyle(color: context.colors.onErrorContainer),),),
+            if (_errorMessage != null)
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: Colors.red.shade100,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  _errorMessage!,
+                  style: TextStyle(color: context.colors.onErrorContainer),
+                ),
+              ),
             if (_errorMessage != null) const SizedBox(height: 16),
 
             // Name field (signup only)
@@ -214,7 +226,8 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               onChanged: (value) {
                 setState(() {
-                  _passwordError = ValidationService.validatePasswordLogin(value);
+                  _passwordError =
+                      ValidationService.validatePasswordLogin(value);
                 });
               },
             ),
@@ -222,8 +235,16 @@ class _LoginScreenState extends State<LoginScreen> {
 
             // Login/Signup button
             ElevatedButton(
-              onPressed: _canSubmit() ? (_isLogin ? _handleLogin : _handleSignup) : null,
-              child: _isLoading ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2),) : Text(_isLogin ? 'Login' : 'Sign Up'),
+              onPressed: _canSubmit()
+                  ? (_isLogin ? _handleLogin : _handleSignup)
+                  : null,
+              child: _isLoading
+                  ? const SizedBox(
+                      height: 20,
+                      width: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : Text(_isLogin ? 'Login' : 'Sign Up'),
             ),
             const SizedBox(height: 16),
 
@@ -232,7 +253,9 @@ class _LoginScreenState extends State<LoginScreen> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  _isLogin ? "Don't have an account? " : 'Already have an account? ',
+                  _isLogin
+                      ? "Don't have an account? "
+                      : 'Already have an account? ',
                 ),
                 GestureDetector(
                   onTap: _isLogin ? _switchToSignup : _switchToLogin,

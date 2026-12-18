@@ -16,7 +16,7 @@ class StaffMember {
 /// One class on one specific date.
 class PortalSession {
   final ClassSchedule classSchedule;
-  final DateTime date;      // Midnight, local time
+  final DateTime date; // Midnight, local time
   final String sessionDate; // yyyy-MM-dd
 
   PortalSession(this.classSchedule, this.date)
@@ -28,7 +28,8 @@ class PortalSession {
   DateTime? _timeOnDate(String time) {
     final minutes = ClassSchedule.parseTimeToMinutes(time);
     if (minutes == null) return null;
-    return DateTime(date.year, date.month, date.day, minutes ~/ 60, minutes % 60);
+    return DateTime(
+        date.year, date.month, date.day, minutes ~/ 60, minutes % 60);
   }
 
   DateTime? get start => _timeOnDate(classSchedule.startTime);
@@ -53,7 +54,13 @@ class StaffService {
       GymScope.col('classHistory');
 
   static const List<String> _days = [
-    'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'
+    'Monday',
+    'Tuesday',
+    'Wednesday',
+    'Thursday',
+    'Friday',
+    'Saturday',
+    'Sunday'
   ];
 
   /// "2026-10-05"
@@ -65,7 +72,8 @@ class StaffService {
 
   /// Every class session from [daysBack] days ago through today.
   /// Sorted newest day first, then by start time within a day.
-  static List<PortalSession> buildSessions(List<ClassSchedule> classes, {int daysBack = 6}) {
+  static List<PortalSession> buildSessions(List<ClassSchedule> classes,
+      {int daysBack = 6}) {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
     final List<PortalSession> sessions = [];
@@ -81,8 +89,10 @@ class StaffService {
     sessions.sort((a, b) {
       final byDate = b.date.compareTo(a.date);
       if (byDate != 0) return byDate;
-      final aStart = ClassSchedule.parseTimeToMinutes(a.classSchedule.startTime) ?? 0;
-      final bStart = ClassSchedule.parseTimeToMinutes(b.classSchedule.startTime) ?? 0;
+      final aStart =
+          ClassSchedule.parseTimeToMinutes(a.classSchedule.startTime) ?? 0;
+      final bStart =
+          ClassSchedule.parseTimeToMinutes(b.classSchedule.startTime) ?? 0;
       return aStart.compareTo(bStart);
     });
 
@@ -95,23 +105,25 @@ class StaffService {
         .where('sessionDate', isGreaterThanOrEqualTo: dateKey(from))
         .snapshots()
         .map((snapshot) => snapshot.docs
-        .map((doc) => ClassHistoryRecord.fromMap(doc.data(), doc.id))
-        .toList());
+            .map((doc) => ClassHistoryRecord.fromMap(doc.data(), doc.id))
+            .toList());
   }
 
   /// Roster for one class on one date.
-  Stream<List<ClassHistoryRecord>> sessionRosterStream(String classId, String sessionDate) {
+  Stream<List<ClassHistoryRecord>> sessionRosterStream(
+      String classId, String sessionDate) {
     return _history
         .where('classId', isEqualTo: classId)
         .where('sessionDate', isEqualTo: sessionDate)
         .snapshots()
         .map((snapshot) => snapshot.docs
-        .map((doc) => ClassHistoryRecord.fromMap(doc.data(), doc.id))
-        .toList());
+            .map((doc) => ClassHistoryRecord.fromMap(doc.data(), doc.id))
+            .toList());
   }
 
   /// Set a member's status. Setting back to signedUp clears the confirmation.
-  Future<String?> setStatus(String recordId, String status, String staffUid) async {
+  Future<String?> setStatus(
+      String recordId, String status, String staffUid) async {
     try {
       if (status == AttendanceStatus.signedUp) {
         await _history.doc(recordId).update({
@@ -134,8 +146,10 @@ class StaffService {
   }
 
   /// Mark every unchecked member present in one write.
-  Future<String?> markAllPresent(List<ClassHistoryRecord> records, String staffUid) async {
-    final pending = records.where((r) => r.status == AttendanceStatus.signedUp).toList();
+  Future<String?> markAllPresent(
+      List<ClassHistoryRecord> records, String staffUid) async {
+    final pending =
+        records.where((r) => r.status == AttendanceStatus.signedUp).toList();
     if (pending.isEmpty) return null;
 
     try {
@@ -157,9 +171,11 @@ class StaffService {
 
   /// Add someone who came without signing up.
   /// If they already have a record for this session, just confirm them.
-  Future<String?> addWalkIn(PortalSession session, String userId, String staffUid) async {
+  Future<String?> addWalkIn(
+      PortalSession session, String userId, String staffUid) async {
     final c = session.classSchedule;
-    final ref = _history.doc(ClassHistoryRecord.buildId(c.classId, session.sessionDate, userId));
+    final ref = _history.doc(
+        ClassHistoryRecord.buildId(c.classId, session.sessionDate, userId));
 
     try {
       final existing = await ref.get();
@@ -181,7 +197,8 @@ class StaffService {
         'day': c.day,
         'startTime': c.startTime,
         'endTime': c.endTime,
-        'durationMinutes': ClassHistoryRecord.calculateDuration(c.startTime, c.endTime),
+        'durationMinutes':
+            ClassHistoryRecord.calculateDuration(c.startTime, c.endTime),
         'status': AttendanceStatus.attended,
         'walkIn': true,
         'joinedAt': FieldValue.serverTimestamp(),
@@ -220,7 +237,8 @@ class StaffService {
       );
     }).toList();
 
-    members.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+    members
+        .sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
     return members;
   }
 }

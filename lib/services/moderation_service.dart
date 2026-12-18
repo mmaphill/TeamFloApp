@@ -13,9 +13,9 @@ class BlockedMember {
 
 /// Status values stored on a report.
 class ReportStatus {
-  static const String open = 'open';           // waiting for an owner or manager
+  static const String open = 'open'; // waiting for an owner or manager
   static const String dismissed = 'dismissed'; // reviewed, content kept
-  static const String removed = 'removed';     // reviewed, content deleted
+  static const String removed = 'removed'; // reviewed, content deleted
 }
 
 /// One report of a post or comment, as shown in Staff Portal > Reports.
@@ -94,7 +94,8 @@ class ModerationService {
 
   String? get _uid => FirebaseAuth.instance.currentUser?.uid;
 
-  CollectionReference<Map<String, dynamic>> get _reports => GymScope.col('reports');
+  CollectionReference<Map<String, dynamic>> get _reports =>
+      GymScope.col('reports');
 
   CollectionReference<Map<String, dynamic>> _blocked(String uid) =>
       _firestore.collection('users').doc(uid).collection('blocked');
@@ -119,11 +120,12 @@ class ModerationService {
     return _blocked(uid).snapshots().map((snapshot) {
       final members = snapshot.docs
           .map((d) => BlockedMember(
-        uid: d.id,
-        name: (d.data()['name'] ?? 'Member').toString(),
-      ))
+                uid: d.id,
+                name: (d.data()['name'] ?? 'Member').toString(),
+              ))
           .toList();
-      members.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+      members
+          .sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
       return members;
     });
   }
@@ -230,8 +232,8 @@ class ModerationService {
           .map((d) => ContentReport.fromMap(d.id, d.data()))
           .toList();
       // Sorted here instead of in the query, so no Firestore index is needed.
-      reports.sort((a, b) =>
-          (b.createdAt ?? DateTime(2100)).compareTo(a.createdAt ?? DateTime(2100)));
+      reports.sort((a, b) => (b.createdAt ?? DateTime(2100))
+          .compareTo(a.createdAt ?? DateTime(2100)));
       return reports;
     });
   }
@@ -241,7 +243,9 @@ class ModerationService {
     final uid = _uid;
     if (uid == null) return 'You are not signed in';
     try {
-      await _reports.doc(report.id).update(_closed(uid, ReportStatus.dismissed));
+      await _reports
+          .doc(report.id)
+          .update(_closed(uid, ReportStatus.dismissed));
       return null;
     } catch (e) {
       log('Error dismissing report: $e');
@@ -275,7 +279,8 @@ class ModerationService {
       }
 
       // Close all open reports about the same post or comment
-      final same = await _reports.where('targetId', isEqualTo: report.targetId).get();
+      final same =
+          await _reports.where('targetId', isEqualTo: report.targetId).get();
       final batch = _firestore.batch();
       for (final doc in same.docs) {
         if (doc.data()['status'] == ReportStatus.open) {
@@ -291,10 +296,10 @@ class ModerationService {
   }
 
   Map<String, dynamic> _closed(String uid, String status) => {
-    'status': status,
-    'resolvedBy': uid,
-    'resolvedAt': FieldValue.serverTimestamp(),
-  };
+        'status': status,
+        'resolvedBy': uid,
+        'resolvedAt': FieldValue.serverTimestamp(),
+      };
 
   Future<String> _myName(String uid) async {
     try {

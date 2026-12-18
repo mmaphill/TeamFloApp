@@ -11,13 +11,14 @@ class GymPlans {
 
 /// Module keys. These match the "Feature modules" table in the plan doc.
 class GymModules {
-  static const String community = 'community';     // feed, posts, comments
-  static const String profiles = 'profiles';       // member profiles, belts
-  static const String journal = 'journal';         // journal, techniques, stats
-  static const String schedule = 'schedule';       // schedule, sign-ups, attendance
-  static const String staffPortal = 'staffPortal'; // check-in, promotions, notes
-  static const String dashboard = 'dashboard';     // business dashboard (web)
-  static const String instagram = 'instagram';     // Instagram card on home screen
+  static const String community = 'community'; // feed, posts, comments
+  static const String profiles = 'profiles'; // member profiles, belts
+  static const String journal = 'journal'; // journal, techniques, stats
+  static const String schedule = 'schedule'; // schedule, sign-ups, attendance
+  static const String staffPortal =
+      'staffPortal'; // check-in, promotions, notes
+  static const String dashboard = 'dashboard'; // business dashboard (web)
+  static const String instagram = 'instagram'; // Instagram card on home screen
 }
 
 /// One gym's settings, stored at gyms/{gymId}.
@@ -28,7 +29,7 @@ class GymModel {
   final Map<String, bool> modules;
   final String? logoUrl;
   final String? primaryColor; // hex, e.g. '#1E88E5'
-  final String? accentColor;  // hex
+  final String? accentColor; // hex
   final String? instagramHandle;
   final String? ownerUid;
   final DateTime? createdAt;
@@ -55,7 +56,8 @@ class GymModel {
   /// Modules each plan turns on. A gym document can override any of these
   /// in its own 'modules' map (for example, to trial a module).
   static Map<String, bool> defaultModulesFor(String plan) {
-    final bool academyOrUp = plan == GymPlans.academy || plan == GymPlans.branded;
+    final bool academyOrUp =
+        plan == GymPlans.academy || plan == GymPlans.branded;
     return {
       GymModules.community: true,
       GymModules.profiles: true,
@@ -77,7 +79,8 @@ class GymModel {
 
   /// The gym's main color, or null if the gym isn't branded or hasn't set
   /// one (the app then uses AppBrand.current.primary).
-  Color? get primaryColorValue => isBranded ? parseHexColor(primaryColor) : null;
+  Color? get primaryColorValue =>
+      isBranded ? parseHexColor(primaryColor) : null;
 
   /// The gym's accent color, or null if the gym isn't branded or hasn't set
   /// one (the app then uses AppBrand.current.primary).

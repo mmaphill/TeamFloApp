@@ -12,13 +12,26 @@ void main() {
   group('validateGymId', () {
     test('accepts good IDs', () {
       for (final id in ['teamflo', 'team-flo-2', 'abc', 'a' * 30]) {
-        expect(NewGymRequest.validateGymId(id), isNull, reason: '"$id" should be valid');
+        expect(NewGymRequest.validateGymId(id), isNull,
+            reason: '"$id" should be valid');
       }
     });
 
     test('rejects bad IDs', () {
-      for (final id in [null, '', 'ab', 'a' * 31, 'Team', 'team flo', '-team', 'team-', 'team--flo', 'team_flo']) {
-        expect(NewGymRequest.validateGymId(id), isNotNull, reason: '"$id" should be rejected');
+      for (final id in [
+        null,
+        '',
+        'ab',
+        'a' * 31,
+        'Team',
+        'team flo',
+        '-team',
+        'team-',
+        'team--flo',
+        'team_flo'
+      ]) {
+        expect(NewGymRequest.validateGymId(id), isNotNull,
+            reason: '"$id" should be rejected');
       }
     });
   });
@@ -31,21 +44,36 @@ void main() {
 
     test('rejects bad names', () {
       for (final name in [null, '', '   ', 'x' * 61]) {
-        expect(NewGymRequest.validateName(name), isNotNull, reason: '"$name" should be rejected');
+        expect(NewGymRequest.validateName(name), isNotNull,
+            reason: '"$name" should be rejected');
       }
     });
   });
 
   group('validateEmail', () {
     test('accepts good emails', () {
-      for (final email in ['owner@gym.com', '  owner@gym.com  ', 'first.last@my-gym.co.uk']) {
-        expect(NewGymRequest.validateEmail(email), isNull, reason: '"$email" should be valid');
+      for (final email in [
+        'owner@gym.com',
+        '  owner@gym.com  ',
+        'first.last@my-gym.co.uk'
+      ]) {
+        expect(NewGymRequest.validateEmail(email), isNull,
+            reason: '"$email" should be valid');
       }
     });
 
     test('rejects bad emails', () {
-      for (final email in [null, '', 'owner', 'owner@', '@gym.com', 'owner@gym', 'own er@gym.com']) {
-        expect(NewGymRequest.validateEmail(email), isNotNull, reason: '"$email" should be rejected');
+      for (final email in [
+        null,
+        '',
+        'owner',
+        'owner@',
+        '@gym.com',
+        'owner@gym',
+        'own er@gym.com'
+      ]) {
+        expect(NewGymRequest.validateEmail(email), isNotNull,
+            reason: '"$email" should be rejected');
       }
     });
   });
@@ -63,7 +91,8 @@ void main() {
 
     test('rejects unreadable colors', () {
       for (final c in ['#12345', 'blue', '#GGGGGG']) {
-        expect(NewGymRequest.validateHexColor(c), isNotNull, reason: '"$c" should be rejected');
+        expect(NewGymRequest.validateHexColor(c), isNotNull,
+            reason: '"$c" should be rejected');
       }
     });
   });

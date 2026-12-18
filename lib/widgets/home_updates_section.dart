@@ -30,7 +30,8 @@ class _HomeUpdatesSectionState extends State<HomeUpdatesSection> {
 
   @override
   Widget build(BuildContext context) {
-    final bool canManage = AppRoles.canSendAnnouncements(GymService.instance.role);
+    final bool canManage =
+        AppRoles.canSendAnnouncements(GymService.instance.role);
 
     return StreamBuilder<List<GymUpdate>>(
       stream: _stream,
@@ -55,14 +56,17 @@ class _HomeUpdatesSectionState extends State<HomeUpdatesSection> {
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
               child: Text(
                 'Gym Updates',
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                style: Theme.of(context)
+                    .textTheme
+                    .titleLarge
+                    ?.copyWith(fontWeight: FontWeight.bold),
               ),
             ),
             ...current.map((u) => GymUpdateCard(
-              key: ValueKey(u.id),
-              update: u,
-              canManage: canManage,
-            )),
+                  key: ValueKey(u.id),
+                  update: u,
+                  canManage: canManage,
+                )),
             const SizedBox(height: 12),
           ],
         );

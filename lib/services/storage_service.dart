@@ -41,7 +41,7 @@ class StorageService {
       String downloadUrl = await ref.getDownloadURL();
       return downloadUrl;
     } catch (e) {
-      log('ERROR uploading journal image: $e');  // Add debug logging
+      log('ERROR uploading journal image: $e'); // Add debug logging
       return null;
     }
   }

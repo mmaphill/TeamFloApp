@@ -5,7 +5,9 @@ class ValidationService {
   static String? validateEmail(String? email) {
     if (email == null || email.isEmpty) return 'Email is required';
 
-    final emailRegex = RegExp(r'^[a-zA-z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',);
+    final emailRegex = RegExp(
+      r'^[a-zA-z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
+    );
 
     if (!emailRegex.hasMatch(email)) return 'Please enter a valid email';
 
@@ -46,7 +48,8 @@ class ValidationService {
   }
 
   // Validate text length
-  static String? validateLength(String? text, int minLength, int maxLength, String fieldName) {
+  static String? validateLength(
+      String? text, int minLength, int maxLength, String fieldName) {
     if (text == null || text.isEmpty) return '$fieldName is required';
 
     if (text.length < minLength) return '$fieldName must be at least $minLength characters';

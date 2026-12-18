@@ -63,8 +63,8 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  ...dayClasses.map((classSchedule) =>
-                      _buildClassCard(classSchedule)),
+                  ...dayClasses
+                      .map((classSchedule) => _buildClassCard(classSchedule)),
                   const SizedBox(height: 24),
                 ],
               );
@@ -109,7 +109,8 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
               children: [
                 Text(
                   '${classSchedule.startTime} - ${classSchedule.endTime}',
-                  style: TextStyle(fontSize: 14, color: context.colors.textMuted),
+                  style:
+                      TextStyle(fontSize: 14, color: context.colors.textMuted),
                 ),
                 Container(
                   padding: const EdgeInsets.symmetric(

@@ -7,6 +7,7 @@ import 'package:team_flo_app/services/notification_service.dart';
 import 'config/app_brand.dart';
 import 'config/theme_provider.dart';
 import 'firebase_options.dart';
+import 'screens/wrong_app_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/main_home_screen.dart';
 import 'screens/waiting_for_invite_screen.dart';
@@ -16,10 +17,14 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
-void main() async {
+/// Starts the app as [brand], connected to Firebase with [firebaseOptions].
+/// Each app's entry file (main_teamflo.dart, main_matside.dart) calls this.
+Future<void> bootstrap(AppBrand brand, FirebaseOptions firebaseOptions) async {
+  AppBrand.current = brand;
+
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
+    options: firebaseOptions,
   );
 
   // Must be registered before runApp
@@ -50,6 +55,9 @@ class TeamFloApp extends StatefulWidget {
   @override
   State<TeamFloApp> createState() => _TeamFloAppState();
 }
+
+void main() =>
+    bootstrap(AppBrand.teamFlo, DefaultFirebaseOptions.currentPlatform);
 
 class _TeamFloAppState extends State<TeamFloApp> {
   late ThemeProvider _themeProvider; // NEW: Create theme provider instance
@@ -174,6 +182,11 @@ class _GymGate extends StatelessWidget {
           ),
         ),
       );
+    }
+
+    // MATSIDE: a branded app only serves its own gym
+    if (!AppBrand.current.allowsGym(gymService.gymId)) {
+      return const WrongAppScreen();
     }
 
     return child;

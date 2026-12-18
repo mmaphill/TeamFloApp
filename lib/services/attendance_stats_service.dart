@@ -19,10 +19,11 @@ class WeekAttendance {
 class AttendanceStats {
   static const List<int> milestoneSteps = [10, 25, 50, 100, 250, 500, 1000];
 
-  final List<ClassHistoryRecord> attended;     // Counts toward stats, newest first
-  final List<ClassHistoryRecord> upcoming;     // Future sign-ups, soonest first
-  final List<ClassHistoryRecord> recent;       // Past records incl. no-shows, newest first
-  final List<WeekAttendance> lastEightWeeks;   // Oldest week first
+  final List<ClassHistoryRecord> attended; // Counts toward stats, newest first
+  final List<ClassHistoryRecord> upcoming; // Future sign-ups, soonest first
+  final List<ClassHistoryRecord>
+      recent; // Past records incl. no-shows, newest first
+  final List<WeekAttendance> lastEightWeeks; // Oldest week first
   final int classesThisMonth;
   final double matHoursThisMonth;
   final double matHoursTotal;
@@ -47,7 +48,8 @@ class AttendanceStats {
     required this.favoriteSlot,
   });
 
-  factory AttendanceStats.fromRecords(List<ClassHistoryRecord> records, {DateTime? now}) {
+  factory AttendanceStats.fromRecords(List<ClassHistoryRecord> records,
+      {DateTime? now}) {
     final DateTime today = now ?? DateTime.now();
 
     // Ignore any record whose date can't be read, then sort newest first
@@ -55,7 +57,8 @@ class AttendanceStats {
       ..sort((a, b) => b.sessionEnd!.compareTo(a.sessionEnd!));
 
     final attended = dated.where((r) => r.countsAsAttended).toList();
-    final upcoming = dated.where((r) => r.isUpcoming).toList().reversed.toList();
+    final upcoming =
+        dated.where((r) => r.isUpcoming).toList().reversed.toList();
     final recent = dated.where((r) => r.isPast).toList();
 
     double sumHours(Iterable<ClassHistoryRecord> list) =>
@@ -63,7 +66,7 @@ class AttendanceStats {
 
     // ----- This month -----
     final thisMonth = attended.where((r) =>
-    r.sessionDay!.year == today.year && r.sessionDay!.month == today.month);
+        r.sessionDay!.year == today.year && r.sessionDay!.month == today.month);
 
     // ----- Group attended classes by week -----
     final Map<DateTime, List<ClassHistoryRecord>> byWeek = {};
@@ -74,7 +77,8 @@ class AttendanceStats {
     final DateTime thisWeek = weekStartOf(today);
     final List<WeekAttendance> lastEight = [];
     for (int i = 7; i >= 0; i--) {
-      final start = DateTime(thisWeek.year, thisWeek.month, thisWeek.day - 7 * i);
+      final start =
+          DateTime(thisWeek.year, thisWeek.month, thisWeek.day - 7 * i);
       lastEight.add(WeekAttendance(start, byWeek[start] ?? []));
     }
 
@@ -158,7 +162,9 @@ class AttendanceStats {
   /// 'gi', 'noGi' or 'other' based on the class type and name.
   static String styleOf(ClassHistoryRecord r) {
     final text = '${r.classType} ${r.className}'.toLowerCase();
-    if (text.contains('no gi') || text.contains('no-gi') || text.contains('nogi')) {
+    if (text.contains('no gi') ||
+        text.contains('no-gi') ||
+        text.contains('nogi')) {
       return 'noGi';
     }
     if (RegExp(r'\bgi\b').hasMatch(text)) return 'gi';
@@ -178,14 +184,33 @@ class AttendanceStats {
       DateTime(d.year, d.month, d.day - (d.weekday - 1));
 
   static const List<String> _months = [
-    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec'
   ];
-  static const List<String> _weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  static const List<String> _weekdays = [
+    'Mon',
+    'Tue',
+    'Wed',
+    'Thu',
+    'Fri',
+    'Sat',
+    'Sun'
+  ];
 
   /// "Oct 5"
   static String monthDay(DateTime d) => '${_months[d.month - 1]} ${d.day}';
 
   /// "Mon, Oct 5"
-  static String shortDate(DateTime d) => '${_weekdays[d.weekday - 1]}, ${monthDay(d)}';
+  static String shortDate(DateTime d) =>
+      '${_weekdays[d.weekday - 1]}, ${monthDay(d)}';
 }

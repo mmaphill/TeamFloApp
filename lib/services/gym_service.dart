@@ -64,7 +64,8 @@ class GymService extends ChangeNotifier {
 
   /// Call once from main.dart. Safe to call more than once.
   void start() {
-    _authSub ??= FirebaseAuth.instance.authStateChanges().listen(_onAuthChanged);
+    _authSub ??=
+        FirebaseAuth.instance.authStateChanges().listen(_onAuthChanged);
   }
 
   void _onAuthChanged(User? user) {
@@ -84,8 +85,8 @@ class GymService extends ChangeNotifier {
 
     _userSub = _firestore.collection('users').doc(user.uid).snapshots().listen(
           (snapshot) => _onUserDoc(user, snapshot),
-      onError: (Object e) => _fail('Could not load your account: $e'),
-    );
+          onError: (Object e) => _fail('Could not load your account: $e'),
+        );
   }
 
   void _onUserDoc(User user, DocumentSnapshot<Map<String, dynamic>> snapshot) {
@@ -134,7 +135,7 @@ class GymService extends ChangeNotifier {
     notifyListeners();
     _gymSub?.cancel();
     _gymSub = _firestore.collection('gyms').doc(newGymId).snapshots().listen(
-          (gymSnap) {
+      (gymSnap) {
         final gymData = gymSnap.data();
         if (gymData == null) {
           _fail('Gym "$newGymId" was not found');
@@ -167,7 +168,7 @@ class GymService extends ChangeNotifier {
   }
 
   @override
-  void dispose () {
+  void dispose() {
     _authSub?.cancel();
     _userSub?.cancel();
     _gymSub?.cancel();

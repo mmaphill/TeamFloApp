@@ -28,7 +28,15 @@ class _StaffAnalyticsScreenState extends State<StaffAnalyticsScreen> {
   // STEP 2: the most recent loaded data, for buttons outside the builder
   StaffAnalytics? _latest;
 
-  static const List<String> _weekdayNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  static const List<String> _weekdayNames = [
+    'Mon',
+    'Tue',
+    'Wed',
+    'Thu',
+    'Fri',
+    'Sat',
+    'Sun'
+  ];
 
   @override
   void initState() {
@@ -55,30 +63,32 @@ class _StaffAnalyticsScreenState extends State<StaffAnalyticsScreen> {
       ),
       body: !allowed
           ? const Center(
-        child: Padding(
-          padding: EdgeInsets.all(24),
-          child: Text(
-            'Analytics are for owners and managers.',
-            textAlign: TextAlign.center,
-          ),
-        ),
-      )
+              child: Padding(
+                padding: EdgeInsets.all(24),
+                child: Text(
+                  'Analytics are for owners and managers.',
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            )
           : FutureBuilder<StaffAnalytics>(
-        future: _future,
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting && !snapshot.hasData) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          if (snapshot.hasError) {
-            return _message('Could not load analytics.\n${snapshot.error}');
-          }
-          _latest = snapshot.data;
-          return RefreshIndicator(
-            onRefresh: _refresh,
-            child: _buildContent(snapshot.data!),
-          );
-        },
-      ),
+              future: _future,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting &&
+                    !snapshot.hasData) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                if (snapshot.hasError) {
+                  return _message(
+                      'Could not load analytics.\n${snapshot.error}');
+                }
+                _latest = snapshot.data;
+                return RefreshIndicator(
+                  onRefresh: _refresh,
+                  child: _buildContent(snapshot.data!),
+                );
+              },
+            ),
     );
   }
 
@@ -100,7 +110,8 @@ class _StaffAnalyticsScreenState extends State<StaffAnalyticsScreen> {
       children: [
         Text(
           'Pull down to refresh',
-          style: theme.textTheme.bodySmall?.copyWith(color: context.colors.textMuted),
+          style: theme.textTheme.bodySmall
+              ?.copyWith(color: context.colors.textMuted),
         ),
         const SizedBox(height: 16),
 
@@ -108,12 +119,12 @@ class _StaffAnalyticsScreenState extends State<StaffAnalyticsScreen> {
         _sectionHeader('Members'),
         Row(
           children: [
-            _statTile('Total members', '${a.memberCount}',
-                '+ ${a.staffCount} staff'),
+            _statTile(
+                'Total members', '${a.memberCount}', '+ ${a.staffCount} staff'),
             _statTile('Active', '${a.activeCount}',
                 'trained in last ${StaffAnalytics.activeDays} days',
-                onTap: () => _openList(
-                    'Active members', a.activeRecords, byMember: true)),
+                onTap: () => _openList('Active members', a.activeRecords,
+                    byMember: true)),
           ],
         ),
         Row(
@@ -150,7 +161,8 @@ class _StaffAnalyticsScreenState extends State<StaffAnalyticsScreen> {
           const SizedBox(height: 4),
           Text(
             '${a.unknownJoinDate} ${a.unknownJoinDate == 1 ? 'member has' : 'members have'} no join date recorded and ${a.unknownJoinDate == 1 ? 'isn\'t' : 'aren\'t'} counted here.',
-            style: theme.textTheme.bodySmall?.copyWith(color: context.colors.textMuted),
+            style: theme.textTheme.bodySmall
+                ?.copyWith(color: context.colors.textMuted),
           ),
         ],
         const SizedBox(height: 24),
@@ -166,24 +178,33 @@ class _StaffAnalyticsScreenState extends State<StaffAnalyticsScreen> {
         _sectionHeader('Attendance'),
         Text(
           'Last ${StaffAnalyticsService.weeksShown} weeks',
-          style: theme.textTheme.bodySmall?.copyWith(color: context.colors.textMuted),
+          style: theme.textTheme.bodySmall
+              ?.copyWith(color: context.colors.textMuted),
         ),
         const SizedBox(height: 16),
         // MEMBER LISTS: tap a tile to see who's behind the number
         Row(
           children: [
-            _statTile('This week', '${a.thisWeek}', _weekChange(a.thisWeek, a.lastWeek),
-                onTap: () => _openList('Check-ins this week', a.thisWeekRecords, byMember: false)),
+            _statTile('This week', '${a.thisWeek}',
+                _weekChange(a.thisWeek, a.lastWeek),
+                onTap: () => _openList('Check-ins this week', a.thisWeekRecords,
+                    byMember: false)),
             _statTile('This month', '${a.thisMonth}', 'check-ins',
-                onTap: () => _openList('Check-ins this month', a.thisMonthRecords, byMember: false)),
+                onTap: () => _openList(
+                    'Check-ins this month', a.thisMonthRecords,
+                    byMember: false)),
           ],
         ),
         Row(
           children: [
-            _statTile('Members this week', '${a.membersThisWeek}', 'trained at least once',
-                onTap: () => _openList('Members this week', a.thisWeekRecords, byMember: true)),
-            _statTile('Members this month', '${a.membersThisMonth}', 'trained at least once',
-                onTap: () => _openList('Members this month', a.thisMonthRecords, byMember: true)),
+            _statTile('Members this week', '${a.membersThisWeek}',
+                'trained at least once',
+                onTap: () => _openList('Members this week', a.thisWeekRecords,
+                    byMember: true)),
+            _statTile('Members this month', '${a.membersThisMonth}',
+                'trained at least once',
+                onTap: () => _openList('Members this month', a.thisMonthRecords,
+                    byMember: true)),
           ],
         ),
         const SizedBox(height: 8),
@@ -195,7 +216,8 @@ class _StaffAnalyticsScreenState extends State<StaffAnalyticsScreen> {
           const SizedBox(height: 4),
           Text(
             '${a.unreviewed} past ${a.unreviewed == 1 ? 'sign-up hasn\'t' : 'sign-ups haven\'t'} been reviewed yet. They count as attended until marked.',
-            style: theme.textTheme.bodySmall?.copyWith(color: AppColors.warning),
+            style:
+                theme.textTheme.bodySmall?.copyWith(color: AppColors.warning),
           ),
         ],
         const SizedBox(height: 24),
@@ -212,7 +234,8 @@ class _StaffAnalyticsScreenState extends State<StaffAnalyticsScreen> {
         _sectionHeader('Classes'),
         Text(
           'Busiest first. Average is per session that had sign-ups.',
-          style: theme.textTheme.bodySmall?.copyWith(color: context.colors.textMuted),
+          style: theme.textTheme.bodySmall
+              ?.copyWith(color: context.colors.textMuted),
         ),
         const SizedBox(height: 12),
         if (a.classes.isEmpty)
@@ -221,11 +244,12 @@ class _StaffAnalyticsScreenState extends State<StaffAnalyticsScreen> {
           ...a.classes.map(_classCard),
         if (a.emptyClasses.isNotEmpty) ...[
           const SizedBox(height: 16),
-          _subHeader('No attendance in ${StaffAnalyticsService.weeksShown} weeks'),
+          _subHeader(
+              'No attendance in ${StaffAnalyticsService.weeksShown} weeks'),
           ...a.emptyClasses.map((c) => Padding(
-            padding: const EdgeInsets.only(bottom: 6),
-            child: Text('• ${c.className} – ${c.day} ${c.startTime}'),
-          )),
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Text('• ${c.className} – ${c.day} ${c.startTime}'),
+              )),
         ],
         const SizedBox(height: 24),
       ],
@@ -247,7 +271,10 @@ class _StaffAnalyticsScreenState extends State<StaffAnalyticsScreen> {
       padding: const EdgeInsets.only(bottom: 8),
       child: Text(
         text,
-        style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+        style: Theme.of(context)
+            .textTheme
+            .titleLarge
+            ?.copyWith(fontWeight: FontWeight.bold),
       ),
     );
   }
@@ -257,23 +284,29 @@ class _StaffAnalyticsScreenState extends State<StaffAnalyticsScreen> {
       padding: const EdgeInsets.only(bottom: 12),
       child: Text(
         text,
-        style: Theme.of(context).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600),
+        style: Theme.of(context)
+            .textTheme
+            .labelLarge
+            ?.copyWith(fontWeight: FontWeight.w600),
       ),
     );
   }
 
-  void _openList(String title, List<ClassHistoryRecord> records, {required bool byMember}) {
+  void _openList(String title, List<ClassHistoryRecord> records,
+      {required bool byMember}) {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => StaffMemberListScreen(title: title, records: records, byMember: byMember),
+        builder: (_) => StaffMemberListScreen(
+            title: title, records: records, byMember: byMember),
       ),
     );
   }
 
   /// Half-width card that shares the row evenly. MEMBER LISTS: tappable
   /// when [onTap] is given, with a small arrow so it looks tappable.
-  Widget _statTile(String title, String value, String subtitle, {VoidCallback? onTap}) {
+  Widget _statTile(String title, String value, String subtitle,
+      {VoidCallback? onTap}) {
     final theme = Theme.of(context);
     return Expanded(
       child: Padding(
@@ -294,20 +327,25 @@ class _StaffAnalyticsScreenState extends State<StaffAnalyticsScreen> {
                 children: [
                   Row(
                     children: [
-                      Expanded(child: Text(title, style: theme.textTheme.labelMedium)),
+                      Expanded(
+                          child:
+                              Text(title, style: theme.textTheme.labelMedium)),
                       if (onTap != null)
-                        Icon(Icons.chevron_right, size: 18, color: context.colors.textMuted),
+                        Icon(Icons.chevron_right,
+                            size: 18, color: context.colors.textMuted),
                     ],
                   ),
                   const SizedBox(height: 6),
                   Text(
                     value,
-                    style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
+                    style: theme.textTheme.headlineSmall
+                        ?.copyWith(fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 2),
                   Text(
                     subtitle,
-                    style: theme.textTheme.bodySmall?.copyWith(color: context.colors.textMuted),
+                    style: theme.textTheme.bodySmall
+                        ?.copyWith(color: context.colors.textMuted),
                   ),
                 ],
               ),
@@ -327,7 +365,18 @@ class _StaffAnalyticsScreenState extends State<StaffAnalyticsScreen> {
   }
 
   static const List<String> _monthNames = [
-    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec'
   ];
 
   String _monthLabel(DateTime d) => _monthNames[d.month - 1];
@@ -357,7 +406,8 @@ class _StaffAnalyticsScreenState extends State<StaffAnalyticsScreen> {
                     Container(
                       height: maxValue == 0
                           ? 2.0
-                          : (values[i] / maxValue * maxBarHeight).clamp(2.0, maxBarHeight),
+                          : (values[i] / maxValue * maxBarHeight)
+                              .clamp(2.0, maxBarHeight),
                       decoration: BoxDecoration(
                         color: i == values.length - 1
                             ? context.colors.primary.withValues(alpha: 0.4)
@@ -369,7 +419,8 @@ class _StaffAnalyticsScreenState extends State<StaffAnalyticsScreen> {
                     FittedBox(
                       child: Text(
                         labels[i],
-                        style: theme.textTheme.labelSmall?.copyWith(color: context.colors.textMuted),
+                        style: theme.textTheme.labelSmall
+                            ?.copyWith(color: context.colors.textMuted),
                       ),
                     ),
                   ],
@@ -404,13 +455,16 @@ class _StaffAnalyticsScreenState extends State<StaffAnalyticsScreen> {
                       value: maxValue == 0 ? 0 : e.value / maxValue,
                       minHeight: 18,
                       backgroundColor: theme.dividerColor,
-                      valueColor: AlwaysStoppedAnimation<Color>(context.colors.primary),
+                      valueColor:
+                          AlwaysStoppedAnimation<Color>(context.colors.primary),
                     ),
                   ),
                 ),
                 SizedBox(
                   width: 44,
-                  child: Text('${e.value}', textAlign: TextAlign.right, style: theme.textTheme.bodySmall),
+                  child: Text('${e.value}',
+                      textAlign: TextAlign.right,
+                      style: theme.textTheme.bodySmall),
                 ),
               ],
             ),
@@ -426,7 +480,8 @@ class _StaffAnalyticsScreenState extends State<StaffAnalyticsScreen> {
     if (data == null) return;
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (_) => _WatchListScreen(watchList: data.watchList)),
+      MaterialPageRoute(
+          builder: (_) => _WatchListScreen(watchList: data.watchList)),
     );
   }
 
@@ -452,7 +507,8 @@ class _StaffAnalyticsScreenState extends State<StaffAnalyticsScreen> {
                       value: maxValue == 0 ? 0 : averages[i] / maxValue,
                       minHeight: 18,
                       backgroundColor: theme.dividerColor,
-                      valueColor: AlwaysStoppedAnimation<Color>(context.colors.primary),
+                      valueColor:
+                          AlwaysStoppedAnimation<Color>(context.colors.primary),
                     ),
                   ),
                 ),
@@ -490,7 +546,8 @@ class _StaffAnalyticsScreenState extends State<StaffAnalyticsScreen> {
               Expanded(
                 child: Text(
                   c.className,
-                  style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                  style: theme.textTheme.titleMedium
+                      ?.copyWith(fontWeight: FontWeight.bold),
                 ),
               ),
               Text(
@@ -517,9 +574,10 @@ class _StaffAnalyticsScreenState extends State<StaffAnalyticsScreen> {
           const SizedBox(height: 6),
           Text(
             '${(c.fillRate * 100).toStringAsFixed(0)}% full (cap ${c.capacity}) · '
-                '${c.sessions} ${c.sessions == 1 ? 'session' : 'sessions'} · '
-                '${(c.noShowRate * 100).toStringAsFixed(0)}% no-shows',
-            style: theme.textTheme.bodySmall?.copyWith(color: context.colors.textMuted),
+            '${c.sessions} ${c.sessions == 1 ? 'session' : 'sessions'} · '
+            '${(c.noShowRate * 100).toStringAsFixed(0)}% no-shows',
+            style: theme.textTheme.bodySmall
+                ?.copyWith(color: context.colors.textMuted),
           ),
         ],
       ),
@@ -545,10 +603,10 @@ class _WatchListScreen extends StatelessWidget {
       body: watchList.isEmpty
           ? const Center(child: Text('Everyone has trained recently.'))
           : ListView.separated(
-        itemCount: watchList.length,
-        separatorBuilder: (_, __) => const Divider(height: 1),
-        itemBuilder: (context, index) => tile(context, watchList[index]),
-      ),
+              itemCount: watchList.length,
+              separatorBuilder: (_, __) => const Divider(height: 1),
+              itemBuilder: (context, index) => tile(context, watchList[index]),
+            ),
     );
   }
 
@@ -565,13 +623,16 @@ class _WatchListScreen extends StatelessWidget {
         child: hasPhoto
             ? null
             : Text(
-          m.name.isNotEmpty ? m.name[0].toUpperCase() : '?',
-          style: const TextStyle(color: AppColors.onPrimary, fontWeight: FontWeight.bold),
-        ),
+                m.name.isNotEmpty ? m.name[0].toUpperCase() : '?',
+                style: const TextStyle(
+                    color: AppColors.onPrimary, fontWeight: FontWeight.bold),
+              ),
       ),
       title: Text(m.name),
       subtitle: Text(_description(w)),
-      trailing: m.belt == null ? null : Text(m.belt!, style: Theme.of(context).textTheme.bodySmall),
+      trailing: m.belt == null
+          ? null
+          : Text(m.belt!, style: Theme.of(context).textTheme.bodySmall),
       onTap: () => MemberProfileScreen.open(context, m.id),
     );
   }

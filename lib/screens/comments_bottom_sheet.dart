@@ -104,7 +104,7 @@ class _CommentsBottomSheetState extends State<CommentsBottomSheet> {
 
       // Avoid duplicates
       final exists = _mentions.any(
-            (m) => m.userId == userId && m.startIndex == startIndex,
+        (m) => m.userId == userId && m.startIndex == startIndex,
       );
 
       if (!exists) {
@@ -172,7 +172,7 @@ class _CommentsBottomSheetState extends State<CommentsBottomSheet> {
             decoration: BoxDecoration(
               color: context.colors.surface,
               borderRadius:
-              const BorderRadius.vertical(top: Radius.circular(16)),
+                  const BorderRadius.vertical(top: Radius.circular(16)),
             ),
             child: Column(
               children: [
@@ -182,7 +182,7 @@ class _CommentsBottomSheetState extends State<CommentsBottomSheet> {
                   decoration: BoxDecoration(
                     border: Border(
                       bottom:
-                      BorderSide(color: context.colors.border, width: 0.5),
+                          BorderSide(color: context.colors.border, width: 0.5),
                     ),
                   ),
                   child: Row(
@@ -209,10 +209,8 @@ class _CommentsBottomSheetState extends State<CommentsBottomSheet> {
                   child: StreamBuilder<List<Map<String, dynamic>>>(
                     stream: _commentStream,
                     builder: (context, snapshot) {
-                      if (snapshot.connectionState ==
-                          ConnectionState.waiting) {
-                        return const Center(
-                            child: CircularProgressIndicator());
+                      if (snapshot.connectionState == ConnectionState.waiting) {
+                        return const Center(child: CircularProgressIndicator());
                       }
 
                       if (snapshot.hasError) {
@@ -271,11 +269,11 @@ class _CommentsBottomSheetState extends State<CommentsBottomSheet> {
                               decoration: InputDecoration(
                                 hintText: 'Add a comment... (@ to mention)',
                                 hintStyle:
-                                TextStyle(color: context.colors.textFaint),
+                                    TextStyle(color: context.colors.textFaint),
                                 border: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(8),
                                   borderSide:
-                                  BorderSide(color: context.colors.border),
+                                      BorderSide(color: context.colors.border),
                                 ),
                                 contentPadding: const EdgeInsets.symmetric(
                                   horizontal: 12,
@@ -290,17 +288,17 @@ class _CommentsBottomSheetState extends State<CommentsBottomSheet> {
                           IconButton(
                             icon: _isSubmitting
                                 ? SizedBox(
-                              width: 20,
-                              height: 20,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                valueColor: AlwaysStoppedAnimation<Color>(
-                                  context.colors.primary,
-                                ),
-                              ),
-                            )
+                                    width: 20,
+                                    height: 20,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      valueColor: AlwaysStoppedAnimation<Color>(
+                                        context.colors.primary,
+                                      ),
+                                    ),
+                                  )
                                 : Icon(Icons.send,
-                                color: context.colors.primary),
+                                    color: context.colors.primary),
                             onPressed: _isSubmitting ? null : _submitComment,
                           ),
                         ],
@@ -337,7 +335,8 @@ class _CommentsBottomSheetState extends State<CommentsBottomSheet> {
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Delete', style: TextStyle(color: AppColors.error)),
+            child:
+                const Text('Delete', style: TextStyle(color: AppColors.error)),
           ),
         ],
       ),
@@ -358,7 +357,8 @@ class _CommentsBottomSheetState extends State<CommentsBottomSheet> {
   // REPORT AND BLOCK: the three-dot menu on each comment.
   Widget _buildCommentMenu(Map<String, dynamic> comment) {
     final String commenterId = (comment['userId'] as String?) ?? '';
-    final String commenterName = (comment['userName'] as String?) ?? 'Anonymous';
+    final String commenterName =
+        (comment['userName'] as String?) ?? 'Anonymous';
     final String commentId = (comment['commentId'] as String?) ?? '';
     final bool isMine = commenterId == widget.currentUserId;
 
@@ -377,7 +377,8 @@ class _CommentsBottomSheetState extends State<CommentsBottomSheet> {
             text: (comment['content'] ?? '').toString(),
           );
         } else if (value == 'block') {
-          ModerationDialogs.block(context, userId: commenterId, name: commenterName);
+          ModerationDialogs.block(context,
+              userId: commenterId, name: commenterName);
         }
       },
       itemBuilder: (context) => [
@@ -463,7 +464,8 @@ class _CommentsBottomSheetState extends State<CommentsBottomSheet> {
                                     DateTime.now(),
                               ),
                               style: TextStyle(
-                                  fontSize: 12, color: context.colors.textMuted),
+                                  fontSize: 12,
+                                  color: context.colors.textMuted),
                             ),
                           ],
                         ),

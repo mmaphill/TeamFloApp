@@ -24,7 +24,7 @@ class ChatService {
     required String content,
     List<String> mediaUrls = const [],
     List<String> mediaTypes = const [],
-    List<Mention> mentions =const [],
+    List<Mention> mentions = const [],
   }) async {
     try {
       log('🔥 createPost called with:');
@@ -55,7 +55,8 @@ class ChatService {
   // Get user profile data (name, photoUrl)
   Future<Map<String, dynamic>> getUserProfile(String userId) async {
     try {
-      final docSnapshot = await _firestore.collection('users').doc(userId).get();
+      final docSnapshot =
+          await _firestore.collection('users').doc(userId).get();
       if (docSnapshot.exists && docSnapshot.data() != null) {
         return {
           'name': docSnapshot['name'] ?? 'Unknown User',
@@ -72,7 +73,8 @@ class ChatService {
   // Get user name by ID
   Future<String> getUserName(String userId) async {
     try {
-      final docSnapshot = await _firestore.collection('users').doc(userId).get();
+      final docSnapshot =
+          await _firestore.collection('users').doc(userId).get();
 
       if (docSnapshot.exists && docSnapshot.data() != null) {
         final name = docSnapshot['name'] ?? 'Unknown User';
@@ -122,9 +124,7 @@ class ChatService {
   // Delete a post (only author can delete)
   Future<String?> deletePost(String postId, String userId) async {
     try {
-      DocumentSnapshot doc = await _posts
-          .doc(postId)
-          .get();
+      DocumentSnapshot doc = await _posts.doc(postId).get();
 
       if (doc['userId'] != userId && !_canModerate) {
         return 'Would you like to report this post?';
@@ -147,10 +147,7 @@ class ChatService {
     List<Mention> mentions = const [],
   }) async {
     try {
-      await _posts
-          .doc(postId)
-          .collection('comments')
-          .add({
+      await _posts.doc(postId).collection('comments').add({
         'userId': userId,
         'userName': userName,
         'content': content,
@@ -165,7 +162,7 @@ class ChatService {
       });
 
       return null;
-    } catch(e) {
+    } catch (e) {
       return e.toString();
     }
   }
@@ -185,24 +182,18 @@ class ChatService {
   }
 
   // Delete a comment (author or admin can delete)
-  Future<String?> deleteComment(String postId, String commentId, String userId) async {
+  Future<String?> deleteComment(
+      String postId, String commentId, String userId) async {
     try {
-      DocumentSnapshot doc = await _posts
-          .doc(postId)
-          .collection('comments')
-          .doc(commentId)
-          .get();
+      DocumentSnapshot doc =
+          await _posts.doc(postId).collection('comments').doc(commentId).get();
 
       // Allow if user is the author, an owner or a manager
       if (doc['userId'] != userId && !_canModerate) {
         return 'Would you like to report this comment?';
       }
 
-      await _posts
-          .doc(postId)
-          .collection('comments')
-          .doc(commentId)
-          .delete();
+      await _posts.doc(postId).collection('comments').doc(commentId).delete();
 
       // Decrease comment count
       await _posts.doc(postId).update({
@@ -216,14 +207,12 @@ class ChatService {
   }
 
   // Like/unlike a comment
-  Future<String?> likeComment(String postId, String commentId, String userId) async {
+  Future<String?> likeComment(
+      String postId, String commentId, String userId) async {
     try {
       log('Liking comment: $commentId');
-      DocumentSnapshot doc = await _posts
-          .doc(postId)
-          .collection('comments')
-          .doc(commentId)
-          .get();
+      DocumentSnapshot doc =
+          await _posts.doc(postId).collection('comments').doc(commentId).get();
 
       // Handle case where likedBy field doesn't exist (old comments)
       List<String> likedBy = [];
@@ -244,11 +233,7 @@ class ChatService {
         log('Liked comment');
       }
 
-      await _posts
-          .doc(postId)
-          .collection('comments')
-          .doc(commentId)
-          .update({
+      await _posts.doc(postId).collection('comments').doc(commentId).update({
         'likedBy': likedBy,
       });
       log('✓ Comment like updated successfully');

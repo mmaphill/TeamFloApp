@@ -25,11 +25,30 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.teamflobjj.app"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+    }
+
+    buildFeatures {
+        resValues = true
+    }
+
+    // MATSIDE: one codebase, two apps.
+    // Run one with: flutter run --flavor teamflo -t lib/main_teamflo.dart
+    flavorDimensions += "app"
+    productFlavors {
+        create("teamflo") {
+            dimension = "app"
+            applicationId = "com.teamflobjj.app" // must never change: it's the Play store listing
+            resValue("string", "app_name", "Team Flo BJJ")
+        }
+        create("matside") {
+            dimension = "app"
+            applicationId = "com.matside.bjj"
+            resValue("string", "app_name", "Matside BJJ")
+        }
     }
 
     signingConfigs{

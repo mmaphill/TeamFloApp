@@ -26,7 +26,8 @@ class GymUpdateService {
         .orderBy('createdAt', descending: true)
         .limit(limit)
         .snapshots()
-        .map((snap) => snap.docs.map((d) => GymUpdate.fromMap(d.id, d.data())).toList());
+        .map((snap) =>
+            snap.docs.map((d) => GymUpdate.fromMap(d.id, d.data())).toList());
   }
 
   /// One update, or null if it was deleted (used when opened from a notification).
@@ -59,7 +60,8 @@ class GymUpdateService {
         'mediaUrl': media?.url,
         'mediaType': media == null ? null : mediaType,
         'mediaPath': media?.path,
-        'eventDate': eventDate == null ? null : Timestamp.fromDate(_dayOnly(eventDate)),
+        'eventDate':
+            eventDate == null ? null : Timestamp.fromDate(_dayOnly(eventDate)),
         // The notify function only acts on new updates, so this is read once
         'notify': notify,
         'createdBy': uid,
@@ -78,18 +80,19 @@ class GymUpdateService {
   /// Media: pass [newMediaFile] + [newMediaType] to replace it, or
   /// [removeMedia] to take it off. Otherwise the current media stays.
   Future<void> edit(
-      GymUpdate original, {
-        required String title,
-        required String description,
-        DateTime? eventDate,
-        File? newMediaFile,
-        String? newMediaType,
-        bool removeMedia = false,
-      }) async {
+    GymUpdate original, {
+    required String title,
+    required String description,
+    DateTime? eventDate,
+    File? newMediaFile,
+    String? newMediaType,
+    bool removeMedia = false,
+  }) async {
     final Map<String, dynamic> changes = {
       'title': title,
       'description': description,
-      'eventDate': eventDate == null ? null : Timestamp.fromDate(_dayOnly(eventDate)),
+      'eventDate':
+          eventDate == null ? null : Timestamp.fromDate(_dayOnly(eventDate)),
       'updatedAt': FieldValue.serverTimestamp(),
     };
 
@@ -128,7 +131,8 @@ class GymUpdateService {
 
   Future<_UploadedMedia> _uploadMedia(File file, String mediaType) async {
     final bool isVideo = mediaType == GymUpdate.typeVideo;
-    final String ext = _extensionOf(file.path, fallback: isVideo ? 'mp4' : 'jpg');
+    final String ext =
+        _extensionOf(file.path, fallback: isVideo ? 'mp4' : 'jpg');
 
     // The Storage rules check the content type, so it must be set here
     final String contentType = isVideo

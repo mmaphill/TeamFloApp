@@ -65,7 +65,8 @@ class _CropPhotoScreenState extends State<CropPhotoScreen> {
 
     try {
       final tempDir = Directory.systemTemp;
-      final tempFile = File('${tempDir.path}/profile_image_${DateTime.now().millisecondsSinceEpoch}.jpg');
+      final tempFile = File(
+          '${tempDir.path}/profile_image_${DateTime.now().millisecondsSinceEpoch}.jpg');
 
       // Just copy the original file, don't crop it
       await widget.imageFile.copy(tempFile.path);
@@ -110,8 +111,10 @@ class _CropPhotoScreenState extends State<CropPhotoScreen> {
                       // Image with transforms
                       Transform(
                         alignment: Alignment.center,
-                        transform: Matrix4.translationValues(_cropData.offsetX, _cropData.offsetY, 0)
-                          ..multiply(Matrix4.diagonal3Values(_cropData.scale, _cropData.scale, 1.0)),
+                        transform: Matrix4.translationValues(
+                            _cropData.offsetX, _cropData.offsetY, 0)
+                          ..multiply(Matrix4.diagonal3Values(
+                              _cropData.scale, _cropData.scale, 1.0)),
                         child: Image.file(
                           widget.imageFile,
                           fit: BoxFit.contain,
@@ -158,8 +161,8 @@ class _CropPhotoScreenState extends State<CropPhotoScreen> {
                 Text(
                   'Preview',
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    color: AppColors.mediaForeground,
-                  ),
+                        color: AppColors.mediaForeground,
+                      ),
                 ),
                 const SizedBox(height: 12),
                 Center(
@@ -168,23 +171,24 @@ class _CropPhotoScreenState extends State<CropPhotoScreen> {
                     height: 120,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      border: Border.all(color: AppColors.mediaBorder, width: 1),
+                      border:
+                          Border.all(color: AppColors.mediaBorder, width: 1),
                     ),
                     clipBehavior: Clip.antiAlias,
                     child: _imageSize != null
                         ? Transform(
-                      alignment: Alignment.center,
-                      transform: Matrix4.translationValues(
-                        (_cropData.offsetX / _circleSize) * 120,
-                        (_cropData.offsetY / _circleSize) * 120,
-                        0,
-                        )
-                        ..multiply(Matrix4.diagonal3Values(_cropData.scale, _cropData.scale, 1.0)),
-                      child: Image.file(
-                        widget.imageFile,
-                        fit: BoxFit.cover,
-                      ),
-                    )
+                            alignment: Alignment.center,
+                            transform: Matrix4.translationValues(
+                              (_cropData.offsetX / _circleSize) * 120,
+                              (_cropData.offsetY / _circleSize) * 120,
+                              0,
+                            )..multiply(Matrix4.diagonal3Values(
+                                _cropData.scale, _cropData.scale, 1.0)),
+                            child: Image.file(
+                              widget.imageFile,
+                              fit: BoxFit.cover,
+                            ),
+                          )
                         : const CircularProgressIndicator(),
                   ),
                 ),
@@ -240,14 +244,14 @@ class _CropPhotoScreenState extends State<CropPhotoScreen> {
                         ),
                         child: _isProcessing
                             ? const SizedBox(
-                          height: 20,
-                          width: 20,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            valueColor:
-                            AlwaysStoppedAnimation<Color>(AppColors.mediaForeground),
-                          ),
-                        )
+                                height: 20,
+                                width: 20,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  valueColor: AlwaysStoppedAnimation<Color>(
+                                      AppColors.mediaForeground),
+                                ),
+                              )
                             : const Text('Save'),
                       ),
                     ),

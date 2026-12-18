@@ -16,26 +16,30 @@ class ModerationDialogs {
     'Something else',
   ];
 
-  static void _showMessage(BuildContext context, String text, {bool isError = false}) {
+  static void _showMessage(BuildContext context, String text,
+      {bool isError = false}) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(text), backgroundColor: isError ? AppColors.error : null),
+      SnackBar(
+          content: Text(text),
+          backgroundColor: isError ? AppColors.error : null),
     );
   }
 
   /// Asks for a reason, then sends the report.
   /// Leave [commentId] null to report the post itself.
   static Future<void> report(
-      BuildContext context, {
-        required String postId,
-        String? commentId,
-        required String authorId,
-        required String authorName,
-        required String text,
-        int mediaCount = 0,
-      }) async {
+    BuildContext context, {
+    required String postId,
+    String? commentId,
+    required String authorId,
+    required String authorName,
+    required String text,
+    int mediaCount = 0,
+  }) async {
     final result = await showDialog<({String reason, String details})>(
       context: context,
-      builder: (_) => _ReportDialog(what: commentId == null ? 'post' : 'comment'),
+      builder: (_) =>
+          _ReportDialog(what: commentId == null ? 'post' : 'comment'),
     );
     if (result == null) return;
 
@@ -60,18 +64,18 @@ class ModerationDialogs {
 
   /// Confirms, then blocks the member.
   static Future<void> block(
-      BuildContext context, {
-        required String userId,
-        required String name,
-      }) async {
+    BuildContext context, {
+    required String userId,
+    required String name,
+  }) async {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text('Block $name?'),
         content: const Text(
           'You won\'t see their posts or comments, and you won\'t be notified '
-              'when they tag you. They won\'t be told.\n\n'
-              'You can unblock them any time from Profile > Blocked members.',
+          'when they tag you. They won\'t be told.\n\n'
+          'You can unblock them any time from Profile > Blocked members.',
         ),
         actions: [
           TextButton(
@@ -80,7 +84,8 @@ class ModerationDialogs {
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Block', style: TextStyle(color: AppColors.error)),
+            child:
+                const Text('Block', style: TextStyle(color: AppColors.error)),
           ),
         ],
       ),
@@ -123,7 +128,7 @@ class _ReportDialogState extends State<_ReportDialog> {
             const Text('Why are you reporting it? Gym staff will review it.'),
             const SizedBox(height: 8),
             ...ModerationDialogs.reasons.map(
-                  (reason) => ListTile(
+              (reason) => ListTile(
                 dense: true,
                 contentPadding: EdgeInsets.zero,
                 leading: Icon(
@@ -158,9 +163,9 @@ class _ReportDialogState extends State<_ReportDialog> {
           onPressed: _reason == null
               ? null
               : () => Navigator.pop(
-            context,
-            (reason: _reason!, details: _detailsController.text),
-          ),
+                    context,
+                    (reason: _reason!, details: _detailsController.text),
+                  ),
           child: const Text('Send report'),
         ),
       ],

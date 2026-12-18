@@ -55,7 +55,8 @@ class GymUpdate {
       mediaUrl: map['mediaUrl'] as String?,
       mediaType: map['mediaType'] as String?,
       mediaPath: map['mediaPath'] as String?,
-      eventDate: event == null ? null : DateTime(event.year, event.month, event.day),
+      eventDate:
+          event == null ? null : DateTime(event.year, event.month, event.day),
       notify: map['notify'] == true,
       createdBy: (map['createdBy'] as String?) ?? '',
       createdByName: (map['createdByName'] as String?) ?? '',

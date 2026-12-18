@@ -65,7 +65,8 @@ class _InvitesScreenState extends State<InvitesScreen> {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Revoke invite?'),
-        content: Text('${invite.email} will not be able to join with this invite.'),
+        content:
+            Text('${invite.email} will not be able to join with this invite.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -73,7 +74,8 @@ class _InvitesScreenState extends State<InvitesScreen> {
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Revoke', style: TextStyle(color: AppColors.error)),
+            child:
+                const Text('Revoke', style: TextStyle(color: AppColors.error)),
           ),
         ],
       ),
@@ -111,9 +113,14 @@ class _InvitesScreenState extends State<InvitesScreen> {
                 return const Center(child: CircularProgressIndicator());
               }
               final invites = snapshot.data!;
-              final pending = invites.where((i) => i.status == InviteStatus.pending).toList();
-              final joined = invites.where((i) => i.status == InviteStatus.used).toList();
-              final revoked = invites.where((i) => i.status == InviteStatus.revoked).toList();
+              final pending = invites
+                  .where((i) => i.status == InviteStatus.pending)
+                  .toList();
+              final joined =
+                  invites.where((i) => i.status == InviteStatus.used).toList();
+              final revoked = invites
+                  .where((i) => i.status == InviteStatus.revoked)
+                  .toList();
 
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -123,7 +130,8 @@ class _InvitesScreenState extends State<InvitesScreen> {
                   ...pending.map(_pendingTile),
                   const SizedBox(height: 20),
                   _sectionHeader('Joined (${joined.length})'),
-                  if (joined.isEmpty) _emptyText('No one has joined with an invite yet'),
+                  if (joined.isEmpty)
+                    _emptyText('No one has joined with an invite yet'),
                   ...joined.map(_joinedTile),
                   if (revoked.isNotEmpty) ...[
                     const SizedBox(height: 20),
@@ -153,12 +161,15 @@ class _InvitesScreenState extends State<InvitesScreen> {
         children: [
           Text(
             'Invite a new member',
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+            style: Theme.of(context)
+                .textTheme
+                .titleMedium
+                ?.copyWith(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 4),
           Text(
             'Only people you invite can use the app. We email them the download '
-                'links; they must sign up with this exact email.',
+            'links; they must sign up with this exact email.',
             style: TextStyle(color: context.colors.textMuted),
           ),
           const SizedBox(height: 12),
@@ -180,10 +191,10 @@ class _InvitesScreenState extends State<InvitesScreen> {
               onPressed: _sending ? null : _sendInvite,
               icon: _sending
                   ? const SizedBox(
-                width: 16,
-                height: 16,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              )
+                      width: 16,
+                      height: 16,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
                   : const Icon(Icons.person_add),
               label: const Text('Invite'),
             ),
@@ -198,7 +209,10 @@ class _InvitesScreenState extends State<InvitesScreen> {
       padding: const EdgeInsets.only(bottom: 8),
       child: Text(
         text,
-        style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+        style: Theme.of(context)
+            .textTheme
+            .titleMedium
+            ?.copyWith(fontWeight: FontWeight.bold),
       ),
     );
   }
@@ -210,10 +224,12 @@ class _InvitesScreenState extends State<InvitesScreen> {
     );
   }
 
-  String _date(DateTime? d) => d == null ? '' : DateFormat('MMM d, yyyy').format(d);
+  String _date(DateTime? d) =>
+      d == null ? '' : DateFormat('MMM d, yyyy').format(d);
 
   Widget _pendingTile(Invite invite) {
-    final by = invite.invitedByName != null ? ' by ${invite.invitedByName}' : '';
+    final by =
+        invite.invitedByName != null ? ' by ${invite.invitedByName}' : '';
     return ListTile(
       contentPadding: EdgeInsets.zero,
       leading: const Icon(Icons.mail_outline, color: AppColors.warning),

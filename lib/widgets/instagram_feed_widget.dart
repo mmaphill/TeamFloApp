@@ -49,7 +49,7 @@ class InstagramFeedWidget extends StatelessWidget {
                 Stack(
                   children: [
                     AspectRatio(
-                      aspectRatio: 1 / 1,  // Square
+                      aspectRatio: 1 / 1, // Square
                       child: Container(
                         width: double.infinity,
                         decoration: BoxDecoration(
@@ -113,8 +113,8 @@ class InstagramFeedWidget extends StatelessWidget {
                         maxLines: 3,
                         overflow: TextOverflow.ellipsis,
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          height: 1.4,
-                        ),
+                              height: 1.4,
+                            ),
                       ),
                       const SizedBox(height: 8),
                       Text(

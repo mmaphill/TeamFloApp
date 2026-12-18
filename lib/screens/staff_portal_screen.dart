@@ -40,7 +40,8 @@ class _StaffPortalScreenState extends State<StaffPortalScreen> {
   void initState() {
     super.initState();
 
-    _classesSubscription = _scheduleService.getClassesStream().listen((classes) {
+    _classesSubscription =
+        _scheduleService.getClassesStream().listen((classes) {
       if (!mounted) return;
       setState(() => _classes = classes);
     }, onError: _onError);
@@ -48,7 +49,8 @@ class _StaffPortalScreenState extends State<StaffPortalScreen> {
     final now = DateTime.now();
     final from = DateTime(now.year, now.month, now.day - _daysBack);
 
-    _recordsSubscription = _staffService.recordsSinceStream(from).listen((records) {
+    _recordsSubscription =
+        _staffService.recordsSinceStream(from).listen((records) {
       if (!mounted) return;
       final Map<String, List<ClassHistoryRecord>> grouped = {};
       for (final r in records) {
@@ -163,7 +165,9 @@ class _StaffPortalScreenState extends State<StaffPortalScreen> {
     int toReview = 0;
     for (final s in sessions) {
       if (!s.hasEnded) continue;
-      toReview += _recordsFor(s).where((r) => r.status == AttendanceStatus.signedUp).length;
+      toReview += _recordsFor(s)
+          .where((r) => r.status == AttendanceStatus.signedUp)
+          .length;
     }
 
     // Build the past list with a date header whenever the date changes
@@ -196,7 +200,8 @@ class _StaffPortalScreenState extends State<StaffPortalScreen> {
     );
   }
 
-  List<ClassHistoryRecord> _recordsFor(PortalSession s) => _recordsBySession[s.key] ?? [];
+  List<ClassHistoryRecord> _recordsFor(PortalSession s) =>
+      _recordsBySession[s.key] ?? [];
 
   // ---------- Widgets ----------
 
@@ -229,7 +234,10 @@ class _StaffPortalScreenState extends State<StaffPortalScreen> {
       padding: const EdgeInsets.only(bottom: 8),
       child: Text(
         text,
-        style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+        style: Theme.of(context)
+            .textTheme
+            .titleLarge
+            ?.copyWith(fontWeight: FontWeight.bold),
       ),
     );
   }
@@ -240,9 +248,13 @@ class _StaffPortalScreenState extends State<StaffPortalScreen> {
       child: Text(
         text,
         style: Theme.of(context).textTheme.labelLarge?.copyWith(
-          fontWeight: FontWeight.w600,
-          color: Theme.of(context).textTheme.labelLarge?.color?.withValues(alpha: 0.7),
-        ),
+              fontWeight: FontWeight.w600,
+              color: Theme.of(context)
+                  .textTheme
+                  .labelLarge
+                  ?.color
+                  ?.withValues(alpha: 0.7),
+            ),
       ),
     );
   }
@@ -250,8 +262,10 @@ class _StaffPortalScreenState extends State<StaffPortalScreen> {
   Widget _sessionTile(PortalSession session) {
     final theme = Theme.of(context);
     final records = _recordsFor(session);
-    final present = records.where((r) => r.status == AttendanceStatus.attended).length;
-    final pending = records.where((r) => r.status == AttendanceStatus.signedUp).length;
+    final present =
+        records.where((r) => r.status == AttendanceStatus.attended).length;
+    final pending =
+        records.where((r) => r.status == AttendanceStatus.signedUp).length;
     final c = session.classSchedule;
 
     final String summary = records.isEmpty
@@ -262,7 +276,8 @@ class _StaffPortalScreenState extends State<StaffPortalScreen> {
       onTap: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (_) => SessionRosterScreen(session: session)),
+          MaterialPageRoute(
+              builder: (_) => SessionRosterScreen(session: session)),
         );
       },
       child: Container(
@@ -280,15 +295,18 @@ class _StaffPortalScreenState extends State<StaffPortalScreen> {
                 children: [
                   Text(
                     c.className,
-                    style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                    style: theme.textTheme.titleMedium
+                        ?.copyWith(fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 4),
-                  Text('${c.startTime} – ${c.endTime}', style: theme.textTheme.bodySmall),
+                  Text('${c.startTime} – ${c.endTime}',
+                      style: theme.textTheme.bodySmall),
                   const SizedBox(height: 2),
                   Text(
                     summary,
                     style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.textTheme.bodySmall?.color?.withValues(alpha: 0.6),
+                      color: theme.textTheme.bodySmall?.color
+                          ?.withValues(alpha: 0.6),
                     ),
                   ),
                 ],
@@ -306,7 +324,9 @@ class _StaffPortalScreenState extends State<StaffPortalScreen> {
   Widget _sessionBadge(PortalSession session, bool hasRecords, int pending) {
     if (!session.hasEnded) {
       return _chip(
-        session.hasStarted ? 'In progress' : 'Starts ${session.classSchedule.startTime}',
+        session.hasStarted
+            ? 'In progress'
+            : 'Starts ${session.classSchedule.startTime}',
         AppColors.neutral,
       );
     }
@@ -331,7 +351,8 @@ class _StaffPortalScreenState extends State<StaffPortalScreen> {
       ),
       child: Text(
         text,
-        style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: color),
+        style:
+            TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: color),
       ),
     );
   }

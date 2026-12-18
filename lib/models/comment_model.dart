@@ -25,8 +25,9 @@ class CommentModel {
       content: map['content'] ?? '',
       createdAt: (map['createdAt'] as dynamic)?.toDate() ?? DateTime.now(),
       mentions: (map['mentions'] as List?)
-        ?.map((item) => Mention.fromMap(item as Map<String, dynamic>))
-        .toList() ?? [],
+              ?.map((item) => Mention.fromMap(item as Map<String, dynamic>))
+              .toList() ??
+          [],
     );
   }
 

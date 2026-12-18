@@ -31,7 +31,8 @@ class _SessionRosterScreenState extends State<SessionRosterScreen> {
     super.initState();
 
     _rosterSubscription = _staffService
-        .sessionRosterStream(widget.session.classSchedule.classId, widget.session.sessionDate)
+        .sessionRosterStream(
+            widget.session.classSchedule.classId, widget.session.sessionDate)
         .listen((records) {
       if (!mounted) return;
       setState(() => _records = records);
@@ -73,7 +74,8 @@ class _SessionRosterScreenState extends State<SessionRosterScreen> {
 
   // ---------- Actions ----------
 
-  Future<void> _runAction(Future<String?> Function() action, {String? successMessage}) async {
+  Future<void> _runAction(Future<String?> Function() action,
+      {String? successMessage}) async {
     setState(() => _isBusy = true);
     final error = await action();
     if (!mounted) return;
@@ -81,7 +83,8 @@ class _SessionRosterScreenState extends State<SessionRosterScreen> {
 
     final message = error ?? successMessage;
     if (message != null) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(message)));
     }
   }
 
@@ -92,7 +95,7 @@ class _SessionRosterScreenState extends State<SessionRosterScreen> {
   void _markAllPresent() {
     final records = _records ?? [];
     _runAction(
-          () => _staffService.markAllPresent(records, _staffUid),
+      () => _staffService.markAllPresent(records, _staffUid),
       successMessage: 'Everyone marked present',
     );
   }
@@ -102,7 +105,8 @@ class _SessionRosterScreenState extends State<SessionRosterScreen> {
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: const Text('Remove walk-in?'),
-        content: Text('${_nameFor(record.userId)} will be removed from this class.'),
+        content:
+            Text('${_nameFor(record.userId)} will be removed from this class.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
@@ -110,7 +114,8 @@ class _SessionRosterScreenState extends State<SessionRosterScreen> {
           ),
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('Remove', style: TextStyle(color: AppColors.error)),
+            child:
+                const Text('Remove', style: TextStyle(color: AppColors.error)),
           ),
         ],
       ),
@@ -122,14 +127,17 @@ class _SessionRosterScreenState extends State<SessionRosterScreen> {
   Future<void> _addWalkIn() async {
     if (!_membersLoaded) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Still loading members, try again in a moment')),
+        const SnackBar(
+            content: Text('Still loading members, try again in a moment')),
       );
       return;
     }
 
     // Hide people who are already on the roster
     final onRoster = (_records ?? []).map((r) => r.userId).toSet();
-    final available = _members.values.where((m) => !onRoster.contains(m.uid)).toList()
+    final available = _members.values
+        .where((m) => !onRoster.contains(m.uid))
+        .toList()
       ..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
 
     final picked = await showModalBottomSheet<StaffMember>(
@@ -140,7 +148,7 @@ class _SessionRosterScreenState extends State<SessionRosterScreen> {
     if (picked == null) return;
 
     _runAction(
-          () => _staffService.addWalkIn(widget.session, picked.uid, _staffUid),
+      () => _staffService.addWalkIn(widget.session, picked.uid, _staffUid),
       successMessage: 'Added ${picked.name}',
     );
   }
@@ -171,11 +179,16 @@ class _SessionRosterScreenState extends State<SessionRosterScreen> {
     final theme = Theme.of(context);
     final c = widget.session.classSchedule;
     final records = List<ClassHistoryRecord>.from(_records!)
-      ..sort((a, b) => _nameFor(a.userId).toLowerCase().compareTo(_nameFor(b.userId).toLowerCase()));
+      ..sort((a, b) => _nameFor(a.userId)
+          .toLowerCase()
+          .compareTo(_nameFor(b.userId).toLowerCase()));
 
-    final present = records.where((r) => r.status == AttendanceStatus.attended).length;
-    final absent = records.where((r) => r.status == AttendanceStatus.noShow).length;
-    final pending = records.where((r) => r.status == AttendanceStatus.signedUp).length;
+    final present =
+        records.where((r) => r.status == AttendanceStatus.attended).length;
+    final absent =
+        records.where((r) => r.status == AttendanceStatus.noShow).length;
+    final pending =
+        records.where((r) => r.status == AttendanceStatus.signedUp).length;
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 96), // Room for the button
@@ -185,18 +198,17 @@ class _SessionRosterScreenState extends State<SessionRosterScreen> {
           style: theme.textTheme.bodyMedium,
         ),
         const SizedBox(height: 16),
-
         Row(
           children: [
             Expanded(child: _countTile('Present', present, AppColors.success)),
             const SizedBox(width: 8),
             Expanded(child: _countTile('Absent', absent, AppColors.error)),
             const SizedBox(width: 8),
-            Expanded(child: _countTile('Not checked', pending, AppColors.warning)),
+            Expanded(
+                child: _countTile('Not checked', pending, AppColors.warning)),
           ],
         ),
         const SizedBox(height: 16),
-
         if (pending > 0) ...[
           SizedBox(
             width: double.infinity,
@@ -208,7 +220,6 @@ class _SessionRosterScreenState extends State<SessionRosterScreen> {
           ),
           const SizedBox(height: 16),
         ],
-
         if (records.isEmpty)
           const Padding(
             padding: EdgeInsets.symmetric(vertical: 24),
@@ -234,7 +245,8 @@ class _SessionRosterScreenState extends State<SessionRosterScreen> {
         children: [
           Text(
             '$count',
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: color),
+            style: TextStyle(
+                fontSize: 20, fontWeight: FontWeight.bold, color: color),
           ),
           Text(label, style: TextStyle(fontSize: 12, color: color)),
         ],
@@ -258,7 +270,9 @@ class _SessionRosterScreenState extends State<SessionRosterScreen> {
         children: [
           CircleAvatar(
             radius: 18,
-            backgroundImage: member?.photoUrl != null ? NetworkImage(member!.photoUrl!) : null,
+            backgroundImage: member?.photoUrl != null
+                ? NetworkImage(member!.photoUrl!)
+                : null,
             child: member?.photoUrl == null
                 ? Text(name.isNotEmpty ? name[0].toUpperCase() : '?')
                 : null,
@@ -272,7 +286,8 @@ class _SessionRosterScreenState extends State<SessionRosterScreen> {
                 if (record.walkIn)
                   Text(
                     'Walk-in · Present',
-                    style: theme.textTheme.bodySmall?.copyWith(color: AppColors.success),
+                    style: theme.textTheme.bodySmall
+                        ?.copyWith(color: AppColors.success),
                   ),
               ],
             ),
@@ -284,9 +299,11 @@ class _SessionRosterScreenState extends State<SessionRosterScreen> {
               onPressed: _isBusy ? null : () => _removeWalkIn(record),
             )
           else ...[
-            _statusChip(record, AttendanceStatus.attended, 'Present', Icons.check, AppColors.success),
+            _statusChip(record, AttendanceStatus.attended, 'Present',
+                Icons.check, AppColors.success),
             const SizedBox(width: 6),
-            _statusChip(record, AttendanceStatus.noShow, 'Absent', Icons.close, AppColors.error),
+            _statusChip(record, AttendanceStatus.noShow, 'Absent', Icons.close,
+                AppColors.error),
           ],
         ],
       ),
@@ -295,23 +312,26 @@ class _SessionRosterScreenState extends State<SessionRosterScreen> {
 
   /// Tapping the selected chip again clears it back to "not checked".
   Widget _statusChip(
-      ClassHistoryRecord record,
-      String status,
-      String label,
-      IconData icon,
-      Color color,
-      ) {
+    ClassHistoryRecord record,
+    String status,
+    String label,
+    IconData icon,
+    Color color,
+  ) {
     final bool selected = record.status == status;
     return ChoiceChip(
       showCheckmark: false,
-      avatar: Icon(icon, size: 16, color: selected ? AppColors.onPrimary : color),
+      avatar:
+          Icon(icon, size: 16, color: selected ? AppColors.onPrimary : color),
       label: Text(label),
-      labelStyle: TextStyle(color: selected ? AppColors.onPrimary : null, fontSize: 12),
+      labelStyle:
+          TextStyle(color: selected ? AppColors.onPrimary : null, fontSize: 12),
       selected: selected,
       selectedColor: color,
       onSelected: _isBusy
           ? null
-          : (_) => _setStatus(record, selected ? AttendanceStatus.signedUp : status),
+          : (_) =>
+              _setStatus(record, selected ? AttendanceStatus.signedUp : status),
     );
   }
 }
@@ -334,12 +354,13 @@ class _WalkInPickerState extends State<_WalkInPicker> {
     final filtered = _query.isEmpty
         ? widget.members
         : widget.members
-        .where((m) => m.name.toLowerCase().contains(_query.toLowerCase()))
-        .toList();
+            .where((m) => m.name.toLowerCase().contains(_query.toLowerCase()))
+            .toList();
 
     return Padding(
       // Keeps the list above the keyboard
-      padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+      padding:
+          EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
       child: SizedBox(
         height: MediaQuery.of(context).size.height * 0.7,
         child: Column(
@@ -349,8 +370,8 @@ class _WalkInPickerState extends State<_WalkInPicker> {
               child: Text(
                 'Add walk-in',
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+                      fontWeight: FontWeight.bold,
+                    ),
               ),
             ),
             Padding(
@@ -370,22 +391,25 @@ class _WalkInPickerState extends State<_WalkInPicker> {
               child: filtered.isEmpty
                   ? const Center(child: Text('No members found'))
                   : ListView.builder(
-                itemCount: filtered.length,
-                itemBuilder: (context, index) {
-                  final m = filtered[index];
-                  return ListTile(
-                    leading: CircleAvatar(
-                      backgroundImage:
-                      m.photoUrl != null ? NetworkImage(m.photoUrl!) : null,
-                      child: m.photoUrl == null
-                          ? Text(m.name.isNotEmpty ? m.name[0].toUpperCase() : '?')
-                          : null,
+                      itemCount: filtered.length,
+                      itemBuilder: (context, index) {
+                        final m = filtered[index];
+                        return ListTile(
+                          leading: CircleAvatar(
+                            backgroundImage: m.photoUrl != null
+                                ? NetworkImage(m.photoUrl!)
+                                : null,
+                            child: m.photoUrl == null
+                                ? Text(m.name.isNotEmpty
+                                    ? m.name[0].toUpperCase()
+                                    : '?')
+                                : null,
+                          ),
+                          title: Text(m.name),
+                          onTap: () => Navigator.pop(context, m),
+                        );
+                      },
                     ),
-                    title: Text(m.name),
-                    onTap: () => Navigator.pop(context, m),
-                  );
-                },
-              ),
             ),
           ],
         ),

@@ -59,7 +59,9 @@ class _WaitingForInviteScreenState extends State<WaitingForInviteScreen>
   void _showMessage(String text, {bool isError = false}) {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(text), backgroundColor: isError ? AppColors.error : null),
+      SnackBar(
+          content: Text(text),
+          backgroundColor: isError ? AppColors.error : null),
     );
   }
 
@@ -71,13 +73,15 @@ class _WaitingForInviteScreenState extends State<WaitingForInviteScreen>
 
     try {
       await FirebaseAuth.instance.currentUser?.reload();
-      final verified = FirebaseAuth.instance.currentUser?.emailVerified ?? false;
+      final verified =
+          FirebaseAuth.instance.currentUser?.emailVerified ?? false;
       if (!mounted) return;
       setState(() => _verified = verified);
 
       if (!verified) {
         if (fromButton) {
-          _showMessage('Not verified yet. Click the link in the email, then try again.');
+          _showMessage(
+              'Not verified yet. Click the link in the email, then try again.');
         }
         return;
       }
@@ -96,7 +100,8 @@ class _WaitingForInviteScreenState extends State<WaitingForInviteScreen>
 
   Future<void> _resend() async {
     final error = await _authService.resendVerificationEmail();
-    _showMessage(error ?? 'Verification email sent. Check your inbox and spam folder.',
+    _showMessage(
+        error ?? 'Verification email sent. Check your inbox and spam folder.',
         isError: error != null);
   }
 
@@ -105,7 +110,8 @@ class _WaitingForInviteScreenState extends State<WaitingForInviteScreen>
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Delete account?'),
-        content: const Text('This permanently deletes your account. This cannot be undone.'),
+        content: const Text(
+            'This permanently deletes your account. This cannot be undone.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -113,7 +119,8 @@ class _WaitingForInviteScreenState extends State<WaitingForInviteScreen>
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Delete', style: TextStyle(color: AppColors.error)),
+            child:
+                const Text('Delete', style: TextStyle(color: AppColors.error)),
           ),
         ],
       ),
@@ -171,11 +178,12 @@ class _WaitingForInviteScreenState extends State<WaitingForInviteScreen>
                   onPressed: _deleting ? null : _deleteAccount,
                   child: _deleting
                       ? const SizedBox(
-                    width: 16,
-                    height: 16,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                      : const Text('Delete account', style: TextStyle(color: AppColors.error)),
+                          width: 16,
+                          height: 16,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Text('Delete account',
+                          style: TextStyle(color: AppColors.error)),
                 ),
               ],
             ),
@@ -190,7 +198,8 @@ class _WaitingForInviteScreenState extends State<WaitingForInviteScreen>
   List<Widget> _verifyStep(String email) {
     final textTheme = Theme.of(context).textTheme;
     return [
-      Icon(Icons.mark_email_read_outlined, size: 64, color: context.colors.textMuted),
+      Icon(Icons.mark_email_read_outlined,
+          size: 64, color: context.colors.textMuted),
       const SizedBox(height: 16),
       Text(
         'Verify your email',
@@ -198,7 +207,8 @@ class _WaitingForInviteScreenState extends State<WaitingForInviteScreen>
         textAlign: TextAlign.center,
       ),
       const SizedBox(height: 12),
-      const Text('We sent a verification link to:', textAlign: TextAlign.center),
+      const Text('We sent a verification link to:',
+          textAlign: TextAlign.center),
       const SizedBox(height: 8),
       SelectableText(
         email,
@@ -208,7 +218,7 @@ class _WaitingForInviteScreenState extends State<WaitingForInviteScreen>
       const SizedBox(height: 12),
       Text(
         'Click the link in that email, then come back here. '
-            'Check your spam folder if you don\'t see it.',
+        'Check your spam folder if you don\'t see it.',
         textAlign: TextAlign.center,
         style: TextStyle(color: context.colors.textMuted),
       ),
@@ -219,10 +229,10 @@ class _WaitingForInviteScreenState extends State<WaitingForInviteScreen>
           onPressed: _checking ? null : () => _checkStatus(fromButton: true),
           child: _checking
               ? const SizedBox(
-            width: 18,
-            height: 18,
-            child: CircularProgressIndicator(strokeWidth: 2),
-          )
+                  width: 18,
+                  height: 18,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
               : const Text("I've verified"),
         ),
       ),
@@ -239,7 +249,8 @@ class _WaitingForInviteScreenState extends State<WaitingForInviteScreen>
   List<Widget> _inviteStep(String email) {
     final textTheme = Theme.of(context).textTheme;
     return [
-      Icon(Icons.mark_email_unread_outlined, size: 64, color: context.colors.textMuted),
+      Icon(Icons.mark_email_unread_outlined,
+          size: 64, color: context.colors.textMuted),
       const SizedBox(height: 16),
       Text(
         'Waiting for an invite',
@@ -249,7 +260,7 @@ class _WaitingForInviteScreenState extends State<WaitingForInviteScreen>
       const SizedBox(height: 12),
       const Text(
         'This app is for members of a gym. Ask your gym\'s front desk '
-            'or an instructor to invite:',
+        'or an instructor to invite:',
         textAlign: TextAlign.center,
       ),
       const SizedBox(height: 8),
@@ -287,8 +298,8 @@ class _WaitingForInviteScreenState extends State<WaitingForInviteScreen>
       const SizedBox(height: 12),
       const Text(
         'Your gym has removed this account. If you think this is a mistake, '
-            'contact your gym. If they invite you again, this screen will open '
-            'into the app on its own.',
+        'contact your gym. If they invite you again, this screen will open '
+        'into the app on its own.',
         textAlign: TextAlign.center,
       ),
     ];

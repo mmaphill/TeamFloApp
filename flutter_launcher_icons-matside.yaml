@@ -1,0 +1,8 @@
+# Matside's app icon. Generated into android/app/src/matside/res/
+# Run: dart run flutter_launcher_icons
+flutter_launcher_icons:
+  image_path: "lib/assets/images/matside_icon.png"
+  android: true
+  ios: false
+  adaptive_icon_background: "#06279C"
+  adaptive_icon_foreground: "lib/assets/images/matside_icon_foreground.png"

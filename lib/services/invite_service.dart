@@ -6,7 +6,7 @@ import 'gym_service.dart';
 /// Status values stored on an invite.
 class InviteStatus {
   static const String pending = 'pending'; // waiting for the person to sign up
-  static const String used = 'used';       // they signed up and joined the gym
+  static const String used = 'used'; // they signed up and joined the gym
   static const String revoked = 'revoked'; // staff cancelled it
 }
 
@@ -66,10 +66,11 @@ class InviteService {
         .where('gymId', isEqualTo: gymId)
         .snapshots()
         .map((snapshot) {
-      final invites = snapshot.docs.map((d) => Invite.fromMap(d.data())).toList();
+      final invites =
+          snapshot.docs.map((d) => Invite.fromMap(d.data())).toList();
       // Sorted here instead of in the query, so no Firestore index is needed.
-      invites.sort((a, b) =>
-          (b.createdAt ?? DateTime(2100)).compareTo(a.createdAt ?? DateTime(2100)));
+      invites.sort((a, b) => (b.createdAt ?? DateTime(2100))
+          .compareTo(a.createdAt ?? DateTime(2100)));
       return invites;
     });
   }

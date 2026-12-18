@@ -62,7 +62,8 @@ class DefaultFirebaseOptions {
     messagingSenderId: '221166539130',
     projectId: 'teamfloapp',
     storageBucket: 'teamfloapp.firebasestorage.app',
-    iosClientId: '221166539130-6a0o28nqm7nb63eb2qhnue7ect7hu3k1.apps.googleusercontent.com',
+    iosClientId:
+        '221166539130-6a0o28nqm7nb63eb2qhnue7ect7hu3k1.apps.googleusercontent.com',
     iosBundleId: 'com.teamflobjj.app',
   );
   static const FirebaseOptions macos = FirebaseOptions(

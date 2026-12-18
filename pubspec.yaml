@@ -3,7 +3,7 @@ description: "A new Flutter project."
 
 publish_to: 'none'
 
-version: 1.4.0+12
+version: 1.5.0+13
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
@@ -40,6 +40,7 @@ flutter:
 
   assets:
     - lib/assets/images/TeamFlo.png
+    - lib/assets/images/Matside.png
     - lib/assets/images/belt_ranks/
 
 flutter_launcher_icons:

@@ -23,7 +23,11 @@ class _StatsScreenState extends State<StatsScreen> {
   static const int _maxSummaries = 3;
 
   late Future<Map<String, dynamic>> statsFuture;
-  List<String> selectedSummaries = ['Classes', 'Submissions', 'Submission Success Rate'];
+  List<String> selectedSummaries = [
+    'Classes',
+    'Submissions',
+    'Submission Success Rate'
+  ];
 
   final availableSummaries = [
     'Classes',
@@ -56,7 +60,7 @@ class _StatsScreenState extends State<StatsScreen> {
       });
 
       _historySubscription = ScheduleService().getUserHistoryStream(uid).listen(
-            (records) {
+        (records) {
           if (!mounted) return;
           setState(() {
             _attendance = AttendanceStats.fromRecords(records);
@@ -92,38 +96,44 @@ class _StatsScreenState extends State<StatsScreen> {
 
     final types = _analyticsService.aggregateTypes(journalEntries);
     final submissions = _analyticsService.aggregateSubmissions(journalEntries);
-    final topSubmissions = _analyticsService.getTopSubmissions(journalEntries, limit: 5);
-    final topCaughtWith = _analyticsService.getTopCaughtWith(journalEntries, limit: 5);
+    final topSubmissions =
+        _analyticsService.getTopSubmissions(journalEntries, limit: 5);
+    final topCaughtWith =
+        _analyticsService.getTopCaughtWith(journalEntries, limit: 5);
     final positions = _analyticsService.getPositionFrequency(journalEntries);
     final techniques = _analyticsService.aggregateTechniques(journalEntries);
-    final topTechniques = _analyticsService.getTopTechniques(journalEntries, limit: 5);
+    final topTechniques =
+        _analyticsService.getTopTechniques(journalEntries, limit: 5);
     final metrics = _analyticsService.getAverageMetrics(journalEntries);
 
-    final competitionStats = _analyticsService.parseCompetitionStats(userProfile);
-    final overallWinRate = _analyticsService.calculateOverallWinRate(competitionStats);
+    final competitionStats =
+        _analyticsService.parseCompetitionStats(userProfile);
+    final overallWinRate =
+        _analyticsService.calculateOverallWinRate(competitionStats);
     final totalMatches = _analyticsService.getTotalMatches(competitionStats);
     final winBreakdown = _analyticsService.getWinBreakdown(competitionStats);
     final lossBreakdown = _analyticsService.getLossBreakdown(competitionStats);
     final statsByFormat = _analyticsService.getStatsByFormat(competitionStats);
     final statsByRank = _analyticsService.getStatsByRank(competitionStats);
-    final submissionSuccessRate = _analyticsService.calculateSubmissionSuccessRate(submissions);
+    final submissionSuccessRate =
+        _analyticsService.calculateSubmissionSuccessRate(submissions);
 
     return {
       'journalEntries': journalEntries,
       'types': types,
       'submissions': (
-      totalSubmissions: submissions.totalSubmissions,
-      submissionAttempts: submissions.submissionAttempts,
-      timesSubmitted: submissions.timesSubmitted,
+        totalSubmissions: submissions.totalSubmissions,
+        submissionAttempts: submissions.submissionAttempts,
+        timesSubmitted: submissions.timesSubmitted,
       ),
       'topSubmissions': topSubmissions,
       'topCaughtWith': topCaughtWith,
       'positions': positions,
       'techniques': (
-      techniquesByType: techniques.techniquesByType,
-      techniqueFrequency: techniques.techniqueFrequency,
-      mostUsedTechnique: techniques.mostUsedTechnique,
-      techniqueDiversity: techniques.techniqueDiversity,
+        techniquesByType: techniques.techniquesByType,
+        techniqueFrequency: techniques.techniqueFrequency,
+        mostUsedTechnique: techniques.mostUsedTechnique,
+        techniqueDiversity: techniques.techniqueDiversity,
       ),
       'topTechniques': topTechniques.isNotEmpty ? topTechniques : [],
       'metrics': metrics,
@@ -197,18 +207,23 @@ class _StatsScreenState extends State<StatsScreen> {
           final stats = snapshot.data!;
           // journals
           final types = stats['types'] as Map<String, int>;
-          final submissions = stats['submissions'] as ({int totalSubmissions, int submissionAttempts, int timesSubmitted});
+          final submissions = stats['submissions'] as ({
+            int totalSubmissions,
+            int submissionAttempts,
+            int timesSubmitted
+          });
           final positions = stats['positions'] as Map<String, int>;
           final techniques = stats['techniques'] as ({
-          Map<String, Map<String, int>> techniquesByType,
-          Map<String, int> techniqueFrequency,
-          String? mostUsedTechnique,
-          double techniqueDiversity,
+            Map<String, Map<String, int>> techniquesByType,
+            Map<String, int> techniqueFrequency,
+            String? mostUsedTechnique,
+            double techniqueDiversity,
           });
           final topTechniquesRaw = (stats['topTechniques'] as List);
           final topTechniques = topTechniquesRaw.cast<Map<String, dynamic>>();
           final metrics = stats['metrics'] as AverageMetrics;
-          final submissionSuccessRate = stats['submissionSuccessRate'] as double;
+          final submissionSuccessRate =
+              stats['submissionSuccessRate'] as double;
           final topSubmissions = stats['topSubmissions'] as List<RankedItem>;
           final entries = stats['journalEntries'] as List<Map<String, dynamic>>;
           final topCaughtWith = stats['topCaughtWith'] as List<RankedItem>;
@@ -217,12 +232,14 @@ class _StatsScreenState extends State<StatsScreen> {
           final totalMatches = stats['totalMatches'] as int;
           final winBreakdown = stats['winBreakdown'] as MethodBreakdown;
           final lossBreakdown = stats['lossBreakdown'] as MethodBreakdown;
-          final statsByFormat = stats['statsByFormat'] as Map<String, ({int wins, int losses})>;
-          final statsByRank = stats['statsByRank'] as Map<String, ({int wins, int losses})>;
+          final statsByFormat =
+              stats['statsByFormat'] as Map<String, ({int wins, int losses})>;
+          final statsByRank =
+              stats['statsByRank'] as Map<String, ({int wins, int losses})>;
 
           // attendance
           final String classesValue =
-          _attendance == null ? '–' : '${_attendance!.classesThisMonth}';
+              _attendance == null ? '–' : '${_attendance!.classesThisMonth}';
 
           return RefreshIndicator(
             onRefresh: () async {
@@ -240,8 +257,8 @@ class _StatsScreenState extends State<StatsScreen> {
                     Text(
                       'Class Stats',
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                            fontWeight: FontWeight.bold,
+                          ),
                     ),
                     const SizedBox(height: 16),
                     Row(
@@ -255,7 +272,8 @@ class _StatsScreenState extends State<StatsScreen> {
                             '${submissions.totalSubmissions}',
                             '${submissions.submissionAttempts} attempted',
                           ),
-                        if (selectedSummaries.contains('Submission Success Rate'))
+                        if (selectedSummaries
+                            .contains('Submission Success Rate'))
                           _summaryItem(
                             'Sub Success Rate',
                             '${(submissionSuccessRate * 100).toStringAsFixed(0)} %',
@@ -279,36 +297,37 @@ class _StatsScreenState extends State<StatsScreen> {
                     Text(
                       'Training Analytics',
                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                            fontWeight: FontWeight.bold,
+                          ),
                     ),
                     const SizedBox(height: 16),
 
                     // Top positions
-                    if (positions.isNotEmpty)
-                      _buildTopPositions(positions),
+                    if (positions.isNotEmpty) _buildTopPositions(positions),
                     const SizedBox(height: 24),
 
                     // Top Submissions
                     if (topSubmissions.isNotEmpty) ...[
-                      _buildRankedChips('Top Submissions', topSubmissions, AppColors.success),
+                      _buildRankedChips(
+                          'Top Submissions', topSubmissions, AppColors.success),
                       const SizedBox(height: 24),
                     ],
 
                     // Top Submitted
                     if (topCaughtWith.isNotEmpty) ...[
-                      _buildRankedChips('Top Submissions Caught With', topCaughtWith, AppColors.error),
+                      _buildRankedChips('Top Submissions Caught With',
+                          topCaughtWith, AppColors.error),
                       const SizedBox(height: 24),
                     ],
 
                     // Type breakdown
-                    if (types.isNotEmpty)
-                      _buildTypeBreakdown(types),
+                    if (types.isNotEmpty) _buildTypeBreakdown(types),
                     const SizedBox(height: 24),
 
                     // Top techniques
                     if (topTechniques.isNotEmpty)
-                      _buildTopTechniques(topTechniques, techniques.mostUsedTechnique),
+                      _buildTopTechniques(
+                          topTechniques, techniques.mostUsedTechnique),
                     const SizedBox(height: 24),
 
                     // Techniques by type
@@ -325,8 +344,8 @@ class _StatsScreenState extends State<StatsScreen> {
                       Text(
                         'Competition Analytics',
                         style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
+                              fontWeight: FontWeight.bold,
+                            ),
                       ),
                       const SizedBox(height: 16),
 
@@ -414,15 +433,19 @@ class _StatsScreenState extends State<StatsScreen> {
             Text(
               value,
               style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
+                    fontWeight: FontWeight.bold,
+                  ),
             ),
             const SizedBox(height: 4),
             Text(
               subtitle,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: Theme.of(context).textTheme.bodySmall?.color?.withValues(alpha: 0.6),
-              ),
+                    color: Theme.of(context)
+                        .textTheme
+                        .bodySmall
+                        ?.color
+                        ?.withValues(alpha: 0.6),
+                  ),
             ),
           ],
         ),
@@ -435,7 +458,8 @@ class _StatsScreenState extends State<StatsScreen> {
     if (total == 0) return const SizedBox.shrink();
 
     // Sort by count descending
-    final sorted = types.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
+    final sorted = types.entries.toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -443,8 +467,8 @@ class _StatsScreenState extends State<StatsScreen> {
         Text(
           'Types Logged',
           style: Theme.of(context).textTheme.labelMedium?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
+                fontWeight: FontWeight.w600,
+              ),
         ),
         const SizedBox(height: 16),
         ...sorted.map((entry) {
@@ -495,7 +519,8 @@ class _StatsScreenState extends State<StatsScreen> {
 
   Widget _buildTopPositions(Map<String, int> positions) {
     // Get top 5 positions
-    final sorted = positions.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
+    final sorted = positions.entries.toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
     final top5 = sorted.take(5).toList();
 
     return Column(
@@ -504,8 +529,8 @@ class _StatsScreenState extends State<StatsScreen> {
         Text(
           'Top Positions',
           style: Theme.of(context).textTheme.labelMedium?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
+                fontWeight: FontWeight.w600,
+              ),
         ),
         const SizedBox(height: 12),
         Wrap(
@@ -514,7 +539,8 @@ class _StatsScreenState extends State<StatsScreen> {
           children: top5.map((entry) {
             return Chip(
               label: Text('${entry.key} (${entry.value})'),
-              backgroundColor: Theme.of(context).primaryColor.withValues(alpha: 0.1),
+              backgroundColor:
+                  Theme.of(context).primaryColor.withValues(alpha: 0.1),
             );
           }).toList(),
         ),
@@ -522,19 +548,20 @@ class _StatsScreenState extends State<StatsScreen> {
     );
   }
 
-  Widget _buildAverageMetrics(AverageMetrics metrics, List<Map<String, dynamic>> entries) {
+  Widget _buildAverageMetrics(
+      AverageMetrics metrics, List<Map<String, dynamic>> entries) {
     final energyHistory = last30Days(entries, 'energy');
-    final sleepHistory  = last30Days(entries, 'sleep');
-    final waterHistory  = last30Days(entries, 'water');
-    final foodHistory   = last30Days(entries, 'food');
+    final sleepHistory = last30Days(entries, 'sleep');
+    final waterHistory = last30Days(entries, 'water');
+    final foodHistory = last30Days(entries, 'food');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           'Average Session Metrics',
           style: Theme.of(context).textTheme.labelMedium?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
+                fontWeight: FontWeight.w600,
+              ),
         ),
         const SizedBox(height: 12),
         GridView.count(
@@ -544,17 +571,38 @@ class _StatsScreenState extends State<StatsScreen> {
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           children: [
-            _buildMetricCard(context, 'Energy', metrics.avgEnergy.toStringAsFixed(1), energyHistory, AppColors.chartEnergy),
-            _buildMetricCard(context, 'Sleep', metrics.avgSleep.toStringAsFixed(1), sleepHistory, AppColors.chartSleep),
-            _buildMetricCard(context, 'Water', metrics.avgWater.toStringAsFixed(1), waterHistory, AppColors.chartWater),
-            _buildMetricCard(context, 'Food', metrics.avgFood.toStringAsFixed(1), foodHistory, AppColors.chartFood),
+            _buildMetricCard(
+                context,
+                'Energy',
+                metrics.avgEnergy.toStringAsFixed(1),
+                energyHistory,
+                AppColors.chartEnergy),
+            _buildMetricCard(
+                context,
+                'Sleep',
+                metrics.avgSleep.toStringAsFixed(1),
+                sleepHistory,
+                AppColors.chartSleep),
+            _buildMetricCard(
+                context,
+                'Water',
+                metrics.avgWater.toStringAsFixed(1),
+                waterHistory,
+                AppColors.chartWater),
+            _buildMetricCard(
+                context,
+                'Food',
+                metrics.avgFood.toStringAsFixed(1),
+                foodHistory,
+                AppColors.chartFood),
           ],
         ),
       ],
     );
   }
 
-  Widget _buildMetricCard(BuildContext context, String label, String value, List<double> history, Color color) {
+  Widget _buildMetricCard(BuildContext context, String label, String value,
+      List<double> history, Color color) {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -572,8 +620,8 @@ class _StatsScreenState extends State<StatsScreen> {
           Text(
             value,
             style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-              fontWeight: FontWeight.bold,
-            ),
+                  fontWeight: FontWeight.bold,
+                ),
           ),
           const SizedBox(height: 12),
           Expanded(
@@ -615,16 +663,19 @@ class _StatsScreenState extends State<StatsScreen> {
         Text(
           'Wins by Method',
           style: Theme.of(context).textTheme.labelMedium?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
+                fontWeight: FontWeight.w600,
+              ),
         ),
         const SizedBox(height: 12),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
-            _buildMethodCard('Submission', winBreakdown.submissions, AppColors.chartWinSubmission),
-            _buildMethodCard('Points', winBreakdown.points, AppColors.chartWinPoints),
-            _buildMethodCard('Ref Decision', winBreakdown.refDecisions, AppColors.chartWinDecision),
+            _buildMethodCard('Submission', winBreakdown.submissions,
+                AppColors.chartWinSubmission),
+            _buildMethodCard(
+                'Points', winBreakdown.points, AppColors.chartWinPoints),
+            _buildMethodCard('Ref Decision', winBreakdown.refDecisions,
+                AppColors.chartWinDecision),
           ],
         ),
       ],
@@ -638,16 +689,19 @@ class _StatsScreenState extends State<StatsScreen> {
         Text(
           'Losses by Method',
           style: Theme.of(context).textTheme.labelMedium?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
+                fontWeight: FontWeight.w600,
+              ),
         ),
         const SizedBox(height: 12),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
-            _buildMethodCard('Submission', lossBreakdown.submissions, AppColors.chartLossSubmission),
-            _buildMethodCard('Points', lossBreakdown.points, AppColors.chartLossPoints),
-            _buildMethodCard('Ref Decision', lossBreakdown.refDecisions, AppColors.chartLossDecision),
+            _buildMethodCard('Submission', lossBreakdown.submissions,
+                AppColors.chartLossSubmission),
+            _buildMethodCard(
+                'Points', lossBreakdown.points, AppColors.chartLossPoints),
+            _buildMethodCard('Ref Decision', lossBreakdown.refDecisions,
+                AppColors.chartLossDecision),
           ],
         ),
       ],
@@ -669,16 +723,16 @@ class _StatsScreenState extends State<StatsScreen> {
               Text(
                 '$count',
                 style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  color: color,
-                  fontWeight: FontWeight.bold,
-                ),
+                      color: color,
+                      fontWeight: FontWeight.bold,
+                    ),
               ),
               const SizedBox(height: 4),
               Text(
                 label,
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  color: color,
-                ),
+                      color: color,
+                    ),
               ),
             ],
           ),
@@ -687,15 +741,16 @@ class _StatsScreenState extends State<StatsScreen> {
     );
   }
 
-  Widget _buildStatsByFormat(Map<String, ({int wins, int losses})> statsByFormat) {
+  Widget _buildStatsByFormat(
+      Map<String, ({int wins, int losses})> statsByFormat) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           'Stats by Format',
           style: Theme.of(context).textTheme.labelMedium?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
+                fontWeight: FontWeight.w600,
+              ),
         ),
         const SizedBox(height: 12),
         ...statsByFormat.entries.map((entry) {
@@ -721,8 +776,8 @@ class _StatsScreenState extends State<StatsScreen> {
                     Text(
                       format,
                       style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
+                            fontWeight: FontWeight.w600,
+                          ),
                     ),
                     const SizedBox(height: 8),
                     Row(
@@ -730,16 +785,18 @@ class _StatsScreenState extends State<StatsScreen> {
                       children: [
                         Text(
                           '$wins-$losses',
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
+                          style:
+                              Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                  ),
                         ),
                         Text(
                           '${(winRate * 100).toStringAsFixed(0)}%',
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: Theme.of(context).primaryColor,
-                            fontWeight: FontWeight.bold,
-                          ),
+                          style:
+                              Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    color: Theme.of(context).primaryColor,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                         ),
                       ],
                     ),
@@ -760,8 +817,8 @@ class _StatsScreenState extends State<StatsScreen> {
         Text(
           'Stats by Rank',
           style: Theme.of(context).textTheme.labelMedium?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
+                fontWeight: FontWeight.w600,
+              ),
         ),
         const SizedBox(height: 12),
         ...statsByRank.entries.map((entry) {
@@ -787,8 +844,8 @@ class _StatsScreenState extends State<StatsScreen> {
                     Text(
                       rank,
                       style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
+                            fontWeight: FontWeight.w600,
+                          ),
                     ),
                     const SizedBox(height: 8),
                     Row(
@@ -796,16 +853,18 @@ class _StatsScreenState extends State<StatsScreen> {
                       children: [
                         Text(
                           '$wins-$losses',
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
+                          style:
+                              Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                  ),
                         ),
                         Text(
                           '${(winRate * 100).toStringAsFixed(0)}%',
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: Theme.of(context).primaryColor,
-                            fontWeight: FontWeight.bold,
-                          ),
+                          style:
+                              Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    color: Theme.of(context).primaryColor,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                         ),
                       ],
                     ),
@@ -819,15 +878,16 @@ class _StatsScreenState extends State<StatsScreen> {
     );
   }
 
-  Widget _buildTopTechniques(List<Map<String, dynamic>> topTechniques, String? mostUsed) {
+  Widget _buildTopTechniques(
+      List<Map<String, dynamic>> topTechniques, String? mostUsed) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           'Top Techniques',
           style: Theme.of(context).textTheme.labelMedium?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
+                fontWeight: FontWeight.w600,
+              ),
         ),
         const SizedBox(height: 12),
         Wrap(
@@ -849,15 +909,16 @@ class _StatsScreenState extends State<StatsScreen> {
     );
   }
 
-  Widget _buildTechniquesByType(Map<String, Map<String, int>> techniquesByType) {
+  Widget _buildTechniquesByType(
+      Map<String, Map<String, int>> techniquesByType) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           'Techniques by Type',
           style: Theme.of(context).textTheme.labelMedium?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
+                fontWeight: FontWeight.w600,
+              ),
         ),
         const SizedBox(height: 12),
         ...techniquesByType.entries.map((entry) {
@@ -869,8 +930,8 @@ class _StatsScreenState extends State<StatsScreen> {
                 Text(
                   entry.key,
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+                        fontWeight: FontWeight.bold,
+                      ),
                 ),
                 const SizedBox(height: 4),
                 SizedBox(
@@ -901,8 +962,8 @@ class _StatsScreenState extends State<StatsScreen> {
         Text(
           title,
           style: Theme.of(context).textTheme.labelMedium?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
+                fontWeight: FontWeight.w600,
+              ),
         ),
         const SizedBox(height: 12),
         Wrap(
@@ -925,8 +986,7 @@ class _StatsScreenState extends State<StatsScreen> {
     return text
         .split(' ')
         .where((word) => word.isNotEmpty)
-        .map((word) => word[0]
-        .toUpperCase() + word.substring(1))
+        .map((word) => word[0].toUpperCase() + word.substring(1))
         .join(' ');
   }
 }

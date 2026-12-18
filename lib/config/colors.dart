@@ -6,12 +6,14 @@ class AppColors {
   AppColors._(); // no instances
 
   // Text and icons on brand colors
-  static const Color onPrimary = Color(0xFFFFFFFF); // text/icons that sit on top of the primary color
+  static const Color onPrimary =
+      Color(0xFFFFFFFF); // text/icons that sit on top of the primary color
 
   // Status colors (same in both modes)
   static const Color success = Color(0xFF66BB6A); // green
   static const Color error = Color(0xFFE53935); // red - delete, logout, errors
-  static const Color warning = Color(0xFFFF9800); // orange - pending, needs review
+  static const Color warning =
+      Color(0xFFFF9800); // orange - pending, needs review
   static const Color info = Color(0xFF2196F3); // blue - links, neutral info
   static const Color neutral = Color(0xFF9E9E9E); // grey - "no data", disabled
   static const Color gold = Color(0xFFFFC107); // yellow - trophies/awards
@@ -47,7 +49,8 @@ class AppColors {
   static const Color mediaScrim = Color(0x42000000); // black 26%
   static const Color cropMask = Color(0x80000000); // black 50%
 
-  static const Color transparent = Color(0x00000000); // use when no color is required
+  static const Color transparent =
+      Color(0x00000000); // use when no color is required
 
   static const Color shadow = Color(0x4D000000); // black 30%
 
@@ -125,10 +128,12 @@ class AppPalette {
   Color get surface => isDark ? AppColors.darkSurface : AppColors.lightSurface;
 
   // Text fields, chips, inner boxes on a card
-  Color get surfaceVariant => isDark ? AppColors.darkSurfaceVariant : AppColors.lightSurfaceVariant;
+  Color get surfaceVariant =>
+      isDark ? AppColors.darkSurfaceVariant : AppColors.lightSurfaceVariant;
 
   // Raised objects (popups, bottom nav bar, secondary buttons)
-  Color get surfaceHigh => isDark ? AppColors.darkSurfaceHigh : AppColors.lightSurfaceHigh;
+  Color get surfaceHigh =>
+      isDark ? AppColors.darkSurfaceHigh : AppColors.lightSurfaceHigh;
 
   // App bar background
   Color get appBar => isDark ? AppColors.darkBg : AppColors.lightSurface;
@@ -159,10 +164,12 @@ class AppPalette {
 
   // Status Banners
   // Background error message box
-  Color get errorContainer => AppColors.error.withValues(alpha: isDark ? 0.25 : 0.12);
+  Color get errorContainer =>
+      AppColors.error.withValues(alpha: isDark ? 0.25 : 0.12);
 
   // Text inside error message box
-  Color get onErrorContainer => isDark ? const Color(0xFFFFB4AB) : const Color(0xFFB71C1C);
+  Color get onErrorContainer =>
+      isDark ? const Color(0xFFFFB4AB) : const Color(0xFFB71C1C);
 
   // background warning box
   Color get warningContainer => AppColors.warning.withValues(alpha: 0.15);

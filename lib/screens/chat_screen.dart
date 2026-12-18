@@ -21,7 +21,10 @@ import 'member_profile_screen.dart';
 class ChatScreen extends StatefulWidget {
   final String? postId;
 
-  const ChatScreen({super.key, this.postId,});
+  const ChatScreen({
+    super.key,
+    this.postId,
+  });
 
   @override
   State<ChatScreen> createState() => _ChatScreenState();
@@ -133,7 +136,7 @@ class _ChatScreenState extends State<ChatScreen> {
       final index = posts.indexWhere((post) => post.postId == postId);
       if (index != -1 && _scrollController.hasClients) {
         _scrollController.animateTo(
-          index * 250.0,  // Approximate height of a post card
+          index * 250.0, // Approximate height of a post card
           duration: const Duration(milliseconds: 500),
           curve: Curves.easeInOut,
         );
@@ -163,7 +166,8 @@ class _ChatScreenState extends State<ChatScreen> {
             FutureBuilder<Map<String, dynamic>>(
               future: _getUserProfile(post.userId),
               builder: (context, snapshot) {
-                final profile = snapshot.data ?? {'name': post.userName, 'photoUrl': null};
+                final profile =
+                    snapshot.data ?? {'name': post.userName, 'photoUrl': null};
 
                 return Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -171,64 +175,65 @@ class _ChatScreenState extends State<ChatScreen> {
                     // Avatar + Name + Timestamp
                     Expanded(
                         child: InkWell(
-                          borderRadius: BorderRadius.circular(8),
-                          onTap: () => MemberProfileScreen.open(context, post.userId),
-                          child: Row(
-                            children: [
-                              // Avatar
-                              CircleAvatar(
-                                radius: 24,
-                                backgroundImage: (profile['photoUrl'] != null &&
+                      borderRadius: BorderRadius.circular(8),
+                      onTap: () =>
+                          MemberProfileScreen.open(context, post.userId),
+                      child: Row(
+                        children: [
+                          // Avatar
+                          CircleAvatar(
+                            radius: 24,
+                            backgroundImage: (profile['photoUrl'] != null &&
                                     profile['photoUrl'].isNotEmpty)
-                                    ? NetworkImage(profile['photoUrl'])
-                                    : null,
-                                backgroundColor: profile['photoUrl'] == null ||
+                                ? NetworkImage(profile['photoUrl'])
+                                : null,
+                            backgroundColor: profile['photoUrl'] == null ||
                                     profile['photoUrl'].isEmpty
-                                    ? AppColors.neutral
-                                    : null,
-                                child: (profile['photoUrl'] == null ||
+                                ? AppColors.neutral
+                                : null,
+                            child: (profile['photoUrl'] == null ||
                                     profile['photoUrl'].isEmpty)
-                                    ? Text(
-                                  post.userName.isNotEmpty
-                                      ? post.userName[0].toUpperCase()
-                                      : '?',
-                                  style: const TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.bold,
-                                    color: AppColors.onPrimary,
-                                  ),
-                                )
-                                    : null,
-                              ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      profile['name'] ?? post.userName,
-                                      style: const TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 16,
-                                      ),
+                                ? Text(
+                                    post.userName.isNotEmpty
+                                        ? post.userName[0].toUpperCase()
+                                        : '?',
+                                    style: const TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.bold,
+                                      color: AppColors.onPrimary,
                                     ),
-                                    Text(
-                                      _formatTime(post.createdAt),
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        color: context.colors.textMuted,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
+                                  )
+                                : null,
                           ),
-                        )
-                    ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  profile['name'] ?? post.userName,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 16,
+                                  ),
+                                ),
+                                Text(
+                                  _formatTime(post.createdAt),
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: context.colors.textMuted,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    )),
                     // Post menu: Delete (your own, or any as owner/manager),
                     // Report and Block (other people's posts).
-                    _buildPostMenu(post, (profile['name'] ?? post.userName).toString()),
+                    _buildPostMenu(
+                        post, (profile['name'] ?? post.userName).toString()),
                   ],
                 );
               },
@@ -258,36 +263,38 @@ class _ChatScreenState extends State<ChatScreen> {
                       margin: const EdgeInsets.only(right: 8),
                       child: type == 'image'
                           ? GestureDetector(
-                        onTap: () {
-                          showDialog(
-                            context: context,
-                            builder: (context) => FullscreenImageViewer(
-                              imageUrls: post.mediaUrls
-                                  .asMap()
-                                  .entries
-                                  .where((e) => post.mediaTypes[e.key] == 'image')
-                                  .map((e) => e.value)
-                                  .toList(),
-                              initialIndex: index,
-                            ),
-                          );
-                        },
-                        child: Image.network(url, fit: BoxFit.cover),
-                      )
+                              onTap: () {
+                                showDialog(
+                                  context: context,
+                                  builder: (context) => FullscreenImageViewer(
+                                    imageUrls: post.mediaUrls
+                                        .asMap()
+                                        .entries
+                                        .where((e) =>
+                                            post.mediaTypes[e.key] == 'image')
+                                        .map((e) => e.value)
+                                        .toList(),
+                                    initialIndex: index,
+                                  ),
+                                );
+                              },
+                              child: Image.network(url, fit: BoxFit.cover),
+                            )
                           : AspectRatio(
-                        aspectRatio: 0.5625,
-                        child: VideoPreview(
-                          videoUrl: url,
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => VideoPlayerModal(videoUrl: url),
+                              aspectRatio: 0.5625,
+                              child: VideoPreview(
+                                videoUrl: url,
+                                onTap: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) =>
+                                          VideoPlayerModal(videoUrl: url),
+                                    ),
+                                  );
+                                },
                               ),
-                            );
-                          },
-                        ),
-                      ),
+                            ),
                     );
                   },
                 ),
@@ -308,10 +315,15 @@ class _ChatScreenState extends State<ChatScreen> {
                     children: [
                       IconButton(
                         icon: Icon(
-                          isLikedByCurrentUser ? Icons.favorite : Icons.favorite_border,
-                          color: isLikedByCurrentUser ? context.colors.primary : context.colors.textMuted,
+                          isLikedByCurrentUser
+                              ? Icons.favorite
+                              : Icons.favorite_border,
+                          color: isLikedByCurrentUser
+                              ? context.colors.primary
+                              : context.colors.textMuted,
                         ),
-                        onPressed: () => _chatService.likePost(post.postId, _currentUser.uid),
+                        onPressed: () => _chatService.likePost(
+                            post.postId, _currentUser.uid),
                       ),
                       GestureDetector(
                         onLongPress: () {
@@ -339,7 +351,6 @@ class _ChatScreenState extends State<ChatScreen> {
     );
   }
 
-
   // REPORT AND BLOCK: the three-dot menu on each post.
   Widget _buildPostMenu(PostModel post, String authorName) {
     final bool isMine = post.userId == _currentUser.uid;
@@ -358,7 +369,8 @@ class _ChatScreenState extends State<ChatScreen> {
             mediaCount: post.mediaUrls.length,
           );
         } else if (value == 'block') {
-          ModerationDialogs.block(context, userId: post.userId, name: authorName);
+          ModerationDialogs.block(context,
+              userId: post.userId, name: authorName);
         }
       },
       itemBuilder: (context) => [

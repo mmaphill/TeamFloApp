@@ -9,9 +9,9 @@ class JournalService {
   // belongs to one gym). Each entry is tagged with its gym so the
   // gym-wide technique list can be limited to this gym.
   Map<String, dynamic> _withGym(JournalEntry entry) => {
-    ...entry.toMap(),
-    'gymId': GymScope.gymId,
-  };
+        ...entry.toMap(),
+        'gymId': GymScope.gymId,
+      };
 
   // Create or update journal entry
   Future<String?> saveJournalEntry(JournalEntry entry) async {
@@ -43,8 +43,7 @@ class JournalService {
   Future<JournalEntry?> getJournalEntry(String userId, DateTime date) async {
     try {
       DateTime startOfDay = DateTime(date.year, date.month, date.day);
-      DateTime endOfDay =
-      DateTime(date.year, date.month, date.day, 23, 59, 59);
+      DateTime endOfDay = DateTime(date.year, date.month, date.day, 23, 59, 59);
 
       QuerySnapshot snapshot = await _firestore
           .collection('users')
@@ -77,8 +76,7 @@ class JournalService {
         .snapshots()
         .map((snapshot) {
       return snapshot.docs
-          .map((doc) =>
-          JournalEntry.fromMap(doc.data(), doc.id))
+          .map((doc) => JournalEntry.fromMap(doc.data(), doc.id))
           .toList();
     });
   }
@@ -100,10 +98,10 @@ class JournalService {
 
   // Get entries for date range (for analytics)
   Future<List<JournalEntry>> getEntriesInRange(
-      String userId,
-      DateTime startDate,
-      DateTime endDate,
-      ) async {
+    String userId,
+    DateTime startDate,
+    DateTime endDate,
+  ) async {
     try {
       QuerySnapshot snapshot = await _firestore
           .collection('users')
@@ -116,7 +114,7 @@ class JournalService {
 
       return snapshot.docs
           .map((doc) =>
-          JournalEntry.fromMap(doc.data() as Map<String, dynamic>, doc.id))
+              JournalEntry.fromMap(doc.data() as Map<String, dynamic>, doc.id))
           .toList();
     } catch (e) {
       return [];

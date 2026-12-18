@@ -44,7 +44,8 @@ class _BlockedMembersScreenState extends State<BlockedMembersScreen> {
         stream: _blocked,
         builder: (context, snapshot) {
           if (snapshot.hasError) {
-            return const Center(child: Text('Could not load your blocked members.'));
+            return const Center(
+                child: Text('Could not load your blocked members.'));
           }
           if (!snapshot.hasData) {
             return const Center(child: CircularProgressIndicator());
@@ -57,7 +58,7 @@ class _BlockedMembersScreenState extends State<BlockedMembersScreen> {
                 padding: const EdgeInsets.all(24),
                 child: Text(
                   'You haven\'t blocked anyone.\n\n'
-                      'To block someone, tap the three dots on one of their posts or comments.',
+                  'To block someone, tap the three dots on one of their posts or comments.',
                   textAlign: TextAlign.center,
                   style: TextStyle(color: context.colors.textMuted),
                 ),
@@ -71,12 +72,12 @@ class _BlockedMembersScreenState extends State<BlockedMembersScreen> {
                 padding: const EdgeInsets.all(16),
                 child: Text(
                   'You don\'t see posts or comments from these members, and you '
-                      'aren\'t notified when they tag you.',
+                  'aren\'t notified when they tag you.',
                   style: TextStyle(color: context.colors.textMuted),
                 ),
               ),
               ...members.map(
-                    (member) => ListTile(
+                (member) => ListTile(
                   leading: const CircleAvatar(child: Icon(Icons.person)),
                   title: Text(member.name),
                   trailing: TextButton(

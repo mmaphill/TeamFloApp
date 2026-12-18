@@ -32,9 +32,11 @@ class ClassSchedule {
     final String currentSession = currentSessionDate(day, endTime);
 
     final String storedSession = map['sessionDate'] ?? '';
-    final List<String> storedAttendees = List<String>.from(map['attendees'] ?? []);
+    final List<String> storedAttendees =
+        List<String>.from(map['attendees'] ?? []);
 
-    final List<String> activeAttendees = storedSession == currentSession ? storedAttendees : <String>[];
+    final List<String> activeAttendees =
+        storedSession == currentSession ? storedAttendees : <String>[];
 
     return ClassSchedule(
       classId: classId,
@@ -67,18 +69,36 @@ class ClassSchedule {
   }
 
   static const List<String> _days = [
-    'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'
+    'Monday',
+    'Tuesday',
+    'Wednesday',
+    'Thursday',
+    'Friday',
+    'Saturday',
+    'Sunday'
   ];
 
   static const List<String> _months = [
-    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec'
   ];
 
   /// Returns the date (yyyy-MM-dd) of the session that sign-ups currently
   /// apply to. A session stays "current" until its end time passes,
   /// then it rolls over to the same day next week
-  
-  static String currentSessionDate(String day, String endTime, {DateTime? now}) {
+
+  static String currentSessionDate(String day, String endTime,
+      {DateTime? now}) {
     final DateTime current = now ?? DateTime.now();
 
     int dayIndex = _days.indexOf(day);
@@ -138,7 +158,7 @@ class ClassSchedule {
     return '${d.year}-$m-$dd';
   }
 
-  String get sessionDateLabel{
+  String get sessionDateLabel {
     final parts = sessionDate.split('-');
     if (parts.length != 3) return '';
     final int? month = int.tryParse(parts[1]);

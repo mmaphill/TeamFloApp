@@ -59,7 +59,8 @@ class _GymUpdateCardState extends State<GymUpdateCard> {
                         padding: const EdgeInsets.only(top: 4, right: 10),
                         child: Text(
                           u.title,
-                          style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                          style: theme.textTheme.titleMedium
+                              ?.copyWith(fontWeight: FontWeight.bold),
                         ),
                       ),
                     ),
@@ -96,7 +97,8 @@ class _GymUpdateCardState extends State<GymUpdateCard> {
           videoUrl: u.mediaUrl!,
           onTap: () => Navigator.push(
             context,
-            MaterialPageRoute(builder: (_) => VideoPlayerModal(videoUrl: u.mediaUrl!)),
+            MaterialPageRoute(
+                builder: (_) => VideoPlayerModal(videoUrl: u.mediaUrl!)),
           ),
         ),
       );
@@ -104,7 +106,8 @@ class _GymUpdateCardState extends State<GymUpdateCard> {
     return GestureDetector(
       onTap: () => showDialog(
         context: context,
-        builder: (_) => FullscreenImageViewer(imageUrls: [u.mediaUrl!], initialIndex: 0),
+        builder: (_) =>
+            FullscreenImageViewer(imageUrls: [u.mediaUrl!], initialIndex: 0),
       ),
       child: AspectRatio(
         aspectRatio: 16 / 9,
@@ -167,7 +170,8 @@ class _GymUpdateCardState extends State<GymUpdateCard> {
               text,
               style: style,
               maxLines: _expanded ? null : _collapsedLines,
-              overflow: _expanded ? TextOverflow.visible : TextOverflow.ellipsis,
+              overflow:
+                  _expanded ? TextOverflow.visible : TextOverflow.ellipsis,
             ),
             if (isLong)
               GestureDetector(
@@ -239,7 +243,8 @@ class _GymUpdateCardState extends State<GymUpdateCard> {
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Delete', style: TextStyle(color: AppColors.error)),
+            child:
+                const Text('Delete', style: TextStyle(color: AppColors.error)),
           ),
         ],
       ),

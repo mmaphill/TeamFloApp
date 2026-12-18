@@ -51,17 +51,20 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
   Widget build(BuildContext context) {
     return PopScope(
       canPop: !widget.isFirstLogin,
-      onPopInvokedWithResult: (didPop,result) {
+      onPopInvokedWithResult: (didPop, result) {
         if (didPop) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Please review and accept the privacy policy and community rules to continue')),
+          const SnackBar(
+              content: Text(
+                  'Please review and accept the privacy policy and community rules to continue')),
         );
       },
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Privacy & Community Rules'),
           backgroundColor: context.colors.appBar,
-          automaticallyImplyLeading: !widget.isFirstLogin, // Hide back on first login
+          automaticallyImplyLeading:
+              !widget.isFirstLogin, // Hide back on first login
         ),
         body: Column(
           children: [
@@ -284,19 +287,20 @@ By using TeamFloApp, you acknowledge that you have read, understood, and agree t
                       ),
                       child: _isLoading
                           ? SizedBox(
-                        height: 20,
-                        width: 20,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          valueColor: AlwaysStoppedAnimation<Color>(
-                            context.colors.text,
-                          ),
-                        ),
-                      )
+                              height: 20,
+                              width: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                  context.colors.text,
+                                ),
+                              ),
+                            )
                           : const Text(
-                        'I Agree',
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                      ),
+                              'I Agree',
+                              style: TextStyle(
+                                  fontSize: 16, fontWeight: FontWeight.bold),
+                            ),
                     ),
                   ),
                 ),

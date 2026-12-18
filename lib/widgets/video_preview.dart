@@ -7,7 +7,8 @@ class VideoPreview extends StatefulWidget {
   final String videoUrl;
   final VoidCallback onTap;
 
-  const VideoPreview({super.key,
+  const VideoPreview({
+    super.key,
     required this.videoUrl,
     required this.onTap,
   });
@@ -16,7 +17,8 @@ class VideoPreview extends StatefulWidget {
   State<VideoPreview> createState() => _VideoPreviewState();
 }
 
-class _VideoPreviewState extends State<VideoPreview> with SingleTickerProviderStateMixin {
+class _VideoPreviewState extends State<VideoPreview>
+    with SingleTickerProviderStateMixin {
   late VideoPlayerController _controller;
 
   @override

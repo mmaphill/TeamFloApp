@@ -40,8 +40,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
                   icon: const Icon(Icons.chevron_left),
                   onPressed: () {
                     setState(() {
-                      _selectedMonth =
-                          DateTime(_selectedMonth.year, _selectedMonth.month - 1);
+                      _selectedMonth = DateTime(
+                          _selectedMonth.year, _selectedMonth.month - 1);
                     });
                   },
                 ),
@@ -56,8 +56,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
                   icon: const Icon(Icons.chevron_right),
                   onPressed: () {
                     setState(() {
-                      _selectedMonth =
-                          DateTime(_selectedMonth.year, _selectedMonth.month + 1);
+                      _selectedMonth = DateTime(
+                          _selectedMonth.year, _selectedMonth.month + 1);
                     });
                   },
                 ),
@@ -78,8 +78,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
                 Map<DateTime, JournalEntry> entriesMap = {};
                 if (snapshot.hasData) {
                   for (var entry in snapshot.data!) {
-                    DateTime dateKey =
-                    DateTime(entry.date.year, entry.date.month, entry.date.day);
+                    DateTime dateKey = DateTime(
+                        entry.date.year, entry.date.month, entry.date.day);
                     entriesMap[dateKey] = entry;
                   }
                 }
@@ -94,7 +94,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
   }
 
   Widget _buildCalendar(Map<DateTime, JournalEntry> entries) {
-    int firstDay = DateTime(_selectedMonth.year, _selectedMonth.month, 1).weekday;
+    int firstDay =
+        DateTime(_selectedMonth.year, _selectedMonth.month, 1).weekday;
     int daysInMonth =
         DateTime(_selectedMonth.year, _selectedMonth.month + 1, 0).day;
 
@@ -106,12 +107,12 @@ class _CalendarScreenState extends State<CalendarScreen> {
           Row(
             children: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
                 .map((day) => Expanded(
-              child: Text(
-                day,
-                textAlign: TextAlign.center,
-                style: const TextStyle(fontWeight: FontWeight.bold),
-              ),
-            ))
+                      child: Text(
+                        day,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ))
                 .toList(),
           ),
           const SizedBox(height: 8),
@@ -131,15 +132,15 @@ class _CalendarScreenState extends State<CalendarScreen> {
 
                 int day = index - firstDay + 1;
                 DateTime cellDate =
-                DateTime(_selectedMonth.year, _selectedMonth.month, day);
+                    DateTime(_selectedMonth.year, _selectedMonth.month, day);
                 DateTime dateKey =
-                DateTime(cellDate.year, cellDate.month, cellDate.day);
+                    DateTime(cellDate.year, cellDate.month, cellDate.day);
 
                 bool hasEntry = entries.containsKey(dateKey);
                 DateTime today = DateTime.now();
                 bool isToday = dateKey.year == today.year &&
-                               dateKey.month == today.month &&
-                               dateKey.day == today.day;
+                    dateKey.month == today.month &&
+                    dateKey.day == today.day;
 
                 return GestureDetector(
                   onTap: () => _openJournalEntry(cellDate),
@@ -148,8 +149,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
                       color: isToday
                           ? context.colors.primaryTint
                           : hasEntry
-                          ? context.colors.surfaceHigh
-                          : Colors.transparent,
+                              ? context.colors.surfaceHigh
+                              : Colors.transparent,
                       border: isToday
                           ? Border.all(color: context.colors.primary, width: 2)
                           : null,
@@ -162,7 +163,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
                         Text(
                           day.toString(),
                           style: TextStyle(
-                            fontWeight: isToday ? FontWeight.bold : FontWeight.normal,
+                            fontWeight:
+                                isToday ? FontWeight.bold : FontWeight.normal,
                             fontSize: 16,
                           ),
                         ),

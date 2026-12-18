@@ -78,9 +78,17 @@ class _JournalEntryScreenState extends State<JournalEntryScreen> {
     'North-South',
   ];
 
-  final List<String> types = ['Take down', 'Pass', 'Escape', 'Retention', 'Sweep', 'Submission',];
+  final List<String> types = [
+    'Take down',
+    'Pass',
+    'Escape',
+    'Retention',
+    'Sweep',
+    'Submission',
+  ];
 
-  final Map<String, List<String>> _techniques = {}; // {'Pass': ['Knee Slice'], etc}
+  final Map<String, List<String>> _techniques =
+      {}; // {'Pass': ['Knee Slice'], etc}
 
   @override
   void initState() {
@@ -140,7 +148,8 @@ class _JournalEntryScreenState extends State<JournalEntryScreen> {
   }
 
   Future<void> _loadEntry() async {
-    final existing = await _journalService.getJournalEntry(widget.userId, widget.date);
+    final existing =
+        await _journalService.getJournalEntry(widget.userId, widget.date);
 
     if (!mounted) return;
     setState(() {
@@ -155,7 +164,8 @@ class _JournalEntryScreenState extends State<JournalEntryScreen> {
 
         _roundController.text = existing.rounds.toString();
         _submissionsController.text = existing.submissions.toString();
-        _submissionAttemptsController.text = existing.submissionAttempts.toString();
+        _submissionAttemptsController.text =
+            existing.submissionAttempts.toString();
         _timesSubmittedController.text = existing.timesSubmitted.toString();
         _notesController.text = existing.generalNotes;
       } else {
@@ -196,7 +206,8 @@ class _JournalEntryScreenState extends State<JournalEntryScreen> {
 
     // Upload photo if selected
     if (_selectedPhoto != null) {
-      photoUrl = await _storageService.uploadJournalImage(_selectedPhoto!, widget.userId);
+      photoUrl = await _storageService.uploadJournalImage(
+          _selectedPhoto!, widget.userId);
     }
 
     _entry = _entry.copyWith(
@@ -206,8 +217,10 @@ class _JournalEntryScreenState extends State<JournalEntryScreen> {
       techniques: _techniques,
       rounds: ValidationService.validatePositiveNumber(_entry.rounds),
       submissions: ValidationService.validatePositiveNumber(_entry.submissions),
-      submissionAttempts: ValidationService.validatePositiveNumber(_entry.submissionAttempts),
-      timesSubmitted: ValidationService.validatePositiveNumber(_entry.timesSubmitted),
+      submissionAttempts:
+          ValidationService.validatePositiveNumber(_entry.submissionAttempts),
+      timesSubmitted:
+          ValidationService.validatePositiveNumber(_entry.timesSubmitted),
       madeSubmissions: _entry.madeSubmissions
           .map((s) => ValidationService.sanitizeContent(s))
           .toList(),
@@ -296,16 +309,22 @@ class _JournalEntryScreenState extends State<JournalEntryScreen> {
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 12),
-            child: BeltRankBadge(beltRank: _userData.currentBelt, width: 180, height: 180,),
+            child: BeltRankBadge(
+              beltRank: _userData.currentBelt,
+              width: 180,
+              height: 180,
+            ),
           ),
-          if (_entry.entryId.isNotEmpty)  // Only show if entry is saved
+          if (_entry.entryId.isNotEmpty) // Only show if entry is saved
             IconButton(
               icon: const Icon(Icons.delete),
               onPressed: () => _showDeleteDialog(),
             ),
           IconButton(
             icon: const Icon(Icons.check),
-            onPressed: (_notesError != null || _contentError != null) ? null : _saveEntry,
+            onPressed: (_notesError != null || _contentError != null)
+                ? null
+                : _saveEntry,
           ),
         ],
       ),
@@ -330,7 +349,8 @@ class _JournalEntryScreenState extends State<JournalEntryScreen> {
                         backgroundColor: AppColors.mediaButtonBg,
                         foregroundColor: AppColors.mediaForeground,
                       ),
-                      icon: const Icon(Icons.close, color: AppColors.mediaForeground),
+                      icon: const Icon(Icons.close,
+                          color: AppColors.mediaForeground),
                       onPressed: () => setState(() => _selectedPhoto = null),
                     ),
                   ),
@@ -393,7 +413,8 @@ class _JournalEntryScreenState extends State<JournalEntryScreen> {
             const SizedBox(height: 12),
 
             // Position dropdown
-            const Text('Position', style: TextStyle(fontWeight: FontWeight.bold)),
+            const Text('Position',
+                style: TextStyle(fontWeight: FontWeight.bold)),
             DropdownButtonFormField<String>(
               initialValue: _entry.position,
               decoration: InputDecoration(
@@ -429,7 +450,8 @@ class _JournalEntryScreenState extends State<JournalEntryScreen> {
             const SizedBox(height: 12),
 
             // Technique input with autocomplete
-            const Text('Add Techniques', style: TextStyle(fontWeight: FontWeight.bold)),
+            const Text('Add Techniques',
+                style: TextStyle(fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
             Row(
               children: [
@@ -450,14 +472,16 @@ class _JournalEntryScreenState extends State<JournalEntryScreen> {
                       }
                       _addTechnique(_entry.types!, selection);
                     },
-                    fieldViewBuilder: (context, textEditingController, focusNode, onFieldSubmitted) {
+                    fieldViewBuilder: (context, textEditingController,
+                        focusNode, onFieldSubmitted) {
                       _techniqueController = textEditingController;
                       return TextField(
                         controller: textEditingController,
                         focusNode: focusNode,
                         decoration: InputDecoration(
                           hintText: 'e.g., Armbar, Knee Slice',
-                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+                          border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(8)),
                         ),
                       );
                     },
@@ -466,7 +490,8 @@ class _JournalEntryScreenState extends State<JournalEntryScreen> {
                 const SizedBox(width: 8),
                 ElevatedButton(
                   onPressed: _entry.types != null
-                      ? () => _addTechnique(_entry.types!, _techniqueController?.text ?? '')
+                      ? () => _addTechnique(
+                          _entry.types!, _techniqueController?.text ?? '')
                       : null,
                   child: const Text('Add'),
                 ),
@@ -482,14 +507,16 @@ class _JournalEntryScreenState extends State<JournalEntryScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(entry.key, style: Theme.of(context).textTheme.labelSmall),
+                      Text(entry.key,
+                          style: Theme.of(context).textTheme.labelSmall),
                       const SizedBox(height: 4),
                       Wrap(
                         spacing: 8,
                         children: entry.value.map((technique) {
                           return Chip(
                             label: Text(technique),
-                            onDeleted: () => _removeTechnique(entry.key, technique),
+                            onDeleted: () =>
+                                _removeTechnique(entry.key, technique),
                           );
                         }).toList(),
                       ),
@@ -506,7 +533,8 @@ class _JournalEntryScreenState extends State<JournalEntryScreen> {
                 count: _entry.submissions,
                 initialValues: _entry.madeSubmissions,
                 onChanged: (values) {
-                  setState(() => _entry = _entry.copyWith(madeSubmissions: values));
+                  setState(
+                      () => _entry = _entry.copyWith(madeSubmissions: values));
                 },
               ),
               initialAttempted: _entry.submissionAttempts,
@@ -515,33 +543,38 @@ class _JournalEntryScreenState extends State<JournalEntryScreen> {
                 count: _entry.timesSubmitted,
                 initialValues: _entry.caughtSubmitted,
                 onChanged: (values) {
-                  setState(() => _entry = _entry.copyWith(caughtSubmitted: values));
+                  setState(
+                      () => _entry = _entry.copyWith(caughtSubmitted: values));
                 },
               ),
-              onChanged: (round, successful, submissionAttempts, timesSubmitted) {
+              onChanged:
+                  (round, successful, submissionAttempts, timesSubmitted) {
                 setState(() => _entry = _entry.copyWith(
-                  rounds: round,
-                  submissions: successful,
-                  submissionAttempts: submissionAttempts,
-                  timesSubmitted: timesSubmitted,
-                ));
+                      rounds: round,
+                      submissions: successful,
+                      submissionAttempts: submissionAttempts,
+                      timesSubmitted: timesSubmitted,
+                    ));
               },
             ),
             const SizedBox(height: 12),
 
             // General notes
-            const Text('General Notes', style: TextStyle(fontWeight: FontWeight.bold)),
+            const Text('General Notes',
+                style: TextStyle(fontWeight: FontWeight.bold)),
             TextField(
               controller: _notesController,
               textCapitalization: TextCapitalization.sentences,
               maxLines: 4,
               decoration: InputDecoration(
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+                border:
+                    OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
                 hintText: 'Notes about your training...',
               ),
               onChanged: (val) {
                 setState(() {
-                  _notesError = ValidationService.validateLength(val, 0, 1000, 'Notes');
+                  _notesError =
+                      ValidationService.validateLength(val, 0, 1000, 'Notes');
                   _contentError = ValidationService.validateContent(val);
                   _entry = _entry.copyWith(generalNotes: val);
                 });
@@ -554,8 +587,7 @@ class _JournalEntryScreenState extends State<JournalEntryScreen> {
     );
   }
 
-  Widget _buildMetricSlider(
-      String label, int value, Function(int) onChanged) {
+  Widget _buildMetricSlider(String label, int value, Function(int) onChanged) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -610,7 +642,7 @@ class _JournalEntryScreenState extends State<JournalEntryScreen> {
           spacing: 8,
           children: classes.map((classSchedule) {
             bool isSelected =
-            _entry.classesAttended.contains(classSchedule.classId);
+                _entry.classesAttended.contains(classSchedule.classId);
 
             return FilterChip(
               label: Text(classSchedule.className),
@@ -649,7 +681,8 @@ class _JournalEntryScreenState extends State<JournalEntryScreen> {
               Navigator.pop(context);
               await _deleteEntry();
             },
-            child: const Text('Delete', style: TextStyle(color: AppColors.error)),
+            child:
+                const Text('Delete', style: TextStyle(color: AppColors.error)),
           ),
         ],
       ),

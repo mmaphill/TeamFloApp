@@ -142,7 +142,8 @@ class _MentionAutocompleteState extends State<MentionAutocomplete> {
               return GestureDetector(
                 onTap: () => _insertMention(user['uid'], user['name']),
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.only(
                       topLeft: Radius.circular(isFirst ? 8 : 0),

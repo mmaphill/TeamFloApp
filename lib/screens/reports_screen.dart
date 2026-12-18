@@ -31,11 +31,14 @@ class _ReportsScreenState extends State<ReportsScreen> {
   void _showMessage(String text, {bool isError = false}) {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(text), backgroundColor: isError ? AppColors.error : null),
+      SnackBar(
+          content: Text(text),
+          backgroundColor: isError ? AppColors.error : null),
     );
   }
 
-  Future<void> _run(ContentReport report, Future<String?> Function() action, String done) async {
+  Future<void> _run(ContentReport report, Future<String?> Function() action,
+      String done) async {
     setState(() => _busy.add(report.id));
     final error = await action();
     if (!mounted) return;
@@ -44,7 +47,8 @@ class _ReportsScreenState extends State<ReportsScreen> {
   }
 
   Future<void> _dismiss(ContentReport report) {
-    return _run(report, () => _moderationService.dismiss(report), 'Report dismissed');
+    return _run(
+        report, () => _moderationService.dismiss(report), 'Report dismissed');
   }
 
   Future<void> _remove(ContentReport report) async {
@@ -55,7 +59,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
         title: Text('Remove this $what?'),
         content: Text(
           'The $what by ${report.contentAuthorName} will be deleted for everyone. '
-              'This cannot be undone.',
+          'This cannot be undone.',
         ),
         actions: [
           TextButton(
@@ -64,14 +68,16 @@ class _ReportsScreenState extends State<ReportsScreen> {
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Remove', style: TextStyle(color: AppColors.error)),
+            child:
+                const Text('Remove', style: TextStyle(color: AppColors.error)),
           ),
         ],
       ),
     );
     if (confirm != true) return;
 
-    await _run(report, () => _moderationService.removeContent(report), 'The $what was removed');
+    await _run(report, () => _moderationService.removeContent(report),
+        'The $what was removed');
   }
 
   @override
@@ -105,7 +111,8 @@ class _ReportsScreenState extends State<ReportsScreen> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.check_circle_outline, size: 48, color: AppColors.success),
+                  const Icon(Icons.check_circle_outline,
+                      size: 48, color: AppColors.success),
                   const SizedBox(height: 12),
                   Text('No reports to review',
                       style: TextStyle(color: context.colors.textMuted)),
@@ -147,7 +154,8 @@ class _ReportsScreenState extends State<ReportsScreen> {
                 Expanded(
                   child: Text(
                     report.reason,
-                    style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                    style: textTheme.titleMedium
+                        ?.copyWith(fontWeight: FontWeight.bold),
                   ),
                 ),
               ],
@@ -165,10 +173,12 @@ class _ReportsScreenState extends State<ReportsScreen> {
 
             // The reported content, as it was when reported
             InkWell(
-              onTap: () => MemberProfileScreen.open(context, report.contentAuthorId),
+              onTap: () =>
+                  MemberProfileScreen.open(context, report.contentAuthorId),
               child: Text(
                 '$what by ${report.contentAuthorName}',
-                style: textTheme.labelLarge?.copyWith(fontWeight: FontWeight.bold),
+                style:
+                    textTheme.labelLarge?.copyWith(fontWeight: FontWeight.bold),
               ),
             ),
             const SizedBox(height: 6),
@@ -187,8 +197,8 @@ class _ReportsScreenState extends State<ReportsScreen> {
               const SizedBox(height: 6),
               Text(
                 'Includes ${report.mediaCount} photo or video '
-                    '${report.mediaCount == 1 ? 'file' : 'files'}. '
-                    'Look at the post in the feed before deciding.',
+                '${report.mediaCount == 1 ? 'file' : 'files'}. '
+                'Look at the post in the feed before deciding.',
                 style: textTheme.bodySmall,
               ),
             ],

@@ -377,7 +377,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
         await _loadUserData();
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Email updated! Check for verification link.')),
+            const SnackBar(
+                content: Text('Email updated! Check for verification link.')),
           );
         }
       } catch (e) {
@@ -485,12 +486,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
               children: [
                 // Belt Level Dropdown
                 DropdownButtonFormField<String>(
-                  initialValue: rankController.text.isEmpty ? 'White' : rankController.text,
+                  initialValue: rankController.text.isEmpty
+                      ? 'White'
+                      : rankController.text,
                   items: ['White', 'Blue', 'Purple', 'Brown', 'Black']
                       .map((belt) => DropdownMenuItem(
-                    value: belt,
-                    child: Text(belt),
-                  ))
+                            value: belt,
+                            child: Text(belt),
+                          ))
                       .toList(),
                   onChanged: (value) {
                     if (value != null) {
@@ -561,10 +564,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Future<void> _addBeltRank(
-      String newRank,
-      DateTime promotionDate,
-      String notes,
-      ) async {
+    String newRank,
+    DateTime promotionDate,
+    String notes,
+  ) async {
     setState(() => _isLoading = true);
 
     // Create new belt entry
@@ -636,9 +639,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   initialValue: rankController.text,
                   items: ['White', 'Blue', 'Purple', 'Brown', 'Black']
                       .map((belt) => DropdownMenuItem(
-                    value: belt,
-                    child: Text(belt),
-                  ))
+                            value: belt,
+                            child: Text(belt),
+                          ))
                       .toList(),
                   onChanged: (value) {
                     if (value != null) {
@@ -710,11 +713,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Future<void> _saveBeltRank(
-      int beltIndex,
-      String newRank,
-      DateTime newPromotionDate,
-      String notes,
-      ) async {
+    int beltIndex,
+    String newRank,
+    DateTime newPromotionDate,
+    String notes,
+  ) async {
     setState(() => _isLoading = true);
 
     String? error = await _authService.updateBeltRank(
@@ -812,8 +815,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     border: OutlineInputBorder(),
                   ),
                   items: (format == 'Gi'
-                      ? ['White', 'Blue', 'Purple', 'Brown', 'Black']
-                      : ['Beginner', 'Intermediate', 'Advanced'])
+                          ? ['White', 'Blue', 'Purple', 'Brown', 'Black']
+                          : ['Beginner', 'Intermediate', 'Advanced'])
                       .map((r) => DropdownMenuItem(value: r, child: Text(r)))
                       .toList(),
                   onChanged: (value) {
@@ -872,7 +875,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 _buildNumberField('Ref Decision Wins', refDecisionWins, (val) {
                   setDialogState(() => refDecisionWins = val);
                 }),
-                _buildNumberField('Ref Decision Losses', refDecisionLosses, (val) {
+                _buildNumberField('Ref Decision Losses', refDecisionLosses,
+                    (val) {
                   setDialogState(() => refDecisionLosses = val);
                 }),
                 _buildNumberField('Draws', draws, (val) {
@@ -920,20 +924,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Future<void> _updateCompStats(
-      int statsIndex,
-      String compName,
-      String format,
-      String rank,
-      String place,
-      DateTime compDate,
-      int submissionWins,
-      int submissionLosses,
-      int pointWins,
-      int pointLosses,
-      int refDecisionWins,
-      int refDecisionLosses,
-      int draws,
-      ) async {
+    int statsIndex,
+    String compName,
+    String format,
+    String rank,
+    String place,
+    DateTime compDate,
+    int submissionWins,
+    int submissionLosses,
+    int pointWins,
+    int pointLosses,
+    int refDecisionWins,
+    int refDecisionLosses,
+    int draws,
+  ) async {
     setState(() => _isLoading = true);
 
     List<CompetitionStats> updatedStats = List.from(_userData.competitionStats);
@@ -1003,423 +1007,451 @@ class _ProfileScreenState extends State<ProfileScreen> {
           title: const Text('Profile'),
           bottom: _isLoading
               ? const PreferredSize(
-            preferredSize: Size.fromHeight(2),
-            child: LinearProgressIndicator(minHeight: 2),
-          )
+                  preferredSize: Size.fromHeight(2),
+                  child: LinearProgressIndicator(minHeight: 2),
+                )
               : null,
         ),
         body: _userData.uid.isEmpty
-        // Still loading, or loading failed. FIX: a failed load used to
-        // show the spinner forever; now it shows the reason, and the
-        // account can still be deleted from here.
+            // Still loading, or loading failed. FIX: a failed load used to
+            // show the spinner forever; now it shows the reason, and the
+            // account can still be deleted from here.
             ? (_errorMessage == null
-            ? const Center(child: CircularProgressIndicator())
-            : Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(_errorMessage!, textAlign: TextAlign.center),
-                const SizedBox(height: 16),
-                TextButton(
-                  onPressed: _showDeleteAccountDialog,
-                  child: const Text(
-                    'Delete Account',
-                    style: TextStyle(color: AppColors.error),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ))
-            : SingleChildScrollView(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Error Message
-              if (_errorMessage != null)
-                Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: context.colors.errorContainer,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text(
-                    _errorMessage!,
-                    style: TextStyle(color: context.colors.onErrorContainer),
-                  ),
-                ),
-              const SizedBox(height: 20),
-
-              // Profile Photo Section
-              Center(
-                child: GestureDetector(
-                  onTap: _pickAvatarPhoto,
-                  child: CircleAvatar(
-                    radius: 60,
-                    backgroundColor: Color(int.parse(
-                      _userData.avatarColor.replaceFirst('#', '0xff'),
-                    )),
-                    backgroundImage: _userData.photoUrl != null
-                        ? NetworkImage(_userData.photoUrl!)
-                        : null,
-                    child: _userData.photoUrl == null
-                        ? const Icon(Icons.camera_alt,
-                        size: 40, color: AppColors.onPrimary)
-                        : null,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 8),
-              Center(
-                child: GestureDetector(
-                  onTap: _showAvatarColorPicker,
-                  child: Text(
-                    'Tap avatar to change photo, tap text to change avatar color',
-                    textAlign: TextAlign.center,
-                    style:
-                    TextStyle(fontSize: 12, color: context.colors.textMuted),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 20),
-
-              // Name Section
-              _buildEditableField(
-                label: 'Name',
-                value: _userData.name,
-                onTap: _showEditNameDialog,
-              ),
-              const SizedBox(height: 16),
-
-              // Email Section (editable)
-              _buildEditableField(
-                label: 'Email',
-                value: _userData.email,
-                onTap: _showEditEmailDialog,
-              ),
-              const SizedBox(height: 16),
-
-              // Date of Birth Section (editable)
-              _buildEditableField(
-                label: 'Date of Birth',
-                value: _userData.dob != null
-                    ? DateFormat('MMM d, yyyy').format(_userData.dob!)
-                    : '(No date of birth set)',
-                onTap: _showEditDobDialog,
-              ),
-              const SizedBox(height: 16),
-
-              // Show Age Toggle
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                decoration: BoxDecoration(
-                  color: Theme.of(context).cardColor,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Row(
-                  children: [
-                    Icon(
-                      Icons.cake_outlined,
-                      color: Theme.of(context).colorScheme.primary,
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
+                ? const Center(child: CircularProgressIndicator())
+                : Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(24),
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
                         children: [
-                          Text(
-                            'Show my age',
-                            style: TextStyle(
-                              fontWeight: FontWeight.w500,
-                              fontSize: 14,
-                              color: Theme.of(context).textTheme.bodyMedium?.color,
+                          Text(_errorMessage!, textAlign: TextAlign.center),
+                          const SizedBox(height: 16),
+                          TextButton(
+                            onPressed: _showDeleteAccountDialog,
+                            child: const Text(
+                              'Delete Account',
+                              style: TextStyle(color: AppColors.error),
                             ),
-                          ),
-                          Text(
-                            'Other members see your age on your profile',
-                            style: TextStyle(fontSize: 12, color: context.colors.textMuted),
                           ),
                         ],
                       ),
                     ),
-                    Switch(
-                      value: _userData.showAge,
-                      onChanged: _isLoading ? null : _setShowAge,
-                      activeThumbColor: Theme.of(context).colorScheme.primary,
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 16),
-
-              // Goals Section
-              _buildEditableField(
-                label: 'Goals',
-                value: _userData.goals.isEmpty ? '(No goals set)' : _userData.goals,
-                onTap: _showEditGoalsDialog,
-                isMultiline: true,
-              ),
-              const SizedBox(height: 24),
-
-              // Belt Rank History Section
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  const Text(
-                    'Belt Rank History',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.add),
-                    onPressed: _showAddBeltDialog,
-                  ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              if (_userData.beltRankHistory.isEmpty)
-                const Text('No belt ranks recorded')
-              else
-                ListView.builder(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemCount: _userData.beltRankHistory.length,
-                  itemBuilder: (context, index) {
-                    final belt = _userData.beltRankHistory[index];
-                    return GestureDetector(
-                      onTap: () => _showEditBeltDialog(index),
-                      child: Card(
-                        margin: const EdgeInsets.symmetric(vertical: 8),
-                        child: ListTile(
-                          title: Text(
-                            belt.rank,
-                            style: const TextStyle(
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          subtitle: Text(
-                            'Promoted: ${DateFormat('MMM d, yyyy').format(belt.promotionDate)}',
-                          ),
-                          trailing: IconButton(
-                            icon: const Icon(Icons.delete, color: AppColors.error),
-                            onPressed: () => _deleteBeltRank(index),
-                          ),
+                  ))
+            : SingleChildScrollView(
+                padding: const EdgeInsets.all(16.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Error Message
+                    if (_errorMessage != null)
+                      Container(
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: context.colors.errorContainer,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text(
+                          _errorMessage!,
+                          style:
+                              TextStyle(color: context.colors.onErrorContainer),
                         ),
                       ),
-                    );
-                  },
-                ),
-              const SizedBox(height: 24),
+                    const SizedBox(height: 20),
 
-              // Competition Stats Section
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  const Text(
-                    'Competition Stats',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.add),
-                    onPressed: _showAddCompStatsDialog,
-                  ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              if (_userData.competitionStats.isEmpty)
-                const Text('No competition stats recorded')
-              else
-                ListView.builder(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemCount: _userData.competitionStats.length,
-                  itemBuilder: (context, index) {
-                    final stat = _userData.competitionStats[index];
-                    return GestureDetector(
-                      onTap: () => _showEditCompStatsDialog(index),
-                      child: Card(
-                        margin: const EdgeInsets.symmetric(vertical: 8),
-                        child: ListTile(
-                          title: Text(
-                            stat.compName,
-                            style: const TextStyle(
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          subtitle: Column(
-                            crossAxisAlignment:
-                            CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                '${stat.format} • ${stat.rank}',
-                              ),
-                              Text(
-                                'W: ${stat.submissionWins + stat.pointWins + stat.refDecisionWins} | L: ${stat.submissionLosses + stat.pointLosses + stat.refDecisionLosses} | D: ${stat.draws}',
-                                style: const TextStyle(fontSize: 12),
-                              ),
-                            ],
-                          ),
-                          trailing: PopupMenuButton(
-                            itemBuilder: (context) => [
-                              PopupMenuItem(
-                                child: const Text('Edit'),
-                                onTap: () => _showEditCompStatsDialog(index),
-                              ),
-                              PopupMenuItem(
-                                child: const Text('Delete', style: TextStyle(color: AppColors.error)),
-                                onTap: () => _deleteCompStats(index),
-                              ),
-                            ],
-                          ),
+                    // Profile Photo Section
+                    Center(
+                      child: GestureDetector(
+                        onTap: _pickAvatarPhoto,
+                        child: CircleAvatar(
+                          radius: 60,
+                          backgroundColor: Color(int.parse(
+                            _userData.avatarColor.replaceFirst('#', '0xff'),
+                          )),
+                          backgroundImage: _userData.photoUrl != null
+                              ? NetworkImage(_userData.photoUrl!)
+                              : null,
+                          child: _userData.photoUrl == null
+                              ? const Icon(Icons.camera_alt,
+                                  size: 40, color: AppColors.onPrimary)
+                              : null,
                         ),
                       ),
-                    );
-                  },
-                ),
-              const SizedBox(height: 24),
-
-              // Theme Toggle
-              const SizedBox(height: 12),
-              Consumer<ThemeProvider>(
-                builder: (context, themeProvider, child) {
-                  return Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).cardColor,
-                      borderRadius: BorderRadius.circular(8),
                     ),
-                    child: Row(
+                    const SizedBox(height: 8),
+                    Center(
+                      child: GestureDetector(
+                        onTap: _showAvatarColorPicker,
+                        child: Text(
+                          'Tap avatar to change photo, tap text to change avatar color',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                              fontSize: 12, color: context.colors.textMuted),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+
+                    // Name Section
+                    _buildEditableField(
+                      label: 'Name',
+                      value: _userData.name,
+                      onTap: _showEditNameDialog,
+                    ),
+                    const SizedBox(height: 16),
+
+                    // Email Section (editable)
+                    _buildEditableField(
+                      label: 'Email',
+                      value: _userData.email,
+                      onTap: _showEditEmailDialog,
+                    ),
+                    const SizedBox(height: 16),
+
+                    // Date of Birth Section (editable)
+                    _buildEditableField(
+                      label: 'Date of Birth',
+                      value: _userData.dob != null
+                          ? DateFormat('MMM d, yyyy').format(_userData.dob!)
+                          : '(No date of birth set)',
+                      onTap: _showEditDobDialog,
+                    ),
+                    const SizedBox(height: 16),
+
+                    // Show Age Toggle
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).cardColor,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.cake_outlined,
+                            color: Theme.of(context).colorScheme.primary,
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Show my age',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w500,
+                                    fontSize: 14,
+                                    color: Theme.of(context)
+                                        .textTheme
+                                        .bodyMedium
+                                        ?.color,
+                                  ),
+                                ),
+                                Text(
+                                  'Other members see your age on your profile',
+                                  style: TextStyle(
+                                      fontSize: 12,
+                                      color: context.colors.textMuted),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Switch(
+                            value: _userData.showAge,
+                            onChanged: _isLoading ? null : _setShowAge,
+                            activeThumbColor:
+                                Theme.of(context).colorScheme.primary,
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+
+                    // Goals Section
+                    _buildEditableField(
+                      label: 'Goals',
+                      value: _userData.goals.isEmpty
+                          ? '(No goals set)'
+                          : _userData.goals,
+                      onTap: _showEditGoalsDialog,
+                      isMultiline: true,
+                    ),
+                    const SizedBox(height: 24),
+
+                    // Belt Rank History Section
+                    Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Row(
-                          children: [
-                            Icon(
-                              themeProvider.isDarkMode ? Icons.dark_mode : Icons.light_mode,
-                              color: Theme.of(context).colorScheme.primary,
-                            ),
-                            const SizedBox(width: 12),
-                            Text(
-                              themeProvider.isDarkMode ? 'Dark Mode' : 'Light Mode',
-                              style: TextStyle(
-                                fontWeight: FontWeight.w500,
-                                fontSize: 14,
-                                color: Theme.of(context).textTheme.bodyMedium?.color,
-                              ),
-                            ),
-                          ],
-                        ),
-                        Switch(
-                          value: themeProvider.isDarkMode,
-                          onChanged: (value) {
-                            themeProvider.setThemeMode(value ? ThemeMode.dark : ThemeMode.light);
-                          },
-                          activeThumbColor: Theme.of(context).colorScheme.primary,
-                        ),
-                      ],
-                    ),
-                  );
-                },
-              ),
-              const SizedBox(height: 12),
-
-              // Notifications Toggle
-              const SizedBox(height: 12),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                decoration: BoxDecoration(
-                  color: Theme.of(context).cardColor,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Row(
-                      children: [
-                        Icon(
-                          Icons.notifications_active,
-                          color: Theme.of(context).colorScheme.primary,
-                        ),
-                        const SizedBox(width: 12),
-                        Text(
-                          'Notifications',
+                        const Text(
+                          'Belt Rank History',
                           style: TextStyle(
-                            fontWeight: FontWeight.w500,
-                            fontSize: 14,
-                            color: Theme.of(context).textTheme.bodyMedium?.color,
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
                           ),
                         ),
+                        IconButton(
+                          icon: const Icon(Icons.add),
+                          onPressed: _showAddBeltDialog,
+                        ),
                       ],
                     ),
-                    Switch(
-                      value: _userData.notificationsEnabled,
-                      onChanged: (value) async {
-                        setState(() => _isLoading = true);
+                    const SizedBox(height: 12),
+                    if (_userData.beltRankHistory.isEmpty)
+                      const Text('No belt ranks recorded')
+                    else
+                      ListView.builder(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemCount: _userData.beltRankHistory.length,
+                        itemBuilder: (context, index) {
+                          final belt = _userData.beltRankHistory[index];
+                          return GestureDetector(
+                            onTap: () => _showEditBeltDialog(index),
+                            child: Card(
+                              margin: const EdgeInsets.symmetric(vertical: 8),
+                              child: ListTile(
+                                title: Text(
+                                  belt.rank,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                subtitle: Text(
+                                  'Promoted: ${DateFormat('MMM d, yyyy').format(belt.promotionDate)}',
+                                ),
+                                trailing: IconButton(
+                                  icon: const Icon(Icons.delete,
+                                      color: AppColors.error),
+                                  onPressed: () => _deleteBeltRank(index),
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    const SizedBox(height: 24),
 
-                        await FirebaseFirestore.instance
-                            .collection('users')
-                            .doc(_currentUser.uid)
-                            .update({'notificationsEnabled': value});
-
-                        await _loadUserData();
-
-                        setState(() => _isLoading = false);
-                      },
-                      activeThumbColor: Theme.of(context).colorScheme.primary,
+                    // Competition Stats Section
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        const Text(
+                          'Competition Stats',
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.add),
+                          onPressed: _showAddCompStatsDialog,
+                        ),
+                      ],
                     ),
+                    const SizedBox(height: 12),
+                    if (_userData.competitionStats.isEmpty)
+                      const Text('No competition stats recorded')
+                    else
+                      ListView.builder(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemCount: _userData.competitionStats.length,
+                        itemBuilder: (context, index) {
+                          final stat = _userData.competitionStats[index];
+                          return GestureDetector(
+                            onTap: () => _showEditCompStatsDialog(index),
+                            child: Card(
+                              margin: const EdgeInsets.symmetric(vertical: 8),
+                              child: ListTile(
+                                title: Text(
+                                  stat.compName,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                subtitle: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      '${stat.format} • ${stat.rank}',
+                                    ),
+                                    Text(
+                                      'W: ${stat.submissionWins + stat.pointWins + stat.refDecisionWins} | L: ${stat.submissionLosses + stat.pointLosses + stat.refDecisionLosses} | D: ${stat.draws}',
+                                      style: const TextStyle(fontSize: 12),
+                                    ),
+                                  ],
+                                ),
+                                trailing: PopupMenuButton(
+                                  itemBuilder: (context) => [
+                                    PopupMenuItem(
+                                      child: const Text('Edit'),
+                                      onTap: () =>
+                                          _showEditCompStatsDialog(index),
+                                    ),
+                                    PopupMenuItem(
+                                      child: const Text('Delete',
+                                          style: TextStyle(
+                                              color: AppColors.error)),
+                                      onTap: () => _deleteCompStats(index),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    const SizedBox(height: 24),
+
+                    // Theme Toggle
+                    const SizedBox(height: 12),
+                    Consumer<ThemeProvider>(
+                      builder: (context, themeProvider, child) {
+                        return Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 12, vertical: 8),
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).cardColor,
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Row(
+                                children: [
+                                  Icon(
+                                    themeProvider.isDarkMode
+                                        ? Icons.dark_mode
+                                        : Icons.light_mode,
+                                    color:
+                                        Theme.of(context).colorScheme.primary,
+                                  ),
+                                  const SizedBox(width: 12),
+                                  Text(
+                                    themeProvider.isDarkMode
+                                        ? 'Dark Mode'
+                                        : 'Light Mode',
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.w500,
+                                      fontSize: 14,
+                                      color: Theme.of(context)
+                                          .textTheme
+                                          .bodyMedium
+                                          ?.color,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              Switch(
+                                value: themeProvider.isDarkMode,
+                                onChanged: (value) {
+                                  themeProvider.setThemeMode(
+                                      value ? ThemeMode.dark : ThemeMode.light);
+                                },
+                                activeThumbColor:
+                                    Theme.of(context).colorScheme.primary,
+                              ),
+                            ],
+                          ),
+                        );
+                      },
+                    ),
+                    const SizedBox(height: 12),
+
+                    // Notifications Toggle
+                    const SizedBox(height: 12),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 8),
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).cardColor,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Row(
+                            children: [
+                              Icon(
+                                Icons.notifications_active,
+                                color: Theme.of(context).colorScheme.primary,
+                              ),
+                              const SizedBox(width: 12),
+                              Text(
+                                'Notifications',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w500,
+                                  fontSize: 14,
+                                  color: Theme.of(context)
+                                      .textTheme
+                                      .bodyMedium
+                                      ?.color,
+                                ),
+                              ),
+                            ],
+                          ),
+                          Switch(
+                            value: _userData.notificationsEnabled,
+                            onChanged: (value) async {
+                              setState(() => _isLoading = true);
+
+                              await FirebaseFirestore.instance
+                                  .collection('users')
+                                  .doc(_currentUser.uid)
+                                  .update({'notificationsEnabled': value});
+
+                              await _loadUserData();
+
+                              setState(() => _isLoading = false);
+                            },
+                            activeThumbColor:
+                                Theme.of(context).colorScheme.primary,
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+
+                    // Blocked members (REPORT AND BLOCK): see and unblock people
+                    TextButton(
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const BlockedMembersScreen(),
+                          ),
+                        );
+                      },
+                      child: const Text('Blocked members'),
+                    ),
+                    const SizedBox(height: 8),
+
+                    // Privacy Policy
+                    TextButton(
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const PrivacyPolicyScreen(),
+                          ),
+                        );
+                      },
+                      child: const Text('Privacy Policy'),
+                    ),
+                    const SizedBox(height: 8),
+
+                    // Delete Account
+                    TextButton(
+                      onPressed: _showDeleteAccountDialog,
+                      child: const Text(
+                        'Delete Account',
+                        style: TextStyle(color: AppColors.error),
+                      ),
+                    ),
+                    const SizedBox(height: 24),
                   ],
                 ),
               ),
-              const SizedBox(height: 12),
-
-              // Blocked members (REPORT AND BLOCK): see and unblock people
-              TextButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const BlockedMembersScreen(),
-                    ),
-                  );
-                },
-                child: const Text('Blocked members'),
-              ),
-              const SizedBox(height: 8),
-
-              // Privacy Policy
-              TextButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) =>
-                      const PrivacyPolicyScreen(),
-                    ),
-                  );
-                },
-                child: const Text('Privacy Policy'),
-              ),
-              const SizedBox(height: 8),
-
-              // Delete Account
-              TextButton(
-                onPressed: _showDeleteAccountDialog,
-                child: const Text(
-                  'Delete Account',
-                  style: TextStyle(color: AppColors.error),
-                ),
-              ),
-              const SizedBox(height: 24),
-            ],
-          ),
-        ),
       ),
     );
   }
@@ -1476,8 +1508,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  Widget _buildNumberField(
-      String label, int value, Function(int) onChanged) {
+  Widget _buildNumberField(String label, int value, Function(int) onChanged) {
     return Row(
       children: [
         Expanded(child: Text(label)),
@@ -1515,27 +1546,28 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ]
                 .map(
                   (color) => GestureDetector(
-                onTap: () {
-                  setState(() {
-                    _userData = _userData.copyWith(avatarColor: color);
-                  });
-                  Navigator.pop(context);
-                  _saveAvatarColor(color);
-                },
-                child: Container(
-                  margin: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: Color(int.parse(color.replaceFirst('#', '0xff'))),
-                    shape: BoxShape.circle,
-                    border: _userData.avatarColor == color
-                        ? Border.all(color: context.colors.text, width: 3)
-                        : null,
+                    onTap: () {
+                      setState(() {
+                        _userData = _userData.copyWith(avatarColor: color);
+                      });
+                      Navigator.pop(context);
+                      _saveAvatarColor(color);
+                    },
+                    child: Container(
+                      margin: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color:
+                            Color(int.parse(color.replaceFirst('#', '0xff'))),
+                        shape: BoxShape.circle,
+                        border: _userData.avatarColor == color
+                            ? Border.all(color: context.colors.text, width: 3)
+                            : null,
+                      ),
+                      width: 50,
+                      height: 50,
+                    ),
                   ),
-                  width: 50,
-                  height: 50,
-                ),
-              ),
-            )
+                )
                 .toList(),
           ),
         ),
@@ -1601,8 +1633,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     border: OutlineInputBorder(),
                   ),
                   items: (format == 'Gi'
-                      ? ['White', 'Blue', 'Purple', 'Brown', 'Black']
-                      : ['Beginner', 'Intermediate', 'Advanced'])
+                          ? ['White', 'Blue', 'Purple', 'Brown', 'Black']
+                          : ['Beginner', 'Intermediate', 'Advanced'])
                       .map((r) => DropdownMenuItem(value: r, child: Text(r)))
                       .toList(),
                   onChanged: (value) {
@@ -1629,8 +1661,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       setDialogState(() {
                         place = value ?? '';
                       });
-                    }
-                ),
+                    }),
                 // Date Picker
                 ListTile(
                   title: const Text('Competition Date'),
@@ -1668,7 +1699,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 _buildNumberField('Ref Decision Wins', refDecisionWins, (val) {
                   setDialogState(() => refDecisionWins = val);
                 }),
-                _buildNumberField('Ref Decision Losses', refDecisionLosses, (val) {
+                _buildNumberField('Ref Decision Losses', refDecisionLosses,
+                    (val) {
                   setDialogState(() => refDecisionLosses = val);
                 }),
                 _buildNumberField('Draws', draws, (val) {
@@ -1715,19 +1747,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Future<void> _addCompStats(
-      String compName,
-      String format,
-      String rank,
-      String place,
-      DateTime compDate,
-      int submissionWins,
-      int submissionLosses,
-      int pointWins,
-      int pointLosses,
-      int refDecisionWins,
-      int refDecisionLosses,
-      int draws,
-      ) async {
+    String compName,
+    String format,
+    String rank,
+    String place,
+    DateTime compDate,
+    int submissionWins,
+    int submissionLosses,
+    int pointWins,
+    int pointLosses,
+    int refDecisionWins,
+    int refDecisionLosses,
+    int draws,
+  ) async {
     setState(() => _isLoading = true);
 
     // Create new stats list with the new entry
@@ -1831,7 +1863,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Delete', style: TextStyle(color: AppColors.error)),
+            child:
+                const Text('Delete', style: TextStyle(color: AppColors.error)),
           ),
         ],
       ),
@@ -1897,7 +1930,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Delete', style: TextStyle(color: AppColors.error)),
+            child:
+                const Text('Delete', style: TextStyle(color: AppColors.error)),
           ),
         ],
       ),
@@ -1945,7 +1979,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
         );
       }
     }
-
   }
 
   void _showDeleteAccountDialog() {
@@ -1955,8 +1988,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
         title: const Text('Delete Account?'),
         content: const Text(
           'This will permanently delete your account and all your data '
-              '(posts, comments, journal entries, photos).\n\n'
-              'This action cannot be undone.',
+          '(posts, comments, journal entries, photos).\n\n'
+          'This action cannot be undone.',
         ),
         actions: [
           TextButton(
@@ -1968,7 +2001,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
               Navigator.pop(context);
               await _deleteAccount();
             },
-            child: const Text('Delete', style: TextStyle(color: AppColors.error)),
+            child:
+                const Text('Delete', style: TextStyle(color: AppColors.error)),
           ),
         ],
       ),

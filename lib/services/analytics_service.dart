@@ -10,17 +10,17 @@ typedef WinLoss = ({int wins, int losses});
 
 /// Journal submission totals across all entries
 typedef SubmissionTotals = ({
-int totalSubmissions,
-int submissionAttempts,
-int timesSubmitted,
+  int totalSubmissions,
+  int submissionAttempts,
+  int timesSubmitted,
 });
 
 /// Average journal metrics across all entries
 typedef AverageMetrics = ({
-double avgEnergy,
-double avgSleep,
-double avgWater,
-double avgFood,
+  double avgEnergy,
+  double avgSleep,
+  double avgWater,
+  double avgFood,
 });
 
 /// One item in a ranked list (technique, submission, etc.)
@@ -182,9 +182,9 @@ class AnalyticsService {
     }
 
     return (
-    totalSubmissions: totalSubmissions,
-    submissionAttempts: submissionAttempts,
-    timesSubmitted: timesSubmitted,
+      totalSubmissions: totalSubmissions,
+      submissionAttempts: submissionAttempts,
+      timesSubmitted: timesSubmitted,
     );
   }
 
@@ -195,45 +195,45 @@ class AnalyticsService {
 
   // How often each position was logged
   Map<String, int> getPositionFrequency(List<Map<String, dynamic>> entries) {
-    final positions = entries
-        .map((e) => e['position'])
-        .whereType<String>();
+    final positions = entries.map((e) => e['position']).whereType<String>();
     return _countFrequency(positions);
   }
 
   // How often each submission was landed on training partners
   Map<String, int> getSubmissionFrequency(List<Map<String, dynamic>> entries) {
-    final names = entries.expand((e) => _readStringList(e[_madeSubmissionsKey]));
+    final names =
+        entries.expand((e) => _readStringList(e[_madeSubmissionsKey]));
     return _countFrequency(names);
   }
 
   // How often each submission caught the user
   Map<String, int> getSubmittedFrequency(List<Map<String, dynamic>> entries) {
-    final names = entries.expand((e) => _readStringList(e[_caughtSubmissionsKey]));
+    final names =
+        entries.expand((e) => _readStringList(e[_caughtSubmissionsKey]));
     return _countFrequency(names);
   }
 
   // Top N submissions landed
   List<RankedItem> getTopSubmissions(
-      List<Map<String, dynamic>> entries, {
-        int limit = 5,
-      }) {
+    List<Map<String, dynamic>> entries, {
+    int limit = 5,
+  }) {
     return topN(getSubmissionFrequency(entries), limit: limit);
   }
 
   // Top N submissions the user got caught with
   List<RankedItem> getTopCaughtWith(
-      List<Map<String, dynamic>> entries, {
-        int limit = 5,
-      }) {
+    List<Map<String, dynamic>> entries, {
+    int limit = 5,
+  }) {
     return topN(getSubmittedFrequency(entries), limit: limit);
   }
 
   // Get attendance trend (entries per week over last N weeks)
   List<({int weekNumber, int classCount})> getAttendanceTrend(
-      List<Map<String, dynamic>> entries, {
-        int weeksBack = 8,
-      }) {
+    List<Map<String, dynamic>> entries, {
+    int weeksBack = 8,
+  }) {
     final now = DateTime.now();
     final weekData = List<int>.filled(weeksBack, 0);
 
@@ -250,7 +250,7 @@ class AnalyticsService {
     // Oldest week first for the chart
     return List.generate(
       weeksBack,
-          (i) => (weekNumber: i, classCount: weekData[i]),
+      (i) => (weekNumber: i, classCount: weekData[i]),
     ).reversed.toList();
   }
 
@@ -263,10 +263,10 @@ class AnalyticsService {
     }
 
     return (
-    avgEnergy: averageOf('energy'),
-    avgSleep: averageOf('sleep'),
-    avgWater: averageOf('water'),
-    avgFood: averageOf('food'),
+      avgEnergy: averageOf('energy'),
+      avgSleep: averageOf('sleep'),
+      avgWater: averageOf('water'),
+      avgFood: averageOf('food'),
     );
   }
 
@@ -276,36 +276,37 @@ class AnalyticsService {
 
   /// Reads the three win counts from one competition record.
   static MethodBreakdown _winsOf(Map<String, dynamic> stats) => (
-  submissions: _int(stats, 'submissionWins'),
-  points: _int(stats, 'pointWins'),
-  refDecisions: _int(stats, 'refDecisionWins'),
-  );
+        submissions: _int(stats, 'submissionWins'),
+        points: _int(stats, 'pointWins'),
+        refDecisions: _int(stats, 'refDecisionWins'),
+      );
 
   /// Reads the three loss counts from one competition record.
   static MethodBreakdown _lossesOf(Map<String, dynamic> stats) => (
-  submissions: _int(stats, 'submissionLosses'),
-  points: _int(stats, 'pointLosses'),
-  refDecisions: _int(stats, 'refDecisionLosses'),
-  );
+        submissions: _int(stats, 'submissionLosses'),
+        points: _int(stats, 'pointLosses'),
+        refDecisions: _int(stats, 'refDecisionLosses'),
+      );
 
   static int _totalOf(MethodBreakdown b) =>
       b.submissions + b.points + b.refDecisions;
 
-  static MethodBreakdown _addBreakdowns(MethodBreakdown a, MethodBreakdown b) => (
-  submissions: a.submissions + b.submissions,
-  points: a.points + b.points,
-  refDecisions: a.refDecisions + b.refDecisions,
-  );
+  static MethodBreakdown _addBreakdowns(MethodBreakdown a, MethodBreakdown b) =>
+      (
+        submissions: a.submissions + b.submissions,
+        points: a.points + b.points,
+        refDecisions: a.refDecisions + b.refDecisions,
+      );
 
   static const MethodBreakdown _emptyBreakdown =
-  (submissions: 0, points: 0, refDecisions: 0);
+      (submissions: 0, points: 0, refDecisions: 0);
 
   /// Groups wins and losses by any field (format, rank, etc.)
   static Map<String, WinLoss> _groupWinLoss(
-      List<Map<String, dynamic>> competitionStats,
-      String groupKey,
-      String fallback,
-      ) {
+    List<Map<String, dynamic>> competitionStats,
+    String groupKey,
+    String fallback,
+  ) {
     final grouped = <String, WinLoss>{};
 
     for (final stats in competitionStats) {
@@ -315,8 +316,8 @@ class AnalyticsService {
 
       final current = grouped[group] ?? (wins: 0, losses: 0);
       grouped[group] = (
-      wins: current.wins + wins,
-      losses: current.losses + losses,
+        wins: current.wins + wins,
+        losses: current.losses + losses,
       );
     }
 
@@ -325,8 +326,8 @@ class AnalyticsService {
 
   // Parse competition stats from user profile
   List<Map<String, dynamic>> parseCompetitionStats(
-      Map<String, dynamic>? userProfile,
-      ) {
+    Map<String, dynamic>? userProfile,
+  ) {
     if (userProfile == null) return [];
 
     final competitionStats = userProfile['competitionStats'] as List? ?? [];
@@ -350,13 +351,12 @@ class AnalyticsService {
 
   // Wins split by method (submission, points, ref decision)
   MethodBreakdown getWinBreakdown(List<Map<String, dynamic>> competitionStats) {
-    return competitionStats
-        .map(_winsOf)
-        .fold(_emptyBreakdown, _addBreakdowns);
+    return competitionStats.map(_winsOf).fold(_emptyBreakdown, _addBreakdowns);
   }
 
   // Losses split by method
-  MethodBreakdown getLossBreakdown(List<Map<String, dynamic>> competitionStats) {
+  MethodBreakdown getLossBreakdown(
+      List<Map<String, dynamic>> competitionStats) {
     return competitionStats
         .map(_lossesOf)
         .fold(_emptyBreakdown, _addBreakdowns);
@@ -364,15 +364,15 @@ class AnalyticsService {
 
   // Wins/losses by format (Gi vs No Gi)
   Map<String, WinLoss> getStatsByFormat(
-      List<Map<String, dynamic>> competitionStats,
-      ) {
+    List<Map<String, dynamic>> competitionStats,
+  ) {
     return _groupWinLoss(competitionStats, 'format', 'Gi');
   }
 
   // Wins/losses by rank (belt level)
   Map<String, WinLoss> getStatsByRank(
-      List<Map<String, dynamic>> competitionStats,
-      ) {
+    List<Map<String, dynamic>> competitionStats,
+  ) {
     return _groupWinLoss(competitionStats, 'rank', 'Unknown');
   }
 
@@ -398,7 +398,8 @@ class AnalyticsService {
     'SubmissionSuccessRate',
   ];
 
-  Future<void> saveSummaryPreference(String uid, List<String> selectedStats) async {
+  Future<void> saveSummaryPreference(
+      String uid, List<String> selectedStats) async {
     try {
       await _firestore.collection('users').doc(uid).update({
         'summaryPreference': selectedStats,
@@ -424,15 +425,15 @@ class AnalyticsService {
   // ===========================================================================
 
   ({
-  Map<String, Map<String, int>> techniquesByType,
-  Map<String, int> techniqueFrequency,
-  String? mostUsedTechnique,
-  double techniqueDiversity,
+    Map<String, Map<String, int>> techniquesByType,
+    Map<String, int> techniqueFrequency,
+    String? mostUsedTechnique,
+    double techniqueDiversity,
   }) aggregateTechniques(List<Map<String, dynamic>> entries) {
     final techniquesByType = <String, Map<String, int>>{};
     final allTechniques = <String>[];
 
-     for (final entry in entries) {
+    for (final entry in entries) {
       final techniques = entry['techniques'];
       if (techniques is! Map) continue;
 
@@ -441,7 +442,8 @@ class AnalyticsService {
         allTechniques.addAll(list);
 
         final typeCounts = _countFrequency(list);
-        final existing = techniquesByType.putIfAbsent(type.toString(), () => {});
+        final existing =
+            techniquesByType.putIfAbsent(type.toString(), () => {});
         typeCounts.forEach((name, counting) {
           existing[name] = (existing[name] ?? 0) + counting;
         });
@@ -452,30 +454,32 @@ class AnalyticsService {
     final top = topN(techniqueFrequency, limit: 1);
 
     // Diversity = unique techniques / total techniques logged
-    final totalLogged = techniqueFrequency.values.fold<int>(0, (total, v) => total + v);
-    final diversity = totalLogged > 0 ? techniqueFrequency.length / totalLogged : 0.0;
+    final totalLogged =
+        techniqueFrequency.values.fold<int>(0, (total, v) => total + v);
+    final diversity =
+        totalLogged > 0 ? techniqueFrequency.length / totalLogged : 0.0;
 
     return (
-    techniquesByType: techniquesByType,
-    techniqueFrequency: techniqueFrequency,
-    mostUsedTechnique: top.isEmpty ? null : top.first.name,
-    techniqueDiversity: diversity,
+      techniquesByType: techniquesByType,
+      techniqueFrequency: techniqueFrequency,
+      mostUsedTechnique: top.isEmpty ? null : top.first.name,
+      techniqueDiversity: diversity,
     );
   }
 
   // Techniques for a specific type
   Map<String, int> getTechniquesByType(
-      List<Map<String, dynamic>> entries,
-      String typeFilter,
-      ) {
+    List<Map<String, dynamic>> entries,
+    String typeFilter,
+  ) {
     return aggregateTechniques(entries).techniquesByType[typeFilter] ?? {};
   }
 
   // Top N techniques (kept in the old map format so existing UI still works)
   List<Map<String, dynamic>> getTopTechniques(
-      List<Map<String, dynamic>> entries, {
-        int limit = 5,
-      }) {
+    List<Map<String, dynamic>> entries, {
+    int limit = 5,
+  }) {
     final frequency = aggregateTechniques(entries).techniqueFrequency;
     return topN(frequency, limit: limit)
         .map((item) => {'technique': item.name, 'count': item.count})
@@ -530,7 +534,7 @@ class AnalyticsService {
 
     final matrix = List.generate(
       s1.length + 1,
-          (i) => List.generate(s2.length + 1, (j) => 0),
+      (i) => List.generate(s2.length + 1, (j) => 0),
     );
 
     for (int i = 0; i <= s1.length; i++) {

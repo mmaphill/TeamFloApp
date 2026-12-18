@@ -56,14 +56,19 @@ class UserModel {
       dob: (map['dob'] as dynamic)?.toDate(),
       createdAt: (map['createdAt'] as dynamic)?.toDate() ?? DateTime.now(),
       beltRankHistory: (map['beltRankHistory'] as List?)
-        ?.map((item) => BeltRank.fromMap(item as Map<String, dynamic>))
-        .toList() ?? [],
+              ?.map((item) => BeltRank.fromMap(item as Map<String, dynamic>))
+              .toList() ??
+          [],
       goals: map['goals'] ?? '',
       competitionStats: (map['competitionStats'] as List?)
-        ?.map((item) => CompetitionStats.fromMap(item as Map<String, dynamic>))
-        .toList() ?? [],
+              ?.map((item) =>
+                  CompetitionStats.fromMap(item as Map<String, dynamic>))
+              .toList() ??
+          [],
       photoUrl: map['photoUrl'],
-      photoCropData: map['photoCropData'] != null ? PhotoCropData.fromMap(map['photoCropData'] as Map<String, dynamic>) : null,
+      photoCropData: map['photoCropData'] != null
+          ? PhotoCropData.fromMap(map['photoCropData'] as Map<String, dynamic>)
+          : null,
       avatarColor: map['avatarColor'] ?? '#2196F3',
       currentBelt: map['currentBelt'],
       themeMode: map['themeMode'],

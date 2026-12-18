@@ -9,14 +9,14 @@ class ScheduleService {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
   // PHASE 1 STEP 3: classes and attendance belong to a gym.
-  CollectionReference<Map<String, dynamic>> get _classes => GymScope.col('classes');
-  CollectionReference<Map<String, dynamic>> get _history => GymScope.col('classHistory');
+  CollectionReference<Map<String, dynamic>> get _classes =>
+      GymScope.col('classes');
+  CollectionReference<Map<String, dynamic>> get _history =>
+      GymScope.col('classHistory');
 
   // Get all classes
   Stream<List<ClassSchedule>> getClassesStream() {
-    return _classes
-        .snapshots()
-        .map((snapshot) {
+    return _classes.snapshots().map((snapshot) {
       return snapshot.docs
           .map((doc) => ClassSchedule.fromMap(doc.data(), doc.id))
           .toList();
@@ -42,7 +42,8 @@ class ScheduleService {
     return _changeAttendance(classId, userId, join: false);
   }
 
-  Future<String?> _changeAttendance(String classId, String userId, {bool? join}) async {
+  Future<String?> _changeAttendance(String classId, String userId,
+      {bool? join}) async {
     try {
       final classRef = _classes.doc(classId);
 
@@ -58,7 +59,8 @@ class ScheduleService {
         final classSchedule = ClassSchedule.fromMap(data, classSnap.id);
 
         final historyRef = _history.doc(
-          ClassHistoryRecord.buildId(classId, classSchedule.sessionDate, userId),
+          ClassHistoryRecord.buildId(
+              classId, classSchedule.sessionDate, userId),
         );
         final historySnap = await transaction.get(historyRef);
 
@@ -84,7 +86,8 @@ class ScheduleService {
           final historyData = historySnap.data();
           if (historyData != null &&
               historyData['status'] != AttendanceStatus.signedUp) {
-            throw Exception('Your attendance was already confirmed by an instructor');
+            throw Exception(
+                'Your attendance was already confirmed by an instructor');
           }
           updated.remove(userId);
           if (historySnap.exists) {
@@ -111,8 +114,8 @@ class ScheduleService {
         .orderBy('sessionDate', descending: true)
         .snapshots()
         .map((snapshot) => snapshot.docs
-        .map((doc) => ClassHistoryRecord.fromMap(doc.data(), doc.id))
-        .toList());
+            .map((doc) => ClassHistoryRecord.fromMap(doc.data(), doc.id))
+            .toList());
   }
 
   // Get attendee details for a class (current session only)
@@ -176,7 +179,8 @@ class ScheduleService {
       List<MapEntry<ClassSchedule, DateTime>> classesWithTime = [];
 
       for (var classSchedule in allClasses) {
-        DateTime nextOccurrence = _getNextClassDateTime(classSchedule.day, classSchedule.startTime);
+        DateTime nextOccurrence =
+            _getNextClassDateTime(classSchedule.day, classSchedule.startTime);
 
         // Only include if it's in the future
         if (nextOccurrence.isAfter(now)) {
@@ -188,16 +192,21 @@ class ScheduleService {
       classesWithTime.sort((a, b) => a.value.compareTo(b.value));
 
       // Take only next 5
-      return classesWithTime
-          .take(5)
-          .map((entry) => entry.key)
-          .toList();
+      return classesWithTime.take(5).map((entry) => entry.key).toList();
     });
   }
 
   // Calculate next occurrence of a class
   DateTime _getNextClassDateTime(String day, String startTime) {
-    final days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    final days = [
+      'Monday',
+      'Tuesday',
+      'Wednesday',
+      'Thursday',
+      'Friday',
+      'Saturday',
+      'Sunday'
+    ];
     int classIndex = days.indexOf(day);
     if (classIndex == -1) classIndex = 0; // Default to Monday
 
@@ -217,8 +226,11 @@ class ScheduleService {
       }
     }
 
-    return now.add(Duration(days: daysUntilClass))
-        .copyWith(hour: classTime.hour, minute: classTime.minute, second: 0, millisecond: 0);
+    return now.add(Duration(days: daysUntilClass)).copyWith(
+        hour: classTime.hour,
+        minute: classTime.minute,
+        second: 0,
+        millisecond: 0);
   }
 
   // Parse time string like "7:00 PM" to DateTime
@@ -250,34 +262,146 @@ class ScheduleService {
 
       final classes = [
         // Sunday
-        {'className': 'No Gi Open Mat', 'day': 'Sunday', 'startTime': '10:00 AM', 'endTime': '11:30 AM', 'classType': 'Open Mat', 'instructor': 'Coach'},
+        {
+          'className': 'No Gi Open Mat',
+          'day': 'Sunday',
+          'startTime': '10:00 AM',
+          'endTime': '11:30 AM',
+          'classType': 'Open Mat',
+          'instructor': 'Coach'
+        },
 
         // Monday
-        {'className': 'Gi All Levels', 'day': 'Monday', 'startTime': '6:00 AM', 'endTime': '7:00 AM', 'classType': 'Gi All Levels', 'instructor': 'Coach'},
-        {'className': 'Gi All Levels', 'day': 'Monday', 'startTime': '12:00 PM', 'endTime': '1:00 PM', 'classType': 'Gi All Levels', 'instructor': 'Coach'},
-        {'className': 'Gi Kids', 'day': 'Monday', 'startTime': '6:00 PM', 'endTime': '7:00 PM', 'classType': 'Gi Kids', 'instructor': 'Coach'},
-        {'className': 'Gi Adult Fundamentals', 'day': 'Monday', 'startTime': '6:30 PM', 'endTime': '7:30 PM', 'classType': 'Gi Fundamentals', 'instructor': 'Coach'},
-        {'className': 'Gi All Levels', 'day': 'Monday', 'startTime': '7:30 PM', 'endTime': '8:45 PM', 'classType': 'Gi All Levels', 'instructor': 'Coach'},
+        {
+          'className': 'Gi All Levels',
+          'day': 'Monday',
+          'startTime': '6:00 AM',
+          'endTime': '7:00 AM',
+          'classType': 'Gi All Levels',
+          'instructor': 'Coach'
+        },
+        {
+          'className': 'Gi All Levels',
+          'day': 'Monday',
+          'startTime': '12:00 PM',
+          'endTime': '1:00 PM',
+          'classType': 'Gi All Levels',
+          'instructor': 'Coach'
+        },
+        {
+          'className': 'Gi Kids',
+          'day': 'Monday',
+          'startTime': '6:00 PM',
+          'endTime': '7:00 PM',
+          'classType': 'Gi Kids',
+          'instructor': 'Coach'
+        },
+        {
+          'className': 'Gi Adult Fundamentals',
+          'day': 'Monday',
+          'startTime': '6:30 PM',
+          'endTime': '7:30 PM',
+          'classType': 'Gi Fundamentals',
+          'instructor': 'Coach'
+        },
+        {
+          'className': 'Gi All Levels',
+          'day': 'Monday',
+          'startTime': '7:30 PM',
+          'endTime': '8:45 PM',
+          'classType': 'Gi All Levels',
+          'instructor': 'Coach'
+        },
 
         // Tuesday
-        {'className': 'Adult All Levels - No Gi', 'day': 'Tuesday', 'startTime': '6:00 PM', 'endTime': '7:00 PM', 'classType': 'No Gi', 'instructor': 'Coach'},
-        {'className': 'Gi Women Only', 'day': 'Tuesday', 'startTime': '7:00 PM', 'endTime': '8:00 PM', 'classType': 'Women Only', 'instructor': 'Coach'},
+        {
+          'className': 'Adult All Levels - No Gi',
+          'day': 'Tuesday',
+          'startTime': '6:00 PM',
+          'endTime': '7:00 PM',
+          'classType': 'No Gi',
+          'instructor': 'Coach'
+        },
+        {
+          'className': 'Gi Women Only',
+          'day': 'Tuesday',
+          'startTime': '7:00 PM',
+          'endTime': '8:00 PM',
+          'classType': 'Women Only',
+          'instructor': 'Coach'
+        },
 
         // Wednesday
-        {'className': 'Gi All Levels', 'day': 'Wednesday', 'startTime': '6:00 AM', 'endTime': '7:00 AM', 'classType': 'Gi All Levels', 'instructor': 'Coach'},
-        {'className': 'Gi Kids', 'day': 'Wednesday', 'startTime': '6:00 PM', 'endTime': '7:00 PM', 'classType': 'Gi Kids', 'instructor': 'Coach'},
-        {'className': 'Gi All Levels', 'day': 'Wednesday', 'startTime': '7:00 PM', 'endTime': '8:00 PM', 'classType': 'Gi All Levels', 'instructor': 'Coach'},
+        {
+          'className': 'Gi All Levels',
+          'day': 'Wednesday',
+          'startTime': '6:00 AM',
+          'endTime': '7:00 AM',
+          'classType': 'Gi All Levels',
+          'instructor': 'Coach'
+        },
+        {
+          'className': 'Gi Kids',
+          'day': 'Wednesday',
+          'startTime': '6:00 PM',
+          'endTime': '7:00 PM',
+          'classType': 'Gi Kids',
+          'instructor': 'Coach'
+        },
+        {
+          'className': 'Gi All Levels',
+          'day': 'Wednesday',
+          'startTime': '7:00 PM',
+          'endTime': '8:00 PM',
+          'classType': 'Gi All Levels',
+          'instructor': 'Coach'
+        },
 
         // Thursday
-        {'className': 'No Gi All Levels', 'day': 'Thursday', 'startTime': '10:00 AM', 'endTime': '11:30 AM', 'classType': 'No Gi', 'instructor': 'Coach'},
-        {'className': 'Adult All Levels - No Gi', 'day': 'Thursday', 'startTime': '6:00 PM', 'endTime': '7:00 PM', 'classType': 'No Gi', 'instructor': 'Coach'},
+        {
+          'className': 'No Gi All Levels',
+          'day': 'Thursday',
+          'startTime': '10:00 AM',
+          'endTime': '11:30 AM',
+          'classType': 'No Gi',
+          'instructor': 'Coach'
+        },
+        {
+          'className': 'Adult All Levels - No Gi',
+          'day': 'Thursday',
+          'startTime': '6:00 PM',
+          'endTime': '7:00 PM',
+          'classType': 'No Gi',
+          'instructor': 'Coach'
+        },
 
         // Friday
-        {'className': 'No Gi Rounds', 'day': 'Friday', 'startTime': '10:00 AM', 'endTime': '11:00 AM', 'classType': 'No Gi', 'instructor': 'Coach'},
-        {'className': 'Open Mat', 'day': 'Friday', 'startTime': '6:00 PM', 'endTime': '7:00 PM', 'classType': 'Open Mat', 'instructor': 'Coach'},
+        {
+          'className': 'No Gi Rounds',
+          'day': 'Friday',
+          'startTime': '10:00 AM',
+          'endTime': '11:00 AM',
+          'classType': 'No Gi',
+          'instructor': 'Coach'
+        },
+        {
+          'className': 'Open Mat',
+          'day': 'Friday',
+          'startTime': '6:00 PM',
+          'endTime': '7:00 PM',
+          'classType': 'Open Mat',
+          'instructor': 'Coach'
+        },
 
         // Saturday
-        {'className': 'Gi Fundamentals', 'day': 'Saturday', 'startTime': '11:00 AM', 'endTime': '12:15 PM', 'classType': 'Gi Fundamentals', 'instructor': 'Coach'},
+        {
+          'className': 'Gi Fundamentals',
+          'day': 'Saturday',
+          'startTime': '11:00 AM',
+          'endTime': '12:15 PM',
+          'classType': 'Gi Fundamentals',
+          'instructor': 'Coach'
+        },
       ];
 
       // Add all classes

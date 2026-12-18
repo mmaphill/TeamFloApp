@@ -45,8 +45,8 @@ class MemberProfileScreen extends StatelessWidget {
   int _ageFrom(DateTime dob) {
     final now = DateTime.now();
     int age = now.year - dob.year;
-    final hadBirthday = now.month > dob.month ||
-        (now.month == dob.month && now.day >= dob.day);
+    final hadBirthday =
+        now.month > dob.month || (now.month == dob.month && now.day >= dob.day);
     if (!hadBirthday) age--;
     return age;
   }
@@ -212,10 +212,10 @@ class MemberProfileScreen extends StatelessWidget {
   }
 
   Widget _currentBeltCard(
-      BuildContext context,
-      BeltRank? currentBelt,
-      String currentRank,
-      ) {
+    BuildContext context,
+    BeltRank? currentBelt,
+    String currentRank,
+  ) {
     final textTheme = Theme.of(context).textTheme;
 
     return _SectionCard(
@@ -256,19 +256,18 @@ class MemberProfileScreen extends StatelessWidget {
   }
 
   Widget _trainingStatsCard(
-      BuildContext context,
-      UserModel user,
-      List<BeltRank> belts,
-      ) {
+    BuildContext context,
+    UserModel user,
+    List<BeltRank> belts,
+  ) {
     // belts is sorted newest first, so the last one is their earliest entry.
     // If they have no belts listed, fall back to when they joined the app.
     final trainingStart =
-    belts.isNotEmpty ? belts.last.promotionDate : user.createdAt;
+        belts.isNotEmpty ? belts.last.promotionDate : user.createdAt;
 
     // Count every belt above white as a promotion.
-    final promotions = belts
-        .where((b) => !b.rank.toLowerCase().contains('white'))
-        .length;
+    final promotions =
+        belts.where((b) => !b.rank.toLowerCase().contains('white')).length;
 
     return _SectionCard(
       title: 'Training Stats',
@@ -440,8 +439,8 @@ class _ClassesAttendedBoxState extends State<_ClassesAttendedBox> {
         final value = snapshot.hasError
             ? '–'
             : !snapshot.hasData
-            ? '…'
-            : '${snapshot.data!.length}';
+                ? '…'
+                : '${snapshot.data!.length}';
         return _StatBox(label: 'Classes', value: value);
       },
     );

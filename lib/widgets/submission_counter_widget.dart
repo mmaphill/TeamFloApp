@@ -7,7 +7,8 @@ class SubmissionCounterWidget extends StatefulWidget {
   final int initialTimesSubmitted;
   final Widget? afterSuccessful;
   final Widget? afterTimesSubmitted;
-  final Function(int rounds, int submissions, int submissionAttempts, int timesSubmitted) onChanged;
+  final Function(int rounds, int submissions, int submissionAttempts,
+      int timesSubmitted) onChanged;
 
   const SubmissionCounterWidget({
     super.key,
@@ -21,7 +22,8 @@ class SubmissionCounterWidget extends StatefulWidget {
   });
 
   @override
-  State<SubmissionCounterWidget> createState() => _SubmissionCounterWidgetState();
+  State<SubmissionCounterWidget> createState() =>
+      _SubmissionCounterWidgetState();
 }
 
 class _SubmissionCounterWidgetState extends State<SubmissionCounterWidget> {
@@ -112,14 +114,18 @@ class _SubmissionCounterWidgetState extends State<SubmissionCounterWidget> {
         Text(
           label,
           style: Theme.of(context).textTheme.labelMedium?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
+                fontWeight: FontWeight.w600,
+              ),
         ),
         Text(
           description,
           style: Theme.of(context).textTheme.bodySmall?.copyWith(
-            color: Theme.of(context).textTheme.bodySmall?.color?.withValues(alpha: 0.6),
-          ),
+                color: Theme.of(context)
+                    .textTheme
+                    .bodySmall
+                    ?.color
+                    ?.withValues(alpha: 0.6),
+              ),
         ),
         const SizedBox(height: 12),
         Container(
@@ -141,8 +147,8 @@ class _SubmissionCounterWidgetState extends State<SubmissionCounterWidget> {
                   child: Text(
                     '$value',
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
+                          fontWeight: FontWeight.bold,
+                        ),
                   ),
                 ),
               ),
@@ -166,35 +172,55 @@ class _SubmissionCounterWidgetState extends State<SubmissionCounterWidget> {
         Text(
           'Rounds',
           style: Theme.of(context).textTheme.titleMedium?.copyWith(
-            fontWeight: FontWeight.bold,
-          ),
+                fontWeight: FontWeight.bold,
+              ),
         ),
         const SizedBox(height: 16),
         // Number of Rounds trained
-        _buildCounter(label: 'Rounds', description: 'How many rounds you trained', value: rounds, onIncrement: _incrementRounds, onDecrement: _decrementRounds),
+        _buildCounter(
+            label: 'Rounds',
+            description: 'How many rounds you trained',
+            value: rounds,
+            onIncrement: _incrementRounds,
+            onDecrement: _decrementRounds),
         const SizedBox(height: 16),
 
         Text(
           'Submissions',
           style: Theme.of(context).textTheme.titleMedium?.copyWith(
-            fontWeight: FontWeight.bold,
-          ),
+                fontWeight: FontWeight.bold,
+              ),
         ),
         const SizedBox(height: 16),
 
         // Successful Submissions
-        _buildCounter(label: 'Submissions', description: 'Successful Submissions', value: submissions, onIncrement: _incrementSubmissions, onDecrement: _decrementSubmissions),
+        _buildCounter(
+            label: 'Submissions',
+            description: 'Successful Submissions',
+            value: submissions,
+            onIncrement: _incrementSubmissions,
+            onDecrement: _decrementSubmissions),
         const SizedBox(height: 8),
 
         // Successful Submissions List
         widget.afterSuccessful!,
 
         // Attempted Submissions
-        _buildCounter(label: 'Attempted', description: 'Total Attempted Submissions', value: attempted, onIncrement: _incrementAttempted, onDecrement: _decrementAttempted),
+        _buildCounter(
+            label: 'Attempted',
+            description: 'Total Attempted Submissions',
+            value: attempted,
+            onIncrement: _incrementAttempted,
+            onDecrement: _decrementAttempted),
         const SizedBox(height: 16),
 
         // Times Submitted
-        _buildCounter(label: 'Submitted', description: 'Times Submitted by Opponent', value: timesSubmitted, onIncrement: _incrementTimesSubmitted, onDecrement: _decrementTimesSubmitted),
+        _buildCounter(
+            label: 'Submitted',
+            description: 'Times Submitted by Opponent',
+            value: timesSubmitted,
+            onIncrement: _incrementTimesSubmitted,
+            onDecrement: _decrementTimesSubmitted),
         const SizedBox(height: 16),
 
         // Submissions you got Caught with

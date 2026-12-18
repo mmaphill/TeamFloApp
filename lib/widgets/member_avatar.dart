@@ -26,14 +26,12 @@ class MemberAvatar extends StatelessWidget {
     return CircleAvatar(
       radius: radius,
       backgroundColor: _parseColor(user.avatarColor),
-      child: Text(
-          user.name.isNotEmpty ? user.name[0].toUpperCase() : '?',
+      child: Text(user.name.isNotEmpty ? user.name[0].toUpperCase() : '?',
           style: TextStyle(
             fontSize: radius * 0.8,
             fontWeight: FontWeight.bold,
             color: AppColors.onPrimary,
-          )
-      ),
+          )),
     );
   }
 
@@ -55,7 +53,8 @@ class MemberAvatar extends StatelessWidget {
         height: size,
         child: Transform(
           alignment: Alignment.center,
-          transform: Matrix4.translationValues(dx, dy, 0).multiplied(Matrix4.diagonal3Values(zoom, zoom, zoom)),
+          transform: Matrix4.translationValues(dx, dy, 0)
+              .multiplied(Matrix4.diagonal3Values(zoom, zoom, zoom)),
           child: Image.network(
             user.photoUrl!,
             width: size,

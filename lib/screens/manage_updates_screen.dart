@@ -43,7 +43,8 @@ class _ManageUpdatesScreenState extends State<ManageUpdatesScreen> {
         onPressed: _newUpdate,
         backgroundColor: context.colors.primary,
         icon: const Icon(Icons.add, color: AppColors.onPrimary),
-        label: const Text('New update', style: TextStyle(color: AppColors.onPrimary)),
+        label: const Text('New update',
+            style: TextStyle(color: AppColors.onPrimary)),
       ),
       body: StreamBuilder<List<GymUpdate>>(
         stream: _stream,
@@ -52,7 +53,8 @@ class _ManageUpdatesScreenState extends State<ManageUpdatesScreen> {
             return Center(
               child: Padding(
                 padding: const EdgeInsets.all(24),
-                child: Text('Could not load updates.\n${snapshot.error}', textAlign: TextAlign.center),
+                child: Text('Could not load updates.\n${snapshot.error}',
+                    textAlign: TextAlign.center),
               ),
             );
           }
@@ -62,7 +64,8 @@ class _ManageUpdatesScreenState extends State<ManageUpdatesScreen> {
 
           final now = DateTime.now();
           final all = snapshot.data!;
-          final current = GymUpdate.sortForFeed(all.where((u) => u.isVisibleOn(now)));
+          final current =
+              GymUpdate.sortForFeed(all.where((u) => u.isVisibleOn(now)));
           final past = all.where((u) => !u.isVisibleOn(now)).toList()
             ..sort((a, b) => b.eventDate!.compareTo(a.eventDate!));
 
@@ -82,20 +85,23 @@ class _ManageUpdatesScreenState extends State<ManageUpdatesScreen> {
             // Room at the bottom so the button doesn't cover the last card
             padding: const EdgeInsets.only(top: 8, bottom: 96),
             children: [
-              _header('Current (${current.length})', 'What members see on Home'),
+              _header(
+                  'Current (${current.length})', 'What members see on Home'),
               if (current.isEmpty)
                 const Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   child: Text('Nothing showing on Home right now.'),
                 ),
-              ...current.map((u) => GymUpdateCard(key: ValueKey(u.id), update: u, canManage: true)),
+              ...current.map((u) => GymUpdateCard(
+                  key: ValueKey(u.id), update: u, canManage: true)),
               if (past.isNotEmpty) ...[
                 const SizedBox(height: 16),
                 _header('Past events (${past.length})', 'Hidden from members'),
                 ...past.map((u) => Opacity(
-                  opacity: 0.6,
-                  child: GymUpdateCard(key: ValueKey(u.id), update: u, canManage: true),
-                )),
+                      opacity: 0.6,
+                      child: GymUpdateCard(
+                          key: ValueKey(u.id), update: u, canManage: true),
+                    )),
               ],
             ],
           );
@@ -111,8 +117,12 @@ class _ManageUpdatesScreenState extends State<ManageUpdatesScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
-          Text(subtitle, style: theme.textTheme.bodySmall?.copyWith(color: context.colors.textMuted)),
+          Text(title,
+              style: theme.textTheme.titleLarge
+                  ?.copyWith(fontWeight: FontWeight.bold)),
+          Text(subtitle,
+              style: theme.textTheme.bodySmall
+                  ?.copyWith(color: context.colors.textMuted)),
         ],
       ),
     );

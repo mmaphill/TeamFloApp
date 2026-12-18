@@ -4,7 +4,8 @@ class CompetitionStats {
   final DateTime compDate;
   final String compName;
   final String format; // 'Gi' or 'No Gi'
-  final String rank; // For Gi: belt rank, For No Gi: Beginner, Intermediate, Advanced
+  final String
+      rank; // For Gi: belt rank, For No Gi: Beginner, Intermediate, Advanced
   final String place; // overall competition placement
   final int submissionWins;
   final int pointWins;
@@ -34,7 +35,7 @@ class CompetitionStats {
   factory CompetitionStats.fromMap(Map<String, dynamic> map) {
     // DateTime parsing
     DateTime parsedDate;
-    if(map['compDate'] == null) {
+    if (map['compDate'] == null) {
       parsedDate = DateTime.now();
     } else if (map['compDate'] is DateTime) {
       parsedDate = map['compDate'];
@@ -47,11 +48,11 @@ class CompetitionStats {
     } else {
       parsedDate = DateTime.now();
     }
-    
+
     return CompetitionStats(
       compDate: (map['compDate'] is Timestamp)
           ? (map['compDate'] as Timestamp).toDate()
-          : parsedDate,  // ← Use the safely-parsed date instead
+          : parsedDate, // ← Use the safely-parsed date instead
       compName: map['compName'] ?? 'Unknown',
       format: map['format'] ?? 'Gi',
       rank: map['rank'] ?? '',
